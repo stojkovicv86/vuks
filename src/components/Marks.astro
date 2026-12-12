@@ -1,0 +1,17 @@
+---
+/** List with check marks or numbers as markers (never dashes). Items may contain inline HTML links. */
+import Check from './Check.astro';
+interface Props { items: string[]; numbered?: boolean; class?: string }
+const { items, numbered = false, class: cls } = Astro.props;
+const Tag = numbered ? 'ol' : 'ul';
+---
+<Tag class:list={['marks', 'rt', cls]}>
+  {items.map((it, i) => (
+    <li>
+      {numbered
+        ? <span class="mark num" aria-hidden="true"><span>{String(i + 1).padStart(2, '0')}</span></span>
+        : <span class="mark"><Check /></span>}
+      <span set:html={it} />
+    </li>
+  ))}
+</Tag>

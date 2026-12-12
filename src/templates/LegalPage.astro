@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { MAILTO, type Locale } from '../lib/site';
+
+interface Props { page: 'privacy' | 'terms'; locale: Locale }
+const { page, locale } = Astro.props;
+const docs = import.meta.glob('../content/legal/*/*.md', { eager: true }) as Record<string, any>;
+const doc = docs[`../content/legal/${page}/${locale}.md`];
+const fm = doc.frontmatter;
+const { Content } = doc;
+const og = { privacy: { en: 'privacy-policy', sr: 'sr-politika-privatnosti' }, terms: { en: 'terms', sr: 'sr-uslovi-koriscenja' } }[page][locale];
+---
+<Base locale={locale} route={page} footer="simple"
+  meta={{ title: fm.title, description: fm.description, robots: fm.robots, ogImage: og, ogImageAlt: fm.h1 }}>
+  <section class="legal-hero">
+    <div class="legal-wrap">
+      <div class="legal-label">{fm.label}</div>
+      <h1>{fm.h1}</h1>
+      <p class="legal-intro">{fm.intro}</p>
+      <div class="legal-upd">{fm.updated}</div>
+    </div>
+  </section>
+  <section class="legal-body">
+    <div class="legal-wrap">
+      <div class="legal"><Content /></div>
+      {fm.cta && (
+        <div class="legal-cta">
+          <h2>{fm.cta.title}</h2>
+          <p>{fm.cta.text}</p>
+          <Button href={MAILTO} class="legal-btn">{fm.cta.button}</Button>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-hero { padding: clamp(48px, 6vw, 88px) var(--gutter) clamp(32px, 4vw, 48px); }
+  .legal-wrap { max-width: 760px; margin: 0 auto; }
+  .legal-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc); }
+  h1 { margin: 24px 0 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+  .legal-intro { margin: 20px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); text-wrap: pretty; }
+  .legal-upd { font-family: var(--font-mono); font-size: 13px; color: var(--ink5); margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .legal-body { padding: 0 var(--gutter) clamp(56px, 7vw, 96px); }
+  .legal :global(h2) { margin: clamp(32px, 4vw, 44px) 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .legal :global(h2:first-child) { margin-top: 0; }
+  .legal :global(p) { margin: 0; color: var(--ink2); text-wrap: pretty; }
+  .legal :global(p + ol) { margin-top: 14px; }
+  .legal :global(strong) { font-weight: 600; }
+  .legal :global(ol) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; counter-reset: n; }
+  .legal :global(ol > li) { position: relative; padding-left: 34px; font-size: 16px; color: var(--ink2); counter-increment: n; }
+  .legal :global(ol > li)::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 0; color: var(--acc); display: inline-flex; align-items: center; height: 1.6em; min-width: 22px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; }
+  .legal :global(.note) { margin-top: 16px; color: var(--ink4); font-size: 15px; }
+  .legal :global(.legal-cards) { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+  .legal :global(.legal-cards > div) { border: 1px solid var(--line); border-left: 2px solid var(--acc); border-radius: 0 12px 12px 0; padding: 22px; background: var(--card); }
+  .legal :global(.legal-cards h3) { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+  .legal :global(.legal-cards p) { margin: 0; color: var(--ink4); font-size: 15px; }
+  .legal-cta { margin-top: clamp(32px, 4vw, 44px); border: 1px solid var(--accline); border-radius: 16px; padding: clamp(26px, 3vw, 34px); background: var(--cardacc); }
+  .legal-cta h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .legal-cta p { margin: 0 0 20px; color: var(--ink3); font-size: 16px; text-wrap: pretty; }
+  .legal-cta :global(.legal-btn) { padding: 14px 24px; }
+</style>

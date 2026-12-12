@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import Button from '../components/Button.astro';
+import { href } from '../lib/routes';
+import { MAILTO, type Locale } from '../lib/site';
+import en from '../content/pages/experience/en.json';
+import sr from '../content/pages/experience/sr.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = locale === 'sr' ? sr : en;
+---
+<Base locale={locale} route="experience" meta={{ ...c.meta, ogImage: locale === 'sr' ? 'sr-iskustvo' : 'experience', ogImageAlt: locale === 'sr' ? 'Iskustvo u tehničkom SEO-u' : 'Technical SEO experience' }}>
+  <section class="hero-sec">
+    <div class="wrap">
+      <Crumb locale={locale} label={c.hero.crumb} />
+      <h1 class="page-h1" style="--h1-size: clamp(38px, 6vw, 72px); --h1-lh: 1.02" set:html={c.hero.h1} />
+      <p class="lead rt" style="--lead-w: 52ch" set:html={c.hero.lead} />
+    </div>
+  </section>
+
+  <section class="jobs-sec">
+    <div class="wrap jobs">
+      {c.jobs.map((j) => (
+        <article class="job">
+          <div class="job-in">
+            <div class="job-main">
+              <h2>{j.title}</h2>
+              <div class="job-co">{j.company}</div>
+              <div class="job-role">{j.role}</div>
+              {j.paras.map((p) => <p class="rt" set:html={p} />)}
+              <ul class="tags">{j.tags.map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <div class="job-side">
+              {j.facts.map((f) => <div><div class="fact-t">{f.title}</div><p class="rt" set:html={f.text} /></div>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec p96 bt bg2">
+    <div class="wrap split">
+      <div class="split-side">
+        <h2 class="side-label">{c.tools.label}</h2>
+        <p class="side-note">{c.tools.note}</p>
+      </div>
+      <div class="split-main tool-groups">
+        {c.tools.groups.map((g) => (
+          <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec p100 bt bg2">
+    <div class="wrap cta-row">
+      <div class="cta-text">
+        <h2 class="cta-h2" set:html={c.cta.title} />
+        <p class="cta-p rt" style="--cta-w: 44ch" set:html={c.cta.text} />
+      </div>
+      <div class="cta-actions">
+        <Button href={MAILTO}>{c.cta.actions[0]}</Button>
+        <Button href={href('work', locale)} variant="secondary">{c.cta.actions[1]}</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jobs-sec { padding: clamp(40px, 5vw, 64px) var(--gutter) clamp(56px, 7vw, 96px); }
+  .jobs { display: flex; flex-direction: column; gap: 20px; }
+  .job { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: clamp(26px, 3.4vw, 44px); }
+  .job-in { display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); }
+  .job-main { flex: 2 1 420px; min-width: 0; }
+  .job-main h2 { margin: 0 0 18px; font-size: clamp(21px, 2.2vw, 26px); font-weight: 700; letter-spacing: -0.02em; }
+  .job-co { font-size: 19px; font-weight: 600; color: var(--ink); }
+  .job-role { font-family: var(--font-mono); font-size: 13px; color: var(--ink5); margin-top: 6px; }
+  .job-main p { margin: 16px 0 0; color: var(--ink2); text-wrap: pretty; }
+  .job-role + p { margin-top: 22px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .tags li { border: 1px solid var(--line2); border-radius: 999px; padding: 7px 14px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--ink2); transition: color .18s ease, border-color .18s ease, background .18s ease; }
+  .tags li:hover { color: var(--ink); border-color: var(--acc); background: var(--acctint); }
+  .job-side { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding-left: 22px; border-left: 1px solid var(--line2); }
+  .fact-t { font-size: 17px; font-weight: 700; color: var(--acc); letter-spacing: -0.01em; }
+  .job-side p { margin: 8px 0 0; color: var(--ink4); font-size: 15px; text-wrap: pretty; }
+  .tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+  .tool-groups h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+  .tool-groups ul { display: flex; flex-direction: column; gap: 8px; color: var(--ink4); font-size: 15px; margin: 0; padding: 0; list-style: none; }
+</style>

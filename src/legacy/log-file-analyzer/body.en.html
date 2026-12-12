@@ -1,0 +1,234 @@
+<section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
+<div class="lg-wrap">
+<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">Log file analyzer</span></nav>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  Crawl budget  ·  AI crawlers</div>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Log file <span style="color: var(--acc, var(--acc-theme))">analyzer</span></h1>
+<p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Crawl tools show what a bot could see. Server logs show what it actually did. Load your access logs and see where Googlebot, Bingbot and AI crawlers spend their requests, which status codes they get, which pages they never visit, and who is only pretending to be Googlebot.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Apache, Nginx, IIS and JSON logs</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>40+ search, AI and SEO crawlers</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Hundreds of MB, .gz included</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Logs never leave the browser</span>
+</div>
+</div>
+</section>
+<section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
+<div class="lg-wrap">
+<div class="lg-card" id="tool">
+<div class="lg-load">
+<div>
+<div class="lg-h"><span class="n">01</span><h2>Load your access logs</h2><p>One file or several days at once. Plain or gzipped. Only crawler requests are kept in detail, so large files stay fast.</p></div>
+<label class="lg-drop" id="lg-drop">
+<input accept=".log,.txt,.gz,.json,.jsonl,.ndjson,text/plain,application/gzip,application/json" aria-label="Upload log files" id="lg-input" multiple="" type="file"/>
+<span aria-hidden="true" class="ms">upload_file</span>
+<span><b>Drop log files or click to browse</b><small>access.log · .log.gz · W3C/IIS · JSON lines</small></span>
+</label>
+<div class="lg-prog" hidden="" id="lg-prog"><div class="lg-prog-b"><i id="lg-prog-i"></i></div><span class="lg-hint" id="lg-prog-t"></span></div>
+<div aria-label="Other inputs" class="lg-tabs" role="tablist">
+<button aria-controls="lg-p-paste" aria-selected="true" id="lg-t-paste" role="tab" type="button">Paste log lines</button>
+<button aria-controls="lg-p-cmp" aria-selected="false" id="lg-t-cmp" role="tab" tabindex="-1" type="button">Compare with URLs</button>
+</div>
+<div aria-labelledby="lg-t-paste" class="lg-pane" id="lg-p-paste" role="tabpanel">
+<label class="lg-hint" for="lg-paste" style="display:block;margin-bottom:8px">Paste a few thousand lines straight from the server or a log viewer.</label>
+<textarea class="lg-ta" id="lg-paste" placeholder='66.249.66.1 - - [05/Nov/2026:08:14:02 +0100] "GET /services/ HTTP/1.1" 200 18234 "-" "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"' spellcheck="false"></textarea>
+<div class="lg-row" style="margin-top:10px"><button class="lg-btn lg-btn--acc" id="lg-paste-go" type="button"><span aria-hidden="true" class="ms">add</span>Add pasted lines</button></div>
+</div>
+<div aria-labelledby="lg-t-cmp" class="lg-pane" hidden="" id="lg-p-cmp" role="tabpanel">
+<label class="lg-hint" for="lg-cmp" style="display:block;margin-bottom:8px">Paste the URLs that matter: your XML sitemap, or indexable pages from a crawl. The report shows which of them the selected crawler never requested, and where it crawled instead.</label>
+<textarea class="lg-ta" id="lg-cmp" placeholder="https://example.com/
+https://example.com/services/
+or paste a whole sitemap.xml" spellcheck="false"></textarea>
+<div class="lg-row" style="margin-top:10px;justify-content:space-between">
+<label class="lg-chk"><input id="lg-cmp-slash" type="checkbox"/><span>Ignore trailing slash differences</span></label>
+<label class="lg-btn lg-btn--sm" style="position:relative"><span aria-hidden="true" class="ms">upload</span>Load URL list or sitemap<input accept=".txt,.csv,.xml,text/plain,text/csv,application/xml,text/xml" aria-label="Upload URL list or sitemap" id="lg-cmp-file" style="position:absolute;inset:0;opacity:0;cursor:pointer" type="file"/></label>
+</div>
+<span class="lg-hint" id="lg-cmp-n"></span>
+</div>
+<div class="lg-msg" hidden="" id="lg-msg" role="alert"></div>
+<div class="lg-files" id="lg-files"></div>
+</div>
+<div class="lg-side">
+<h3>What you get</h3>
+<ul class="lg-checks">
+<li><span aria-hidden="true" class="ms">smart_toy</span>Every crawler, grouped</li>
+<li><span aria-hidden="true" class="ms">calendar_month</span>Daily crawl activity</li>
+<li><span aria-hidden="true" class="ms">swap_horiz</span>Redirects, 404s and 5xx per bot</li>
+<li><span aria-hidden="true" class="ms">folder_open</span>Crawl by section and file type</li>
+<li><span aria-hidden="true" class="ms">filter_alt</span>Crawl waste on parameters</li>
+<li><span aria-hidden="true" class="ms">visibility_off</span>Pages bots never visit</li>
+<li><span aria-hidden="true" class="ms">phone_iphone</span>Smartphone vs desktop Googlebot</li>
+<li><span aria-hidden="true" class="ms">verified_user</span>Fake Googlebot detection</li>
+</ul>
+<h3>Try it</h3>
+<div class="lg-row">
+<button class="lg-btn lg-btn--sm" id="lg-sample" type="button"><span aria-hidden="true" class="ms">description</span>Load a 14-day sample log</button>
+<button class="lg-btn lg-btn--sm" id="lg-clear" type="button">Clear all</button>
+</div>
+<p class="lg-hint" style="margin:16px 0 0">Where to find logs: your host's control panel (cPanel › Raw Access, Plesk › Logs), <code>/var/log/nginx/</code> or <code>/var/log/apache2/</code> on a server, or Cloudflare Logpush. Ask for at least two weeks of logs, ideally 30 days.</p>
+</div>
+</div>
+</div>
+<div class="lg-rep" hidden="" id="lg-rep">
+<aside aria-label="Report sections" class="lg-nav">
+<div class="lg-nav-in" id="lg-nav">
+<div class="lbl">Report</div>
+<a href="#lg-overview">Overview</a>
+<a href="#lg-crawlers">Crawlers <span id="lg-nav-bots"></span></a>
+<a href="#lg-status">Status codes</a>
+<a href="#lg-sections">Sections</a>
+<a href="#lg-urls">URLs <span id="lg-nav-urls"></span></a>
+<a href="#lg-compare">Compare</a>
+<a href="#lg-verify">Verify bots</a>
+<a href="#lg-export">Export</a>
+</div>
+</aside>
+<div class="lg-body">
+<section class="lg-sec" id="lg-overview">
+<h2>Overview</h2>
+<p class="sub" id="lg-meta"></p>
+<div class="lg-stats" id="lg-stats"></div>
+<div class="lg-panel" style="margin-top:18px">
+<h3 id="lg-daily-h">Requests per day</h3>
+<div class="lg-vbars" id="lg-daily" style="height:180px"></div>
+<div class="lg-vlab" id="lg-daily-lab"></div>
+<div class="lg-legend" id="lg-daily-leg"></div>
+</div>
+<h3 style="margin:26px 0 0;font-size:17px;color:var(--ink)">Key findings</h3>
+<div class="lg-findings" id="lg-findings"></div>
+</section>
+<section class="lg-sec" id="lg-crawlers">
+<h2>Crawlers</h2>
+<p class="sub">Every bot identified by user agent. Click a row to focus the rest of the report on it.</p>
+<div class="lg-tablewrap"><table class="lg-ctable" id="lg-ctable"></table></div>
+</section>
+<div class="lg-focus">
+<label for="lg-focus">Focus</label>
+<select class="lg-select" id="lg-focus"></select>
+<small id="lg-focus-n"></small>
+</div>
+<section class="lg-sec" id="lg-status">
+<h2>Status codes</h2>
+<p class="sub">What the focused crawler got back. Every redirect and error is a request not spent on a page that can rank.</p>
+<div class="lg-sbar" id="lg-sbar"></div>
+<div class="lg-legend" id="lg-sleg"></div>
+<div class="lg-bar" style="margin-top:22px">
+<div aria-label="Status class" class="lg-seg" id="lg-scls" role="group"></div>
+</div>
+<div class="lg-tablewrap"><table class="lg-table" style="min-width:600px"><thead><tr><th>URL</th><th style="text-align:right">Requests</th><th>Codes</th><th>Last request</th></tr></thead><tbody id="lg-stbody"></tbody></table></div>
+<div class="lg-foot"><span class="lg-hint" id="lg-scount"></span></div>
+</section>
+<section class="lg-sec" id="lg-sections">
+<h2>Where the crawl goes</h2>
+<p class="sub">Requests by site section and file type. Click a section to see its URLs.</p>
+<div class="lg-two">
+<div class="lg-panel"><h3>Top sections</h3><div class="lg-hbars" id="lg-folders"></div></div>
+<div class="lg-panel"><h3>File types</h3><div class="lg-hbars" id="lg-types"></div><h3 style="margin-top:22px">Parameters</h3><div class="lg-hbars" id="lg-params"></div></div>
+</div>
+<div class="lg-kv" id="lg-skv"></div>
+</section>
+<section class="lg-sec" id="lg-urls">
+<h2>URL explorer</h2>
+<p class="sub">Every URL the focused crawler requested.</p>
+<div class="lg-ufilters">
+<input aria-label="Search URLs" class="lg-input lg-search" id="lg-uq" placeholder="Search URLs" type="search"/>
+<select aria-label="Filter by status" class="lg-select" id="lg-ust"><option value="">All status codes</option><option value="2">2xx only</option><option value="3">Any 3xx</option><option value="4">Any 4xx</option><option value="5">Any 5xx</option><option value="q">With parameters</option></select>
+<select aria-label="Filter by section" class="lg-select" id="lg-ufo"></select>
+<select aria-label="Sort" class="lg-select" id="lg-usort"><option value="h">Most requested</option><option value="l">Least requested</option><option value="r">Most recent</option><option value="o">Longest ago</option></select>
+</div>
+<div class="lg-tablewrap"><table class="lg-table" style="min-width:640px"><thead><tr><th>URL</th><th style="text-align:right">Requests</th><th>Codes</th><th>Last request</th></tr></thead><tbody id="lg-utbody"></tbody></table></div>
+<div class="lg-foot"><span class="lg-hint" id="lg-ucount"></span><button class="lg-btn lg-btn--sm" hidden="" id="lg-umore" type="button">Show more</button></div>
+</section>
+<section class="lg-sec" id="lg-compare">
+<h2>Compare with your important URLs</h2>
+<p class="sub" id="lg-csub">Paste your sitemap or a list of indexable URLs in the <b>Compare with URLs</b> tab above to see which pages the focused crawler never requested.</p>
+<div hidden="" id="lg-cbox">
+<div class="lg-stats" id="lg-cstats"></div>
+<div class="lg-bar" style="margin-top:18px">
+<div aria-label="Compare view" class="lg-seg" id="lg-cview" role="group">
+<button aria-pressed="true" data-c="never" type="button">Never requested</button>
+<button aria-pressed="false" data-c="extra" type="button">Crawled, not in your list</button>
+</div>
+</div>
+<div class="lg-tablewrap"><table class="lg-table" style="min-width:0"><tbody id="lg-ctbody"></tbody></table></div>
+<div class="lg-foot"><span class="lg-hint" id="lg-ccount"></span><button class="lg-btn lg-btn--sm" id="lg-cx" type="button"><span aria-hidden="true" class="ms">download</span>Download this list</button></div>
+</div>
+</section>
+<section class="lg-sec" id="lg-verify">
+<h2>Verify crawler IPs</h2>
+<p class="sub">Anyone can put "Googlebot" in a user agent. Google, Bing, Apple, Yandex and Baidu crawlers can be confirmed with a reverse DNS lookup followed by a forward lookup, the method these search engines document.</p>
+<div class="lg-panel">
+<p class="lg-hint" id="lg-vnote" style="margin:0 0 12px"></p>
+<div class="lg-row"><button class="lg-btn lg-btn--acc" id="lg-vgo" type="button"><span aria-hidden="true" class="ms">verified_user</span>Verify with DNS lookups</button><span class="lg-hint" id="lg-vstat"></span></div>
+<p class="lg-hint" style="margin:12px 0 0">This is the only step that uses the network: it sends the listed crawler IP addresses, and nothing else, to Google Public DNS (dns.google). The log itself stays in your browser.</p>
+</div>
+<div class="lg-tablewrap" hidden="" id="lg-vwrap" style="margin-top:16px"><table class="lg-table lg-vtable" style="min-width:640px"><thead><tr><th>IP</th><th>Claims to be</th><th style="text-align:right">Requests</th><th>Hostname</th><th>Result</th></tr></thead><tbody id="lg-vtbody"></tbody></table></div>
+</section>
+<section class="lg-sec" id="lg-export">
+<h2>Export</h2>
+<p class="sub">Take the numbers into a spreadsheet, a ticket or a client report.</p>
+<div class="lg-exports">
+<button class="lg-x lg-x--main" id="lg-x-urls" type="button"><b><span aria-hidden="true" class="ms">table_view</span>URLs for focused crawler</b><span>Every requested URL with hits, status codes, section and last request.</span></button>
+<button class="lg-x" id="lg-x-bots" type="button"><b><span aria-hidden="true" class="ms">smart_toy</span>Crawler summary</b><span>One row per bot: requests, unique URLs, status mix, first and last seen.</span></button>
+<button class="lg-x" id="lg-x-days" type="button"><b><span aria-hidden="true" class="ms">calendar_month</span>Daily activity</b><span>Requests per day for every crawler, ready for a chart.</span></button>
+<button class="lg-x" id="lg-x-find" type="button"><b><span aria-hidden="true" class="ms">download</span>Key findings</b><span>The findings list as CSV.</span></button>
+</div>
+</section>
+</div>
+</div>
+<p class="lg-hint" style="margin:14px 2px 0">Bots are identified by user agent. Use the verification step to separate real search engine crawlers from impostors.</p>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
+<div class="lg-wrap">
+<div class="lg-prose">
+<div class="lg-eyebrow">Guide</div>
+<h2 style="margin-top:22px">Why log files matter for SEO</h2>
+<p>Every SEO tool simulates a crawler. Your server logs record the real one. Each line is a request Googlebot or an AI crawler actually made, with the URL, the status code it got and the exact time. That makes logs the only direct answer to questions like: is Google crawling the pages that matter, how much crawl goes to redirects and junk URLs, how quickly new content is discovered, and which AI crawlers are reading the site.</p>
+<h2>What to look for</h2>
+<h3>Crawl waste</h3>
+<p><a href="/redirect-map-validator/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">Requests to redirects</a>, 404s, parameter URLs, internal search and faceted navigation are requests not spent on pages that can rank. On small sites this rarely matters. On sites with tens of thousands of URLs, it decides how fast new and updated pages are picked up.</p>
+<h3>Pages Googlebot never visits</h3>
+<p><a href="/xml-sitemap-analyzer/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">Compare the log with your sitemap</a>. Important URLs with no Googlebot request in 30 days are usually poorly linked internally, too deep in the structure, or seen as low value. That list is often more useful than any crawl report.</p>
+<h3>Server errors</h3>
+<p>5xx responses tell Google the server is struggling, and Google slows down crawling in response. A few on one day can be noise. Errors every day, or a spike after a release, need a developer.</p>
+<h3>Smartphone vs desktop Googlebot</h3>
+<p>With mobile-first indexing, the large majority of Googlebot requests should come from the smartphone crawler. A site still crawled mostly by desktop Googlebot is worth checking in Search Console.</p>
+<h3>AI crawlers</h3>
+<p>GPTBot, ClaudeBot, OAI-SearchBot, PerplexityBot and others now show up in most logs. The report separates AI search crawlers, user-triggered fetchers and training crawlers, so you can see whether your <a href="/robots-txt-generator/">robots.txt rules</a> or CDN settings are doing what you intended. A wall of 403 responses usually means a firewall is blocking them, not robots.txt.</p>
+<h3>Fake Googlebots</h3>
+<p>Scrapers often pretend to be Googlebot. The verification step does a reverse DNS lookup on each IP, checks that the hostname belongs to the search engine (for example <code>googlebot.com</code> or <code>search.msn.com</code>), then confirms it with a forward lookup. Requests that fail are not Google, whatever the user agent says.</p>
+<h2>Supported log formats</h2>
+<ul>
+<li><b>Apache and Nginx</b> common and combined formats, including virtual-host prefixes and extra fields after the user agent.</li>
+<li><b>W3C extended (IIS)</b>, using the <code>#Fields</code> header.</li>
+<li><b>JSON lines</b> from Cloudflare Logpush and most log pipelines. Common field names for IP, URL, status, user agent and time are detected automatically.</li>
+<li><b>Gzipped files</b> are unzipped in the browser while they are read.</li>
+</ul>
+<h2>What this tool does not do</h2>
+<p>It does not fetch any page, and it only knows what your logs contain. Logs behind a CDN may show cached responses, or miss requests the CDN answered on its own. If your host only keeps a few days of logs, ask for longer retention before you draw conclusions about crawl frequency.</p>
+<h2 id="faq">FAQ</h2>
+<div class="lg-faq">
+<details><summary>Are my log files uploaded anywhere?</summary><p>No. Files are read and analysed by JavaScript in your browser, line by line. The only optional network request is the IP verification step, which sends crawler IP addresses to Google Public DNS.</p></details>
+<details><summary>How big can the log files be?</summary><p>Files are streamed, so hundreds of megabytes work in a modern browser. Only crawler requests are kept in detail; visitor traffic is counted but not stored, which keeps memory use low.</p></details>
+<details><summary>How many days of logs do I need?</summary><p>At least two weeks, ideally 30 days or more. Googlebot visits important pages often, but deeper pages may only be requested every few weeks, so short samples overstate how many pages are never crawled.</p></details>
+<details><summary>Why do I see fewer Googlebot requests than Search Console reports?</summary><p>Search Console's crawl stats cover every host Google crawls for the property, including CDN and image hosts, and every Google crawler. Your log may only cover one server or one host. Compare like for like.</p></details>
+<details><summary>How do I verify Googlebot without sending IPs to Google DNS?</summary><p>Run the same check on your own machine: host 66.249.66.1, then host on the returned name. Or compare the IPs against the googlebot.json IP ranges Google publishes.</p></details>
+<details><summary>Does it work with Cloudflare?</summary><p>Yes, with Cloudflare Logpush HTTP request logs in JSON format. Fields like ClientIP, ClientRequestURI, EdgeResponseStatus and ClientRequestUserAgent are recognised.</p></details>
+</div>
+</div>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
+<div class="lg-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="lg-eyebrow">Log file analysis</div>
+<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Want the logs read by someone who does this daily?</h2>
+<p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">I combine your logs with a full crawl and Search Console data to <a href="/services/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">find where crawl budget leaks</a>, why important pages are skipped, and what to fix first. You get a prioritised list your developers can act on.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Log%20file%20analysis" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
+<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
+<a class="x7" href="/products/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">SEO guides</a>
+</div>
+</div>
+</section>

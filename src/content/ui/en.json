@@ -1,0 +1,58 @@
+{
+  "lang": "en",
+  "ogLocale": "en_US",
+  "menu": "Menu",
+  "switchTheme": "Switch theme",
+  "nav": [
+    { "route": "experience", "label": "Experience" },
+    { "route": "services", "label": "Services" },
+    { "route": "work", "label": "Work with me" }
+  ],
+  "navAfterTools": [
+    { "route": "products", "label": "Products" },
+    { "route": "about", "label": "About me" }
+  ],
+  "toolsLabel": "SEO tools",
+  "tools": [
+    { "route": "redirectMap", "label": "Redirect map validator", "note": "Chains, loops and conflicts" },
+    { "route": "hreflang", "label": "Hreflang validator", "note": "Return links, codes and clusters" },
+    { "route": "sitemap", "label": "XML sitemap analyzer", "note": "Limits, lastmod and duplicates" },
+    { "route": "logs", "label": "Log file analyzer", "note": "Googlebot and AI crawler activity" },
+    { "route": "robots", "label": "Robots.txt generator", "note": "Google and AI crawler access" }
+  ],
+  "footer": {
+    "name": "Vuk Stojković",
+    "about": "Technical SEO, GEO and PPC. Belgrade, Serbia. I work with clients and teams remotely.",
+    "explore": "Explore",
+    "exploreLinks": [
+      { "route": "experience", "label": "Experience" },
+      { "route": "services", "label": "Services" },
+      { "route": "work", "label": "Work with me" },
+      { "route": "about", "label": "About me" }
+    ],
+    "products": "Products",
+    "productLinks": [
+      { "hash": "google-starter-pack", "label": "Google Starter Pack and Building a Website with AI" },
+      { "hash": "technical-seo-audit", "label": "60-Minute Technical SEO Audit" },
+      { "hash": "brand-visibility", "label": "Brand Visibility on Google and in AI Answers" },
+      { "hash": "seo-ai-bundle", "label": "Complete SEO + AI Visibility Bundle" }
+    ],
+    "toolsTitle": "SEO tools",
+    "contact": "Contact",
+    "email": "Email",
+    "place": "Belgrade, Serbia · CET/CEST",
+    "rights": "Vuk Stojković. All rights reserved.",
+    "home": "Home",
+    "privacy": "Privacy policy",
+    "terms": "Terms",
+    "cookies": "Cookie settings"
+  },
+  "cookie": {
+    "title": "Cookies",
+    "text": "I use analytics cookies to see which pages help and which don’t. None are set until you choose.",
+    "privacy": "Privacy policy",
+    "accept": "Accept",
+    "reject": "Necessary only"
+  },
+  "home": "HOME"
+}

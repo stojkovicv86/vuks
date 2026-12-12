@@ -1,0 +1,38 @@
+/* Design tokens. Dark is the default theme; light via <html data-theme="light">. */
+:root {
+  --bg: #100d0e; --bg2: #0b0909; --card: #151111; --card2: #171313; --cardacc: #19100f;
+  --ph1: #221c1b; --ph2: #2b2423;
+  --line: #241e1d; --line2: #2a2322; --line3: #2f2726; --line4: #3d3432; --line5: #1d1817;
+  --btnline: #332b2a; --btnline2: #5a4b48; --accline: #3d2420; --accline2: #2e1f1d;
+  --ink: #ece6e4; --ink1: #d6cfcc; --ink2: #c9c1be; --ink3: #a9a09d; --ink4: #9a918e;
+  --ink5: #8b807d; --ink7: #8e8481;
+  --acc: #ff5c47; --acchov: #ff7a66; --acchov2: #ff8873; --onacc: #15100f;
+  --ok: #4fd1b5; --warn: #f7c948; --error: #ff7b6b;
+  --acctint: rgba(255, 92, 71, 0.12); --acctint2: rgba(255, 92, 71, 0.16);
+  --headerbg: rgb(16, 13, 14); --hamburger: #ece6e4; --sunmoon: #f7c948;
+  --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.28);
+
+  --font-ui: 'Archivo Variable', Archivo, Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+
+  --wrap: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --radius: 10px;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #faf8f5; --bg2: #f1ede7; --card: #ffffff; --card2: #ffffff; --cardacc: #eef5f2;
+  --ph1: #e9e4dc; --ph2: #ddd6cb;
+  --line: #e3ddd4; --line2: #d6cfc4; --line3: #cdc5b8; --line4: #c3baac; --line5: #ece7df;
+  --btnline: #cdc5b8; --btnline2: #8d8477; --accline: #b7d6cc; --accline2: #cde3db;
+  --ink: #15120f; --ink1: #262019; --ink2: #342d25; --ink3: #4c443b; --ink4: #554d43;
+  --ink5: #655c51; --ink7: #655c51;
+  --acc: #0f6e5c; --acchov: #0b5648; --acchov2: #0b5648; --onacc: #ffffff;
+  --ok: #0b6b7d; --warn: #8a5a00; --error: #b3261e;
+  --acctint: rgba(15, 110, 92, 0.10); --acctint2: rgba(15, 110, 92, 0.15);
+  --headerbg: rgb(250, 248, 245); --hamburger: #15120f; --sunmoon: #b07d00;
+  --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.12);
+  color-scheme: light;
+}

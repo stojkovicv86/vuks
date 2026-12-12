@@ -1,0 +1,86 @@
+@media (max-width: 880px){.hero{flex-direction: column;}
+.heroimg{order: -1; width: 100%; max-width: 260px !important; padding-top: 10px !important;}}
+.x9:hover{background: var(--acchov) !important; color: var(--onacc) !important}
+.x10:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x11:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x12:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; border-left-color: var(--acc, var(--acc-theme)) !important; transform: translateY(-3px) !important}
+.x13:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; border-left-color: var(--acc, var(--acc-theme)) !important; transform: translateY(-3px) !important}
+.x14:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; border-left-color: var(--acc, var(--acc-theme)) !important; transform: translateY(-3px) !important}
+.x15:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; border-left-color: var(--acc, var(--acc-theme)) !important; transform: translateY(-3px) !important}
+.x16:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; border-left-color: var(--acc, var(--acc-theme)) !important; transform: translateY(-3px) !important}
+.x17:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; border-left-color: var(--acc, var(--acc-theme)) !important; transform: translateY(-3px) !important}
+.x18:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x19:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x20:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x21:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x22:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x23:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x24:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x25:hover{border-color: var(--btnline2) !important; color: var(--ink) !important}
+.x26:hover{border-color: var(--acc, var(--acc-theme)) !important; transform: translateY(-3px) !important}
+.x27:hover{background: var(--acchov) !important; color: var(--onacc) !important}
+.x28:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x29:hover{border-color: var(--btnline2) !important; color: var(--ink) !important}
+.x30:hover{background: var(--cardacc) !important}
+.x31:hover{background: var(--cardacc) !important}
+.x32:hover{background: var(--cardacc) !important}
+.x33:hover{background: var(--cardacc) !important}
+.x34:hover{background: var(--cardacc) !important}
+.x35:hover{background: var(--cardacc) !important}
+.x36:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x37:hover{border-color: var(--btnline2) !important; color: var(--ink) !important}
+.x38:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x39:hover{border-color: var(--btnline2) !important; color: var(--ink) !important}
+.x40:hover{background: var(--cardacc) !important; border-color: var(--line3) !important; transform: translateY(-3px) !important}
+.x41:hover{border-color: var(--btnline2) !important; color: var(--ink) !important}
+.x42:hover{background: var(--acchov) !important; color: var(--onacc) !important}
+.x43:hover{color: var(--acc, var(--acc-theme)) !important; border-color: var(--acc, var(--acc-theme)) !important}
+.x44:hover{color: var(--acc, var(--acc-theme)) !important}
+.x45:hover{color: var(--acc, var(--acc-theme)) !important}
+.x46:hover{color: var(--acc, var(--acc-theme)) !important}
+.x47:hover{color: var(--acc, var(--acc-theme)) !important}
+.x48:hover{color: var(--acc, var(--acc-theme)) !important}
+.x49:hover{color: var(--acc, var(--acc-theme)) !important}
+.x50:hover{color: var(--acc, var(--acc-theme)) !important}
+.x51:hover{color: var(--acc, var(--acc-theme)) !important}
+.x52:hover{color: var(--acc, var(--acc-theme)) !important}
+.x53:hover{color: var(--acc, var(--acc-theme)) !important}
+.x54:hover{color: var(--acc, var(--acc-theme)) !important}
+.x55:hover{color: var(--acc, var(--acc-theme)) !important}
+@keyframes vsScan{ 0% { transform: translateY(-10%); opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { transform: translateY(110%); opacity: 0 } }
+@keyframes vsBlink{ 50% { opacity: .15 } }
+@keyframes vsFlow{ to { stroke-dashoffset: -320 } }
+@keyframes vsNode{ 0%, 100% { opacity: .35 } 45% { opacity: 1 } }
+@keyframes vsRow{ 0%, 100% { opacity: .42 } 10%, 26% { opacity: 1 } }
+@keyframes vsAlert{ 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(1.9); opacity: 0 } }
+.ctaprim:hover{background: var(--acchov) !important; color: var(--onacc) !important}
+.ctasec:hover{border-color: var(--btnline2) !important; color: var(--ink) !important}
+.toolgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1040px){.toolgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.toolc{padding:18px !important;min-height:180px !important}}
+@media (max-width:880px){.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.toolgrid{grid-template-columns:minmax(0,1fr)}}
+.toolc:hover{border-color:var(--acc-theme) !important;background:var(--cardacc) !important;transform:translateY(-3px)}
+.toolc:hover .toolc-i{transform:rotate(-8deg) scale(1.08)}
+.toolc:hover .toolc-a{transform:translateX(4px);color:var(--acc-theme) !important}
+@keyframes vsaScr{0%{opacity:0}2%,31%{opacity:1}34%,100%{opacity:0}}
+@keyframes vsaCap{0%{color:var(--ink5)}2%,31%{color:var(--acc-theme)}34%,100%{color:var(--ink5)}}
+@keyframes vsaType{0%,4%{transform:scaleX(1)}16%,60%{transform:scaleX(0)}62%,100%{transform:scaleX(1)}}
+@keyframes vsaIn{0%,8%{opacity:0}12%,60%{opacity:1}62%,100%{opacity:0}}
+@keyframes vsaFill{0%,3%{transform:scaleX(0)}28%,60%{transform:scaleX(1)}62%,100%{transform:scaleX(0)}}
+@keyframes vsaDraw{0%,5%{stroke-dashoffset:420}26%,60%{stroke-dashoffset:0}62%,100%{stroke-dashoffset:420}}
+@media (max-width: 880px){.hero{gap:0 !important}
+.hero > div:first-child{display:contents}
+.hero > div:first-child > div:last-child{order:2}
+.heroanim{order:1;flex:none !important;width:100%;max-width:420px !important;margin:36px auto 0;padding-top:0 !important}}
+@media (prefers-reduced-motion: reduce){.heroanim *{animation:none !important}
+.heroanim .s2, .heroanim .s3, .heroanim .cov{opacity:0}}
+@keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes heroLine{from{background-size:0% 4px}to{background-size:100% 4px}}
+@keyframes heroDot{0%,100%{box-shadow:0 0 0 0 var(--acctint2)}50%{box-shadow:0 0 0 6px transparent}}
+.hero h1 span{background:linear-gradient(currentColor,currentColor) 0 96%/100% 4px no-repeat}
+@media (prefers-reduced-motion: no-preference){.heroanim > svg{animation:heroUp .8s .1s cubic-bezier(.2,.7,.2,1) both}
+.hero > div > div:last-child > span > span{animation:heroDot 2.4s 1.6s ease-in-out infinite}
+.hero > div > div:last-child > span:nth-child(2) > span{animation-delay:2.4s}
+.hero > div > div:last-child > span:nth-child(3) > span{animation-delay:3.2s}}
+

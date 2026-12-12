@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "Robots.txt Generator & AI Crawler Checker | Vuk Stojković",
+    "description": "Free robots.txt generator with 16 AI crawlers. Choose who can read your site (ChatGPT, Claude, Gemini, Perplexity) or paste an existing robots.txt and see what each bot can access.",
+    "ogTitle": "Robots.txt generator and AI crawler checker",
+    "ogDescription": "Build a robots.txt for Google and AI search, or check whether your site is quietly blocking ChatGPT, Claude and Perplexity. Runs in your browser."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://vukstojkovic.com/robots-txt-generator/#app",
+          "name": "Robots.txt Generator and AI Crawler Checker",
+          "url": "https://vukstojkovic.com/robots-txt-generator/",
+          "inLanguage": "en",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free browser-based tool to build and check robots.txt files, with per-bot controls for 16 AI crawlers from OpenAI, Anthropic, Google, Perplexity, Apple, Meta and others.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@id": "https://vukstojkovic.com/#vuk"
+          },
+          "provider": {
+            "@id": "https://vukstojkovic.com/#business"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://vukstojkovic.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Robots.txt generator",
+              "item": "https://vukstojkovic.com/robots-txt-generator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://vukstojkovic.com/robots-txt-generator/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does robots.txt affect whether my site appears in ChatGPT?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. ChatGPT search uses OAI-SearchBot. If robots.txt blocks it, your pages will not be shown as sources in ChatGPT answers. Blocking GPTBot only affects model training, not search."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should I block GPTBot and ClaudeBot?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on what you sell. If the content itself is the product (paywalled articles, courses, datasets), blocking training crawlers makes sense. Businesses that sell services or products are usually better off allowing them, so future models know more about the brand."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does blocking Google-Extended remove my site from AI Overviews?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. AI Overviews is part of Google Search and relies on Googlebot. Google-Extended only controls use of your content for Gemini model training and grounding in Gemini apps."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does the robots.txt file live?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Always at the root of the host, for example https://example.com/robots.txt. Every subdomain and every protocol and port combination has its own file, so shop.example.com needs a separate robots.txt."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How quickly do crawlers pick up a change?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Google generally caches robots.txt for up to 24 hours. OpenAI and Perplexity also say changes can take around 24 hours to apply to their search crawlers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does robots.txt protect private pages?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The file is public and is a request, not access control. Reputable crawlers respect it, others may not. Protect private pages with authentication and use noindex for pages you want kept out of Google."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my robots.txt sent anywhere when I check it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Generating and checking both run in JavaScript in your browser. Nothing you type or paste is sent to a server."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

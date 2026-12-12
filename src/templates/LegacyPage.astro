@@ -1,0 +1,29 @@
+---
+/**
+ * Pages carried over as-is from the hand-coded site: the homepage (replaced in phase 3)
+ * and the five browser tools (self-contained apps with their own CSS and JS).
+ */
+import Base from '../layouts/Base.astro';
+import type { RouteKey } from '../lib/routes';
+import type { Locale } from '../lib/site';
+
+interface Props { key: string; locale: Locale; route: RouteKey; og: string; ogAlt: string; tool?: boolean }
+const { key, locale, route, og, ogAlt, tool = false } = Astro.props;
+const raw = import.meta.glob('../legacy/*/*.{html,css,js}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const data = import.meta.glob('../legacy/*/*.json', { eager: true }) as Record<string, any>;
+const d = data[`../legacy/${key}/${locale}.json`];
+const body = raw[`../legacy/${key}/body.${locale}.html`];
+const css = raw[`../legacy/${key}/style.css`];
+const js = raw[`../legacy/${key}/script.js`];
+// old token names still used inside the carried-over markup
+const aliases = ':root{--acc-theme:var(--acc);--ink6:var(--ink5)}';
+---
+<Base locale={locale} route={route} schema={d.schema} iconFont={tool} meta={{ ...d.meta, ogImage: og, ogImageAlt: ogAlt }}>
+  <style is:inline slot="head" set:html={aliases + css}></style>
+  <div class="legacy-body" set:html={body} />
+  {js.trim() && <script is:inline set:html={js}></script>}
+</Base>
+
+<style>
+  .legacy-body { display: contents; }
+</style>

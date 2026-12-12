@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "About Vuk Stojković | Technical SEO Specialist",
+    "description": "Four years of technical SEO across three companies, from philosophy to server logs. How I work, what I have owned and the full career path so far."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://vukstojkovic.com/#vuk",
+      "name": "Vuk Stojković",
+      "jobTitle": "Technical SEO Executive",
+      "description": "Freelancer specialising in search engine optimisation (SEO), generative answers (GEO) and PPC advertising.",
+      "email": "stojkovicv86@gmail.com",
+      "url": "https://vukstojkovic.com/about-me/",
+      "knowsAbout": [
+        "Technical SEO",
+        "Crawl budget",
+        "Indexation",
+        "Hreflang",
+        "Log analysis",
+        "WordPress SEO",
+        "Google Search Console",
+        "Google Analytics 4",
+        "PPC advertising"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Faculty of Philosophy, Belgrade"
+      },
+      "worksFor": {
+        "@id": "https://vukstojkovic.com/#business"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ]
+    }
+  ],
+  "hero": {
+    "crumb": "ABOUT ME",
+    "h1": "More than four years in <span class=\"accent\">technical SEO</span>",
+    "lead": "Four years, three companies, one recurring finding: what blocks visibility is almost never the text on the page.",
+    "actions": [
+      "Send an email",
+      "Download CV (PDF)"
+    ],
+    "cv": "/Vuk-Stojkovic-CV.pdf",
+    "badge": "BELGRADE, RS",
+    "photoAlt": "Vuk Stojković, SEO and GEO consultant"
+  },
+  "stats": [
+    {
+      "value": "4+",
+      "label": "years in technical SEO"
+    },
+    {
+      "value": "20+",
+      "label": "sites in parallel"
+    },
+    {
+      "value": "iGaming",
+      "label": "& crypto verticals"
+    },
+    {
+      "value": "English",
+      "label": "professional level"
+    }
+  ],
+  "story": {
+    "label": "The story",
+    "note": "Philosophy → bookshop → production → technical SEO",
+    "title": "How I got here",
+    "paras": [
+      "I studied philosophy at the Faculty of Philosophy in Belgrade, which sounds like a detour on the way to server logs. Both come down to the same thing: separating what people claim from what the data shows, then making a decision I can defend.",
+      "At <strong>Finixio</strong> I started as a junior, freelance, running technical tasks to other people’s specifications: canonicals, redirects and hreflang on the WordPress backend. That is where I saw what an audit looks like from the implementer’s side, and why a vaguely written recommendation never reaches production.",
+      "At <strong>Clickout Media</strong> the scope grew: more sites, more markets, hreflang structures and indexation in a task-driven environment with SEO and dev teams. Today I am Technical SEO Executive at <strong>Nexplay Media</strong>, where I run technical SEO across <a href=\"/experience/\">a portfolio of more than twenty WordPress sites</a> in the crypto and iGaming verticals.",
+      "Alongside that I run my own projects, B2B eCommerce and content sites, where I carry the whole job: diagnostics, implementation, on-page and backlink profile analysis. That is why I can talk to <a href=\"/products/\">the owner of a small site</a> and to a dev team of ten alike.",
+      "I use tools daily, including AI, for analysing <a href=\"/log-file-analyzer/\">crawl and log reports</a> and prioritising tasks, with a manual check on everything that goes further. AI speeds up reading the data; it does not take over the decision or the responsibility."
+    ],
+    "principles": [
+      {
+        "title": "Data before opinions",
+        "text": "Logs and crawl data show what Googlebot does. Assumptions come after that, if at all."
+      },
+      {
+        "title": "Prioritising is part of the job",
+        "text": "Eighty findings in no order is not an audit. <a href=\"/services/\">Ranking them by impact and effort</a> is what you are paying for."
+      },
+      {
+        "title": "Implemented or not",
+        "text": "A recommendation sitting in a ticket is worth nothing. So I write <a href=\"/work-with-me/\">tasks a dev team can execute</a>, and verify them."
+      },
+      {
+        "title": "Honest, even when it does not suit me",
+        "text": "If the problem is not technical, or I am not the right person for it, better you hear that from me on the first call."
+      }
+    ]
+  },
+  "career": {
+    "label": "Career",
+    "note": "The whole path, most recent first",
+    "title": "Career path",
+    "rows": [
+      {
+        "title": "Technical SEO Executive",
+        "org": "Nexplay Media SA",
+        "orgMuted": false,
+        "text": "Technical SEO across 20+ WordPress sites: audits, log analysis, crawl budget, hreflang networks, QA around deploys and work with dev teams through ticketing systems.",
+        "when": "2026–present"
+      },
+      {
+        "title": "Technical SEO Executive",
+        "org": "Clickout Media",
+        "orgMuted": false,
+        "text": "Technical tasks across several WordPress sites, hreflang structures and international SEO, resolving redirect and indexation issues in a task-driven environment.",
+        "when": "2024–2026"
+      },
+      {
+        "title": "SEO consultant · freelance",
+        "org": null,
+        "orgMuted": false,
+        "text": "B2B eCommerce and content sites: identifying and implementing technical improvements, on-page optimisation and backlink profile analysis.",
+        "when": "2026–present"
+      },
+      {
+        "title": "Junior Technical SEO · freelance",
+        "org": "Finixio",
+        "orgMuted": false,
+        "text": "Executing technical tasks to specification, WordPress backend optimisation and implementing changes based on SEO audits.",
+        "when": "2022–2024"
+      },
+      {
+        "title": "Production assistant · part-time",
+        "org": "Studio46",
+        "orgMuted": true,
+        "text": "Digital content production: commercials, podcasts and branded content, with team coordination and technical support on set.",
+        "when": "2020–present"
+      },
+      {
+        "title": "Bookshop",
+        "org": "Delfi SKC",
+        "orgMuted": true,
+        "text": "Checkout, invoicing and online orders, tracking sales and stock, daily work with customers.",
+        "when": "2016–2020"
+      },
+      {
+        "title": "BA Philosophy",
+        "org": "Faculty of Philosophy, Belgrade",
+        "orgMuted": true,
+        "text": null,
+        "when": "education"
+      }
+    ]
+  },
+  "business": {
+    "label": "Company",
+    "note": "Official data from the Serbian Business Registers Agency (APR)",
+    "title": "Business details",
+    "rows": [
+      {
+        "k": "Business name",
+        "v": "Vuk Stojković PR Veb portali i optimizacija sajtova Beograd"
+      },
+      {
+        "k": "Legal form",
+        "v": "Self-employed sole proprietor, flat-rate taxation"
+      },
+      {
+        "k": "VAT",
+        "v": "Not registered for VAT"
+      },
+      {
+        "k": "Registered address",
+        "v": "Jurija Gagarina 259, floor 13, apt. 81, 11174 Belgrade (Novi Beograd), Serbia"
+      },
+      {
+        "k": "Registration no.",
+        "v": "66713270"
+      },
+      {
+        "k": "Tax ID (PIB)",
+        "v": "113287770"
+      },
+      {
+        "k": "Main activity",
+        "v": "6312 – Web portals"
+      },
+      {
+        "k": "Operating since",
+        "v": "3 October 2022"
+      },
+      {
+        "k": "Registered for",
+        "v": "An indefinite period"
+      },
+      {
+        "k": "Email",
+        "v": "<a href=\"mailto:stojkovicv86@gmail.com\">stojkovicv86@gmail.com</a>"
+      },
+      {
+        "k": "Phone",
+        "v": "<a href=\"tel:+381642906197\">+381 (0)64 2906197</a>"
+      }
+    ]
+  },
+  "cta": {
+    "title": "This is the short version. Ask me the rest directly.",
+    "text": "Hiring, or looking for a consultant? Both conversations start with the same email.",
+    "reply": "I reply within 24h",
+    "actions": [
+      "Send an email",
+      "How working together looks"
+    ]
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "title": "SEO Guides: Practical PDF Products | Vuk Stojković",
+    "description": "Three practical SEO guides for anyone running a site alone: the Google Starter Pack, a 60-minute tech audit and brand visibility in AI answers."
+  },
+  "hero": {
+    "crumb": "PRODUCTS",
+    "h1": "Three guides <br><span class=\"accent\">for people doing it themselves</span>",
+    "lead": "The same <a href=\"/services/\">processes I use with clients</a>, written so you can apply them without me. No theory, no ten-page introduction. Just the order of moves and the tools that do the job.",
+    "badges": [
+      {
+        "icon": "download",
+        "text": "Instant download"
+      },
+      {
+        "icon": "all_inclusive",
+        "text": "Lifetime access and updates"
+      },
+      {
+        "icon": "checklist",
+        "text": "Practical, with checklists"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "google-starter-pack",
+      "img": "/assets/cover-google-starter-pack.jpg",
+      "w": 900,
+      "h": 1165,
+      "alt": "Guide cover: Google Starter Pack and Building a Website with AI",
+      "kicker": "PDF · 125 pages · EN + SR",
+      "title": "Google Starter Pack and Building a Website with AI",
+      "text": "No website yet? Build one with AI in a day. Then, step by step with screenshots: GSC via DNS, GA4, Tag Manager, Business Profile, linking to Ads, and Merchant Center for shops. It ends with an “everything is connected properly” checklist.",
+      "bonus": "+ bonus chapter: Who owns your accounts? Granting access the right way.",
+      "peek": "See inside: contents and sample pages",
+      "peekHref": "#inside-gsp",
+      "price": "$34",
+      "priceNote": "/ lifetime access",
+      "buy": "Buy the guide",
+      "url": "https://vukstojkovic8.gumroad.com/l/google-starter-pack-and-building-a-web-site-with-ai"
+    },
+    {
+      "id": "technical-seo-audit",
+      "img": "/assets/cover-60-minute-technical-seo-audit.jpg",
+      "w": 900,
+      "h": 1273,
+      "alt": "Guide cover: 60-Minute Technical SEO Audit",
+      "kicker": "PDF · 100 pages · EN + SR",
+      "title": "60-Minute Technical SEO Audit",
+      "text": "A checklist by area: indexation, crawl, speed, structure, schema and the mobile version. Plus the tools and extensions that are enough for the whole job. The core of the guide is an “impact × effort” matrix that tells you immediately what gets fixed first.",
+      "bonus": null,
+      "peek": "See inside: contents and sample pages",
+      "peekHref": "#inside-audit",
+      "price": "$24",
+      "priceNote": "/ lifetime access",
+      "buy": "Buy the guide",
+      "url": "https://vukstojkovic8.gumroad.com/l/60-minute-technical-seo-audit"
+    },
+    {
+      "id": "brand-visibility",
+      "img": "/assets/cover-brand-visibility.jpg",
+      "w": 900,
+      "h": 1350,
+      "alt": "Guide cover: Brand Visibility on Google and in AI Answers",
+      "kicker": "PDF · 115 pages · EN + SR",
+      "title": "Brand Visibility on Google and in AI Answers",
+      "text": "How Google and AI models recognise a brand as an entity: Organization schema and sameAs, consistent data everywhere, Wikidata and the mentions that count. Includes a test to check whether <a href=\"/robots-txt-generator/\">ChatGPT, Perplexity, Gemini and AI Overviews</a> mention you at all.",
+      "bonus": "+ bonus chapter: Personal branding for experts: E-E-A-T in practice, Person schema and the path to a Knowledge Panel.",
+      "peek": "See inside: contents and sample pages",
+      "peekHref": "#inside-brand",
+      "price": "$39",
+      "priceNote": "/ lifetime access",
+      "buy": "Buy the guide",
+      "url": "https://vukstojkovic8.gumroad.com/l/brand-visibility-guide-in-ai-answers"
+    }
+  ],
+  "bundle": {
+    "id": "seo-ai-bundle",
+    "img": "/assets/bundle-from-zero-to-visible.jpg",
+    "w": 1000,
+    "h": 1000,
+    "alt": "Bundle cover: From Zero to Visible, three guides",
+    "kicker": "Bundle · 3 guides · 340 pages · EN + SR",
+    "title": "Complete SEO + AI Visibility Bundle",
+    "text": "From site development to visibility on Google and in AI answers. All three guides, in the order you need them.",
+    "rows": [
+      {
+        "num": "01",
+        "name": "Google Starter Pack and Building a Website with AI",
+        "price": "$34"
+      },
+      {
+        "num": "02",
+        "name": "60-Minute Technical SEO Audit",
+        "price": "$24"
+      },
+      {
+        "num": "03",
+        "name": "Brand Visibility on Google and in AI Answers",
+        "price": "$39"
+      }
+    ],
+    "price": "$69",
+    "was": "$97",
+    "save": "save $28",
+    "priceNote": "/ lifetime access",
+    "buy": "Buy the bundle",
+    "url": "https://vukstojkovic8.gumroad.com/l/site-from-zero-to-visibility-on-google-and-ai-responses"
+  },
+  "note": [
+    "Sales go through an external platform. The button leads to the product page.",
+    "All guides are bilingual, available in English and Serbian."
+  ],
+  "inside": {
+    "eyebrow": "Inside the guides",
+    "title": "See what you get before you buy",
+    "text": "The contents and three sample pages from each guide. Click a page to enlarge it.",
+    "blocks": [
+      {
+        "id": "inside-gsp",
+        "kicker": "PDF · 125 pages",
+        "title": "Google Starter Pack and Building a Website with AI",
+        "contents": "Contents",
+        "parts": [
+          {
+            "label": "Part 1 · Build a website in a day with AI",
+            "items": [
+              "What you need",
+              "Launching Claude Design",
+              "Describe your website",
+              "Refining text, images and pages",
+              "Mobile version",
+              "Basic SEO before export",
+              "Export and a test version on GitHub",
+              "Buying a domain",
+              "Connecting the domain through Cloudflare",
+              "GitHub Pages and HTTPS",
+              "Updating the site after launch"
+            ]
+          },
+          {
+            "label": "Part 2 · Google Starter Pack",
+            "items": [
+              "Before you start",
+              "Google Search Console",
+              "Google Tag Manager",
+              "Google Analytics 4",
+              "Key events",
+              "Google Business Profile",
+              "Google Ads and connecting everything",
+              "Checklist: everything is connected",
+              "Bonus: Who owns your accounts?",
+              "Appendix: Brief for your developer"
+            ]
+          }
+        ],
+        "buy": "Buy the guide",
+        "buyHref": "#google-starter-pack",
+        "pages": [
+          {
+            "full": "/assets/guides/gsp-en-1.jpg",
+            "src": "/assets/guides/gsp-en-1-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Sample page: Connecting Google Search Console",
+            "caption": "Connecting Google Search Console",
+            "group": "gsp"
+          },
+          {
+            "full": "/assets/guides/gsp-en-2.jpg",
+            "src": "/assets/guides/gsp-en-2-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Sample page: Domain ownership verified",
+            "caption": "Domain ownership verified",
+            "group": "gsp"
+          },
+          {
+            "full": "/assets/guides/gsp-en-3.jpg",
+            "src": "/assets/guides/gsp-en-3-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Sample page: Final checklist",
+            "caption": "Final checklist",
+            "group": "gsp"
+          }
+        ]
+      },
+      {
+        "id": "inside-audit",
+        "kicker": "PDF · 100 pages",
+        "title": "60-Minute Technical SEO Audit",
+        "contents": "Contents",
+        "parts": [
+          {
+            "label": null,
+            "items": [
+              "Introduction",
+              "Preparation",
+              "Impact × effort matrix",
+              "Area 1 · Indexing · 10 min",
+              "Area 2 · Crawl · 10 min",
+              "Area 3 · Speed · 10 min",
+              "Area 4 · Structure · 10 min",
+              "Area 5 · Schema · 8 min",
+              "Area 6 · Mobile · 7 min",
+              "From audit to fix plan",
+              "Appendix: tools and glossary"
+            ]
+          }
+        ],
+        "buy": "Buy the guide",
+        "buyHref": "#technical-seo-audit",
+        "pages": [
+          {
+            "full": "/assets/guides/audit-en-1.jpg",
+            "src": "/assets/guides/audit-en-1-sm.jpg",
+            "w": 420,
+            "h": 594,
+            "alt": "Sample page: Impact × effort matrix",
+            "caption": "Impact × effort matrix",
+            "group": "audit"
+          },
+          {
+            "full": "/assets/guides/audit-en-2.jpg",
+            "src": "/assets/guides/audit-en-2-sm.jpg",
+            "w": 420,
+            "h": 594,
+            "alt": "Sample page: Search Console: DNS verification",
+            "caption": "Search Console: DNS verification",
+            "group": "audit"
+          },
+          {
+            "full": "/assets/guides/audit-en-3.jpg",
+            "src": "/assets/guides/audit-en-3-sm.jpg",
+            "w": 420,
+            "h": 594,
+            "alt": "Sample page: Redirect check: http to https",
+            "caption": "Redirect check: http to https",
+            "group": "audit"
+          }
+        ]
+      },
+      {
+        "id": "inside-brand",
+        "kicker": "PDF · 115 pages",
+        "title": "Brand Visibility on Google and in AI Answers",
+        "contents": "Contents",
+        "parts": [
+          {
+            "label": null,
+            "items": [
+              "Introduction: your brand is an entity",
+              "Two roads to a customer: classic SEO and AI search",
+              "The AI visibility test",
+              "Technical prerequisites",
+              "Organization schema, sameAs and the entity graph",
+              "Consistent data everywhere",
+              "Content AI can cite",
+              "Legal foundation: protecting your brand name",
+              "Wikidata and Wikipedia",
+              "Mentions that count",
+              "The brand Knowledge Panel",
+              "Bonus: Personal brand for experts",
+              "Appendix A: Short checklist",
+              "Appendix B: 90-day plan",
+              "Appendix C: The Google Sheets workbook"
+            ]
+          }
+        ],
+        "buy": "Buy the guide",
+        "buyHref": "#brand-visibility",
+        "pages": [
+          {
+            "full": "/assets/guides/brand-en-1.jpg",
+            "src": "/assets/guides/brand-en-1-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Sample page: Three layers of visibility",
+            "caption": "Three layers of visibility",
+            "group": "brand"
+          },
+          {
+            "full": "/assets/guides/brand-en-2.jpg",
+            "src": "/assets/guides/brand-en-2-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Sample page: AI visibility test: scoring",
+            "caption": "AI visibility test: scoring",
+            "group": "brand"
+          },
+          {
+            "full": "/assets/guides/brand-en-3.jpg",
+            "src": "/assets/guides/brand-en-3-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Sample page: 90-day plan",
+            "caption": "90-day plan",
+            "group": "brand"
+          }
+        ]
+      }
+    ]
+  },
+  "who": {
+    "label": "Who they are for",
+    "note": "And, just as important, who they are not for",
+    "yes": {
+      "title": "The guides are for you if",
+      "items": [
+        "You run a site alone or in a small team",
+        "You know something is wrong but not where to start",
+        "A consultant is not in the budget right now"
+      ]
+    },
+    "no": {
+      "title": "They are not for you if",
+      "items": [
+        "You are looking for a shortcut without the work, and there is none",
+        "You have a portfolio of sites and markets, <a href=\"/work-with-me/\">which needs an engagement</a>",
+        "The problem is already diagnosed and you need someone to implement the fix"
+      ]
+    }
+  },
+  "cta": {
+    "kicker": "If it still gets stuck",
+    "title": "A guide answers “what”. Sometimes the problem is “why specifically here”.",
+    "text": "When the checklist surfaces a problem you cannot solve on your own, see what an engagement looks like, from a one-off audit to monthly work with your team.",
+    "actions": [
+      "See how we can work together",
+      "Send an email"
+    ]
+  }
+}

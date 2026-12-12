@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Iskustvo u tehničkom SEO-u | Vuk Stojković",
+    "description": "Tri angažovanja na 20+ WordPress sajtova u iGaming i crypto industriji: auditi, log analiza, hreflang i SEO QA. Šta sam vodio na svakom od njih."
+  },
+  "hero": {
+    "crumb": "ISKUSTVO",
+    "h1": "Iskustvo",
+    "lead": "Tri angažovanja, tri različita tehnička problema. Šta je bila situacija, šta sam ja vodio i šta je bio najteži deo posla."
+  },
+  "jobs": [
+    {
+      "title": "Tehnički SEO na portfoliju od 20+ sajtova",
+      "company": "Nexplay Media SA",
+      "role": "Technical SEO Executive · 2026–danas",
+      "paras": [
+        "<strong>Situacija.</strong> Dvadeset i više WordPress sajtova u crypto i iGaming vertikali, svaki sa svojim stekom, tempom objave i istorijom migracija. Nijedan audit ne pokriva sve, potreban je sistem koji se može ponavljati.",
+        "<strong>Šta vodim.</strong> Tehničke audite kroz Screaming Frog, JetOctopus i Lumar; <a href=\"/log-file-analyzer/\">log analizu</a> radi razumevanja crawl ponašanja i optimizacije crawl budžeta; implementaciju i validaciju hreflang mreža; rešavanje <a href=\"/redirect-map-validator/\">redirect lanaca</a>, broken linkova i canonical konflikata.",
+        "<strong>Najteži deo.</strong> Sprečiti SEO regresiju na portfoliju koji se stalno menja, <a href=\"/sr/usluge/\">QA pre i posle deploy-a</a>, verifikacija na stagingu i validacija SEO kritičnih elemenata tokom migracija, sve kroz ticketing sisteme dev timova."
+      ],
+      "tags": [
+        "Log analiza",
+        "Crawl budget",
+        "Hreflang",
+        "SEO QA",
+        "Migracije",
+        "AI u analizi izveštaja"
+      ],
+      "facts": [
+        {
+          "title": "20+ sajtova",
+          "text": "Portfolio vođen paralelno, sa različitim stekom i tempom objave"
+        },
+        {
+          "title": "Log-level uvid",
+          "text": "Odluke na osnovu onoga što server logovi pokazuju o Googlebotu"
+        },
+        {
+          "title": "Bez regresije",
+          "text": "QA ciklus pre i posle deploy-a, uz verifikaciju na staging okruženju"
+        }
+      ]
+    },
+    {
+      "title": "Internacionalni SEO na više tržišta",
+      "company": "Clickout Media",
+      "role": "Technical SEO Executive · 2024–2026",
+      "paras": [
+        "<strong>Situacija.</strong> Više WordPress sajtova koji ciljaju različita tržišta i jezike. <a href=\"/hreflang-validator/\">Hreflang mreže nepotpune</a>, redirecti nasleđeni iz starih struktura, a indeksacija nepredvidiva od sajta do sajta.",
+        "<strong>Šta sam vodio.</strong> Implementaciju tehničkih SEO zadataka na portfoliju sajtova, rad na hreflang strukturama i <a href=\"/sr/usluge/\">internacionalnom SEO-u</a>, i sistematsko rešavanje problema sa redirectima, broken linkovima i indeksacijom.",
+        "<strong>Najteži deo.</strong> Task-driven okruženje gde preporuka vredi samo ako je implementirana. Rad kroz ticketing sisteme i tabele, uz usklađivanje SEO i dev timova oko prioriteta koji se menjaju nedeljno."
+      ],
+      "tags": [
+        "Hreflang mreže",
+        "Indeksacija",
+        "Redirect čišćenje",
+        "Rad sa dev timovima"
+      ],
+      "facts": [
+        {
+          "title": "Više tržišta",
+          "text": "Jezičke i regionalne verzije usklađene kroz validirane hreflang setove"
+        },
+        {
+          "title": "Paralelni rad",
+          "text": "Zadaci na više sajtova istovremeno, u strukturiranom task sistemu"
+        },
+        {
+          "title": "Implementirano",
+          "text": "Fokus na preporukama koje stignu do produkcije"
+        }
+      ]
+    },
+    {
+      "title": "Tehnički zadaci po specifikaciji",
+      "company": "Finixio",
+      "role": "Junior Technical SEO, freelance · 2022–2024",
+      "paras": [
+        "<strong>Situacija.</strong> Tuđi auditi, jasne specifikacije i WordPress sajtovi na kojima izmena mora da bude tačna iz prvog puta. Prostora za improvizaciju nije bilo.",
+        "<strong>Šta sam radio.</strong> Izvršavanje tehničkih SEO zadataka prema specifikaciji, optimizaciju WordPress backenda, canonical, redirecti, hreflang i implementaciju promena na osnovu SEO audita.",
+        "<strong>Šta sam naučio.</strong> Preciznost i disciplinu rada po zahtevu: kako audit izgleda sa strane onoga ko ga implementira i zašto nejasno napisana preporuka nikada ne stigne do produkcije."
+      ],
+      "tags": [
+        "WordPress backend",
+        "Canonical",
+        "Redirecti",
+        "Implementacija audita"
+      ],
+      "facts": [
+        {
+          "title": "Po specifikaciji",
+          "text": "Izmene izvedene tačno kako je definisano, bez improvizacije na produkciji"
+        },
+        {
+          "title": "Backend fokus",
+          "text": "Rad u samoj WordPress postavci, šire od podešavanja SEO plugina"
+        },
+        {
+          "title": "Temelj",
+          "text": "Mesto gde se rutina tehničkog SEO-a pretvorila u praksu"
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "label": "Alati i veštine",
+    "note": "Ono čime radim svakodnevno",
+    "groups": [
+      {
+        "title": "Crawl i dijagnostika",
+        "items": [
+          "Screaming Frog",
+          "JetOctopus",
+          "Lumar",
+          "Analiza server logova"
+        ]
+      },
+      {
+        "title": "Analitika i podaci",
+        "items": [
+          "Google Search Console",
+          "Google Analytics 4",
+          "Ahrefs",
+          "Semrush"
+        ]
+      },
+      {
+        "title": "Oblasti",
+        "items": [
+          "Crawl, indeksacija, log analiza",
+          "Hreflang i internacionalni SEO",
+          "WordPress SEO",
+          "On-page i tehnički auditi"
+        ]
+      },
+      {
+        "title": "Način rada",
+        "items": [
+          "QA i SEO validacija",
+          "Tiketi, staging, deploy provere",
+          "AI za analizu tehničkih izveštaja",
+          "AI za podršku u sadržaju"
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "title": "Imaš sajt sa sličnim problemom?",
+    "text": "Pošalji URL i opiši šta te brine. Pogledam sajt pre poziva i kažem ti šta vidim.",
+    "actions": [
+      "Pošalji email",
+      "Vidi planove saradnje"
+    ]
+  }
+}

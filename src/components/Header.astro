@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import Wolf from './Wolf.astro';
+import { href, switchHref, type RouteKey } from '../lib/routes';
+import type { Locale } from '../lib/site';
+import en from '../content/ui/en.json';
+import sr from '../content/ui/sr.json';
+
+interface Props { locale: Locale; route: RouteKey }
+const { locale, route } = Astro.props;
+const t = locale === 'sr' ? sr : en;
+const other = switchHref(route, locale);
+const toolRoutes = t.tools.map((x) => x.route);
+const onTool = toolRoutes.includes(route);
+const cur = (r: string) => (r === route ? { 'aria-current': 'page' } : {});
+const langs = [
+  { code: 'en' as Locale, label: 'EN' },
+  { code: 'sr' as Locale, label: 'SR' },
+];
+---
+<header class="site-header">
+  <div class="hdr">
+    <a class="brand" href={href('home', locale)}><Wolf class="brand-mark" />Vuk Stojković</a>
+    <input type="checkbox" id="nav-toggle" class="navt" aria-label={t.menu} />
+    <label for="nav-toggle" class="navb"><span></span><span></span><span></span></label>
+    <nav class="nav">
+      {t.nav.map((n) => <a class="nav-a" href={href(n.route as RouteKey, locale)} {...cur(n.route)}>{n.label}</a>)}
+      <div class:list={['navdd', onTool && 'is-on']}>
+        <button class="navdd-t" type="button" aria-haspopup="true" aria-expanded="false">{t.toolsLabel}<Icon name="expand_more" size={18} /></button>
+        <div class="navdd-m">
+          <div class="navdd-b">
+            {t.tools.map((x) => <a class="navdd-i" href={href(x.route as RouteKey, locale)} {...cur(x.route)}><b>{x.label}</b><span>{x.note}</span></a>)}
+          </div>
+        </div>
+      </div>
+      {t.navAfterTools.map((n) => <a class="nav-a" href={href(n.route as RouteKey, locale)} {...cur(n.route)}>{n.label}</a>)}
+      <button class="theme-btn" type="button" data-theme-toggle aria-label={t.switchTheme}><Icon name="dark_mode" size={18} class="t-dark" /><Icon name="light_mode" size={18} class="t-light" /></button>
+      <div class="lang">
+        {langs.map((l) => l.code === locale
+          ? <span class="lang-on">{l.label}</span>
+          : <a class="lang-a" href={other} hreflang={l.code === 'sr' ? 'sr-Latn' : 'en'}>{l.label}</a>)}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--headerbg); border-bottom: 1px solid var(--acc); }
+  .hdr { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .brand:hover { color: var(--ink); }
+  .brand :global(.brand-mark) { flex: none; color: var(--acc); }
+  .nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 34px); flex-wrap: wrap; }
+  .nav-a { font-size: 15px; font-weight: 500; color: var(--ink2); padding: 6px 0; border-bottom: 1px solid transparent; white-space: nowrap; }
+  .nav-a:hover, .nav-a[aria-current="page"] { color: var(--ink); border-color: var(--acc); }
+  .theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid var(--line2); border-radius: 999px; background: transparent; color: var(--sunmoon); cursor: pointer; padding: 0; }
+  .theme-btn:hover { border-color: var(--btnline2); }
+  .theme-btn :global(.t-dark) { display: none; }
+  :global(:root[data-theme="light"]) .theme-btn :global(.t-light) { display: none; }
+  :global(:root[data-theme="light"]) .theme-btn :global(.t-dark) { display: inline-block; }
+  .lang { display: flex; align-items: center; border: 1px solid var(--line2); border-radius: 999px; padding: 3px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; line-height: 1.6; }
+  .lang-on { padding: 5px 11px; border-radius: 999px; background: var(--acc); color: var(--onacc); font-weight: 500; }
+  .lang-a { padding: 5px 11px; border-radius: 999px; color: var(--ink5); }
+  .lang-a:hover { color: var(--ink); }
+
+  .navt { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .navb { display: none; }
+
+  .navdd { position: relative; display: flex; align-items: center; }
+  .navdd-t { display: inline-flex; align-items: center; gap: 3px; font: 500 15px var(--font-ui); line-height: 1.6; color: var(--ink2); padding: 6px 0; background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+  .navdd-t :global(.ic) { transition: transform .2s; }
+  .navdd:hover .navdd-t, .navdd:focus-within .navdd-t, .navdd.is-on .navdd-t { color: var(--ink); border-bottom-color: var(--acc); }
+  .navdd:hover .navdd-t :global(.ic), .navdd:focus-within .navdd-t :global(.ic) { transform: rotate(180deg); }
+  .navdd-m { position: absolute; top: 100%; left: -18px; padding-top: 12px; min-width: 290px; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .18s, transform .18s, visibility .18s; z-index: 60; }
+  .navdd:hover .navdd-m, .navdd:focus-within .navdd-m { opacity: 1; visibility: visible; transform: none; }
+  .navdd-b { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--card); border: 1px solid var(--line3); border-radius: 14px; box-shadow: var(--shadow-pop); }
+  .navdd-i { display: flex; flex-direction: column; gap: 2px; padding: 11px 12px; border-radius: 9px; color: var(--ink); line-height: 1.6; }
+  .navdd-i:hover { background: var(--cardacc); color: var(--ink); }
+  .navdd-i b { font-size: 15px; font-weight: 600; }
+  .navdd-i span { font-size: 13px; color: var(--ink5); }
+
+  @media (max-width: 1040px) {
+    .navb { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; cursor: pointer; margin-left: auto; }
+    .navb span { display: block; width: 22px; height: 2px; background: var(--hamburger); border-radius: 2px; transition: transform .2s, opacity .2s; }
+    .nav { display: none; position: absolute; left: 0; right: 0; top: 72px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px var(--gutter) 22px; flex-wrap: nowrap; max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; }
+    .nav > * { flex-shrink: 0; }
+    .navt:checked ~ .nav { display: flex; }
+    .navt:focus-visible + .navb { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+    .nav > .nav-a { font-size: 17px; padding: 12px 0; width: 100%; border-bottom: 1px solid var(--line5); }
+    .nav > .lang { margin-top: 14px; }
+    .navt:checked + .navb span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .navt:checked + .navb span:nth-child(2) { opacity: 0; }
+    .navt:checked + .navb span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .navdd { flex-direction: column; align-items: stretch; width: 100%; margin-top: 0; }
+    .navdd-t { font-size: 17px; padding: 12px 0; width: 100%; border-bottom: 1px solid var(--line5) !important; justify-content: space-between; }
+    .navdd-t :global(.ic) { transform: none !important; }
+    .navdd.is-open .navdd-t :global(.ic) { transform: rotate(180deg) !important; }
+    .navdd-m { position: static; display: none; opacity: 1; visibility: visible; transform: none; padding: 0; min-width: 0; }
+    .navdd.is-open .navdd-m { display: block; }
+    .navdd-b { background: transparent; border: 0; box-shadow: none; padding: 0; }
+    .navdd-i { padding: 12px 0 12px 16px; border-radius: 0; border-bottom: 1px solid var(--line5); }
+  }
+</style>
+
+<script>
+  // mobile: tap toggles the tools dropdown
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element)?.closest?.('.navdd-t');
+    if (!b || !matchMedia('(max-width: 1040px)').matches) return;
+    const open = b.parentElement!.classList.toggle('is-open');
+    b.setAttribute('aria-expanded', String(open));
+  });
+</script>

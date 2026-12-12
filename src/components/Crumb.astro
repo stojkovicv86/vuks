@@ -1,0 +1,10 @@
+---
+import { href } from '../lib/routes';
+import type { Locale } from '../lib/site';
+import en from '../content/ui/en.json';
+import sr from '../content/ui/sr.json';
+interface Props { locale: Locale; label: string }
+const { locale, label } = Astro.props;
+const t = locale === 'sr' ? sr : en;
+---
+<div class="crumb"><a href={href('home', locale)}>{t.home}</a> &nbsp;/&nbsp; {label}</div>

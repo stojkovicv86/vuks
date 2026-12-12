@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Hreflang Validator: Return Links, Codes & Clusters | Vuk Stojković",
+    "description": "Free hreflang validator. Upload a CSV, a Screaming Frog export or an XML sitemap and find invalid codes, missing return links, conflicts and missing self-references. Export a clean hreflang sitemap.",
+    "ogTitle": "Hreflang validator: return links, codes and clusters",
+    "ogDescription": "Validate hreflang before launch. Works with mapping sheets, Screaming Frog exports and XML sitemaps, shows every page set as a matrix and exports clean annotations. Runs in your browser."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://vukstojkovic.com/hreflang-validator/#app",
+          "name": "Hreflang Validator",
+          "url": "https://vukstojkovic.com/hreflang-validator/",
+          "inLanguage": "en",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free browser-based hreflang validator. Checks language and region codes, return links, self-references, conflicts and x-default in mapping sheets, Screaming Frog exports and XML sitemaps, shows each page set as a matrix and exports clean hreflang annotations.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@id": "https://vukstojkovic.com/#vuk"
+          },
+          "provider": {
+            "@id": "https://vukstojkovic.com/#business"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://vukstojkovic.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hreflang validator",
+              "item": "https://vukstojkovic.com/hreflang-validator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://vukstojkovic.com/hreflang-validator/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is my file uploaded anywhere?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The file is read and processed by JavaScript in your browser. Nothing is sent to a server, so unreleased URL structures and client data stay private."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which Screaming Frog export should I use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Crawl the site with hreflang extraction enabled, open the Hreflang tab and export All. Address becomes the page, and every HTML hreflang N and HTML hreflang N URL pair becomes one annotation. Sitemap hreflang columns work the same way."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is a missing self-reference an error?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Google's documentation asks every language version to list itself as well as all other versions. In practice a missing self-reference rarely breaks a cluster on its own, so the validator reports it as a warning rather than an error."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need x-default?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No, it is optional. It tells search engines which URL to show users whose language or region matches none of your versions, usually a language selector or the main international page. The validator lists page sets without one as a notice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can one URL be used for several hreflang codes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, as long as it is the same language. One English page can serve en, en-GB and en-IE. The validator only flags a URL that is assigned two different languages, such as de and fr."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it check canonicals and status codes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It validates the annotations in the file and does not request any URL. Hreflang pointing to redirected, non-200 or canonicalised URLs is ignored by Google, so crawl the URLs in the export as well before launch."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Log File Analyzer: Googlebot & AI Crawler Activity | Vuk Stojković",
+    "description": "Free log file analyzer for SEO. Load Apache, Nginx, IIS or JSON logs and see how Googlebot, Bingbot and AI crawlers really crawl your site: status codes, sections, parameters, missed pages and fake Googlebots.",
+    "ogTitle": "Log file analyzer: Googlebot and AI crawler activity",
+    "ogDescription": "See what Googlebot, Bingbot and AI crawlers actually do on your site. Status codes, crawl waste, missed pages and fake bots, straight from your server logs. Runs in your browser."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://vukstojkovic.com/log-file-analyzer/#app",
+          "name": "Log File Analyzer",
+          "url": "https://vukstojkovic.com/log-file-analyzer/",
+          "inLanguage": "en",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free browser-based server log analyzer for SEO. Reads Apache, Nginx, IIS and JSON logs, including gzip, and reports how Googlebot, Bingbot and AI crawlers crawl a site: status codes, sections, parameters, pages never requested and fake Googlebots.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@id": "https://vukstojkovic.com/#vuk"
+          },
+          "provider": {
+            "@id": "https://vukstojkovic.com/#business"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://vukstojkovic.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Log file analyzer",
+              "item": "https://vukstojkovic.com/log-file-analyzer/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://vukstojkovic.com/log-file-analyzer/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my log files uploaded anywhere?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Files are read and analysed by JavaScript in your browser, line by line. The only optional network request is the IP verification step, which sends crawler IP addresses to Google Public DNS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How big can the log files be?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Files are streamed, so hundreds of megabytes work in a modern browser. Only crawler requests are kept in detail; visitor traffic is counted but not stored, which keeps memory use low."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many days of logs do I need?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At least two weeks, ideally 30 days or more. Googlebot visits important pages often, but deeper pages may only be requested every few weeks, so short samples overstate how many pages are never crawled."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do I see fewer Googlebot requests than Search Console reports?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Search Console's crawl stats cover every host Google crawls for the property, including CDN and image hosts, and every Google crawler. Your log may only cover one server or one host. Compare like for like."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I verify Googlebot without sending IPs to Google DNS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run the same check on your own machine: host 66.249.66.1, then host on the returned name. Or compare the IPs against the googlebot.json IP ranges Google publishes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it work with Cloudflare?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, with Cloudflare Logpush HTTP request logs in JSON format. Fields like ClientIP, ClientRequestURI, EdgeResponseStatus and ClientRequestUserAgent are recognised."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

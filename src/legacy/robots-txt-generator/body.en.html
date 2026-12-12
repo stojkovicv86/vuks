@@ -1,0 +1,190 @@
+<section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
+<div class="rb-wrap">
+<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">Robots.txt generator</span></nav>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  Crawling  ·  AI search</div>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Robots.txt generator <span style="color: var(--acc, var(--acc-theme))">for AI crawlers</span></h1>
+<p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Decide who gets to read your site: Google, ChatGPT, Claude, Gemini, Perplexity and a dozen other AI crawlers. Build a clean robots.txt in a couple of minutes, or paste the one you have and see, bot by bot, whether you are quietly blocking AI search.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>16 AI crawlers</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Checker for existing files</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Google's matching rules</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Runs in your browser</span>
+</div>
+</div>
+</section>
+<section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
+<div class="rb-wrap">
+<div class="rb-card" id="tool">
+<div aria-label="Choose a mode" class="rb-tabs" role="tablist">
+<button aria-controls="panel-gen" aria-selected="true" class="rb-tab" id="tab-gen" role="tab" type="button"><span aria-hidden="true" class="ms">tune</span>Build robots.txt</button>
+<button aria-controls="panel-chk" aria-selected="false" class="rb-tab" id="tab-chk" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="ms">fact_check</span>Check an existing file</button>
+</div>
+<!-- GENERATOR -->
+<div aria-labelledby="tab-gen" id="panel-gen" role="tabpanel">
+<div class="rb-grid">
+<div class="rb-col">
+<div class="rb-step">
+<div class="rb-step-h"><span class="rb-step-n">01</span><h2>Base rules</h2><p>Apply to Google, Bing and every other crawler.</p></div>
+<div class="rb-fields">
+<div class="rb-row">
+<div class="rb-field">
+<label class="rb-label" for="g-domain">Site address</label>
+<input autocapitalize="off" autocomplete="off" class="rb-input" id="g-domain" inputmode="url" placeholder="example.com" spellcheck="false" type="text"/>
+</div>
+<div class="rb-field">
+<label class="rb-label" for="g-platform">Platform</label>
+<select class="rb-select" id="g-platform">
+<option value="wordpress">WordPress</option>
+<option value="woocommerce">WooCommerce store</option>
+<option value="static">Static or custom site</option>
+<option value="custom">Custom rules</option>
+</select>
+</div>
+</div>
+<div class="rb-row">
+<div class="rb-field">
+<label class="rb-label" for="g-dis">Disallow paths</label>
+<textarea class="rb-ta" id="g-dis" placeholder="/admin/" spellcheck="false"></textarea>
+<span class="rb-hint">One path per line. <code>*</code> and <code>$</code> work.</span>
+</div>
+<div class="rb-field">
+<label class="rb-label" for="g-allow">Allow exceptions</label>
+<textarea class="rb-ta" id="g-allow" placeholder="/admin/public/" spellcheck="false"></textarea>
+<span class="rb-hint" id="g-plat-hint">Exceptions inside disallowed folders.</span>
+</div>
+</div>
+<div class="rb-field">
+<label class="rb-label" for="g-sitemap">Sitemap</label>
+<textarea class="rb-ta" id="g-sitemap" placeholder="https://example.com/sitemap.xml" spellcheck="false" style="min-height:64px"></textarea>
+<span class="rb-hint">Full URL, one per line. On WordPress with Yoast or Rank Math it is usually <code>/sitemap_index.xml</code>.</span>
+</div>
+</div>
+</div>
+<div class="rb-step">
+<div class="rb-step-h"><span class="rb-step-n">02</span><h2>AI crawlers</h2><p>Pick a preset or set each crawler on its own.</p></div>
+<div class="rb-presets" id="g-presets">
+<button aria-pressed="true" class="rb-preset" data-preset="all" type="button"><strong>Maximum visibility</strong><span>Every AI crawler can read the site.</span><em>Best for most businesses</em></button>
+<button aria-pressed="false" class="rb-preset" data-preset="notrain" type="button"><strong>Visible, no training</strong><span>AI can cite you, but not train on your content.</span></button>
+<button aria-pressed="false" class="rb-preset" data-preset="none" type="button"><strong>Block all AI</strong><span>You drop out of ChatGPT, Claude and Perplexity search.</span></button>
+</div>
+<div class="rb-cats" id="g-bots"></div>
+<label class="rb-check"><input checked="" id="g-explicit" type="checkbox"/><span>List allowed AI crawlers by name too. The file is easier to read and makes it explicit that they are welcome.</span></label>
+</div>
+</div>
+<div class="rb-out">
+<div class="rb-code-card">
+<div class="rb-code-top">
+<b><span aria-hidden="true" class="ms">description</span>robots.txt <small id="g-lines"></small></b>
+<div class="rb-btns">
+<button class="rb-btn rb-btn--sm" id="g-copy" type="button"><span aria-hidden="true" class="ms">content_copy</span>Copy</button>
+<button class="rb-btn rb-btn--sm rb-btn--acc" id="g-dl" type="button"><span aria-hidden="true" class="ms">download</span>Download</button>
+</div>
+</div>
+<pre aria-live="polite" class="rb-code" id="g-code"></pre>
+</div>
+<div aria-live="polite" class="rb-notes" id="g-notes"></div>
+</div>
+</div>
+</div>
+<!-- CHECKER -->
+<div aria-labelledby="tab-chk" hidden="" id="panel-chk" role="tabpanel">
+<div class="rb-grid">
+<div class="rb-col">
+<div class="rb-step">
+<div class="rb-step-h"><span class="rb-step-n">01</span><h2>Paste your robots.txt</h2><p>Open <code>yoursite.com/robots.txt</code>, copy everything and paste it here.</p></div>
+<label class="rb-sr" for="c-text">robots.txt contents</label>
+<textarea class="rb-ta rb-chk-ta" id="c-text" placeholder="User-agent: *
+Disallow: /wp-admin/
+
+Sitemap: https://example.com/sitemap_index.xml" spellcheck="false"></textarea>
+<div class="rb-actions">
+<button class="rb-btn rb-btn--acc" id="c-run" type="button"><span aria-hidden="true" class="ms">fact_check</span>Check robots.txt</button>
+<button class="rb-btn" id="c-sample" type="button">Load a sample</button>
+</div>
+<span class="rb-hint">The check runs in your browser. Nothing is sent to a server.</span>
+</div>
+</div>
+<div class="rb-out" id="c-out">
+<div class="rb-empty"><span aria-hidden="true" class="ms">smart_toy</span><b>Which crawlers does your site let in?</b>You will see the status for Google, Bing and 16 AI crawlers here, plus any errors in the file.</div>
+</div>
+</div>
+<div id="c-detail"></div>
+</div>
+</div>
+<p class="rb-hint" style="margin:14px 2px 0">This builds and reads the file itself, it does not fetch your live robots.txt. CDN or firewall rules (for example Cloudflare's AI crawler blocking) can still stop a bot that robots.txt allows.</p>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
+<div class="rb-wrap">
+<div class="rb-prose">
+<div class="rb-eyebrow">Guide</div>
+<h2 style="margin-top:22px">Why robots.txt matters for AI search</h2>
+<p>Robots.txt is a plain text file at <code>example.com/robots.txt</code>. Crawlers read it before anything else on the host, because it tells them where they may and may not go. For years only Google, Bing and a few SEO tools cared. Now the crawlers behind ChatGPT, Claude, Gemini, Perplexity and other AI products read it too.</p>
+<p>That is where things go wrong. Plenty of sites block AI crawlers without anyone deciding to: a security plugin, a template copied from a forum, a hosting default. The owner has no idea. Then a buyer asks ChatGPT for the best agency in their city, the assistant cannot read the site, and it recommends a competitor instead.</p>
+<h2>Three kinds of AI crawlers</h2>
+<p>AI crawlers do different jobs. Before blocking any of them, know which job you are switching off.</p>
+</div>
+<div class="rb-types">
+<div class="rb-type"><b><span aria-hidden="true" class="ms" style="color:var(--rb-ok)">travel_explore</span>AI search</b><p>Build the index AI assistants pick sources and links from. Examples: <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>.</p><p class="rb-imp">Block them and you stop appearing as a cited source in AI answers.</p></div>
+<div class="rb-type"><b><span aria-hidden="true" class="ms" style="color:var(--rb-info)">person_search</span>User-triggered fetchers</b><p>Open a page when a user asks for it in a chat, for example by pasting your link. Examples: <code>ChatGPT-User</code>, <code>Claude-User</code>.</p><p class="rb-imp">Block them and the assistant cannot read your page even when a user asks it to.</p></div>
+<div class="rb-type"><b><span aria-hidden="true" class="ms" style="color:var(--rb-warn)">model_training</span>Model training</b><p>Collect content to train future models. Examples: <code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>CCBot</code>.</p><p class="rb-imp">Block them and new models know less about you, but AI search can still cite you.</p></div>
+</div>
+<div class="rb-prose">
+<h2>Should you block AI crawlers?</h2>
+<p>For most businesses, no. If you sell services or products, you want AI assistants to know about you and recommend you. Every blocked crawler is one less channel where buyers can find you.</p>
+<ul>
+<li><b>Service businesses, agencies, SaaS, local firms:</b> pick "Maximum visibility".</li>
+<li><b>Online stores:</b> also "Maximum visibility", with cart, checkout, account and filter URLs disallowed.</li>
+<li><b>Publishers whose content is the product</b> (paywalled articles, courses, datasets): "Visible, no training". AI search can still cite you and send visits, but the training crawlers stay out.</li>
+</ul>
+<p>Blocking every AI crawler only makes sense if you genuinely want no presence in AI answers at all.</p>
+<h2>Google AI Overviews and Google-Extended</h2>
+<p>A common mix-up: <code>Google-Extended</code> does not decide whether you appear in AI Overviews or AI Mode. Those are part of Google Search and use the same <code>Googlebot</code> as the regular results. Google-Extended controls whether Google may use your content to train Gemini models and to ground answers in Gemini apps.</p>
+<p>So never block Googlebot if you want to be in AI Overviews. The same goes for <code>Bingbot</code>: Microsoft Copilot leans on Bing's index.</p>
+<h2>How to deploy the file</h2>
+<h3>WordPress</h3>
+<p>In Yoast SEO go to <b>Yoast SEO › Tools › File editor</b>. In Rank Math it is <b>Rank Math › General Settings › Edit robots.txt</b>. Paste the generated file and save. If a physical robots.txt already exists in the site root, it wins over the plugin and you need to edit that file instead.</p>
+<h3>Other servers</h3>
+<p>Download the file and upload it to the web root (often <code>public_html</code>) via your host's file manager, SFTP or your deploy pipeline. It must be named exactly <code>robots.txt</code>, served as plain text with a 200 status, and reachable at <code>yoursite.com/robots.txt</code>.</p>
+<h3>Shopify</h3>
+<p>Shopify generates robots.txt itself. Changes go through the <code>robots.txt.liquid</code> template in your theme, so carry over only the AI crawler groups from the generator.</p>
+<h3>Cloudflare and other CDNs</h3>
+<p>If the site runs through Cloudflare, check the AI crawler settings in the dashboard. Cloudflare can <a href="/log-file-analyzer/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">block AI bots at the edge</a> before they ever reach robots.txt, and in that case even a perfect file does nothing. The same applies to WAF rules and bot protection on other CDNs.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><b><code>Disallow: /</code> <a href="/services/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">left over from staging</a>.</b> The test site blocks everything and the line survives the launch. Google and AI see nothing.</li>
+<li><b>Blocked CSS and JavaScript.</b> Rules like <code>Disallow: /wp-content/</code> stop Google from rendering the page properly.</li>
+<li><b>Robots.txt instead of noindex.</b> A disallowed URL can still be indexed from links, just without a snippet. To keep a page out of Google, let it be crawled and use <code>noindex</code>.</li>
+<li><b>Outdated bot names.</b> <code>anthropic-ai</code> and <code>Claude-Web</code> no longer do anything. Anthropic now uses <code>ClaudeBot</code>, <code>Claude-SearchBot</code> and <code>Claude-User</code>.</li>
+<li><b>Treating robots.txt as security.</b> The file is public and a request, not a lock. Put private pages behind authentication.</li>
+</ul>
+<h2>How the checker reads your file</h2>
+<p>The checker follows the rules in Google's robots.txt documentation and RFC 9309. Each crawler uses only the group that names it, and falls back to <code>User-agent: *</code> when no group does. Groups that name the same crawler are merged. Inside the group, the longest matching path wins, and when an <code>Allow</code> and a <code>Disallow</code> rule are equally long, <code>Allow</code> wins.</p>
+<p>That is why a site with <code>User-agent: GPTBot</code> and an empty rule set is not "inheriting" your general disallows: GPTBot ignores the <code>*</code> group as soon as it has its own. The per-bot table shows which group each crawler actually used.</p>
+<h2 id="faq">FAQ</h2>
+<div class="rb-faq">
+<details><summary>Does robots.txt affect whether my site appears in ChatGPT?</summary><p>Yes. ChatGPT search uses OAI-SearchBot. If robots.txt blocks it, your pages will not be shown as sources in ChatGPT answers. Blocking GPTBot only affects model training, not search.</p></details>
+<details><summary>Should I block GPTBot and ClaudeBot?</summary><p>It depends on what you sell. If the content itself is the product (paywalled articles, courses, datasets), blocking training crawlers makes sense. Businesses that sell services or products are usually better off allowing them, so future models know more about the brand.</p></details>
+<details><summary>Does blocking Google-Extended remove my site from AI Overviews?</summary><p>No. AI Overviews is part of Google Search and relies on Googlebot. Google-Extended only controls use of your content for Gemini model training and grounding in Gemini apps.</p></details>
+<details><summary>Where does the robots.txt file live?</summary><p>Always at the root of the host, for example https://example.com/robots.txt. Every subdomain and every protocol and port combination has its own file, so shop.example.com needs a separate robots.txt.</p></details>
+<details><summary>How quickly do crawlers pick up a change?</summary><p>Google generally caches robots.txt for up to 24 hours. OpenAI and Perplexity also say changes can take around 24 hours to apply to their search crawlers.</p></details>
+<details><summary>Does robots.txt protect private pages?</summary><p>No. The file is public and is a request, not access control. Reputable crawlers respect it, others may not. Protect private pages with authentication and use noindex for pages you want kept out of Google.</p></details>
+<details><summary>Is my robots.txt sent anywhere when I check it?</summary><p>No. Generating and checking both run in JavaScript in your browser. Nothing you type or paste is sent to a server.</p></details>
+</div>
+</div>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
+<div class="rb-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="rb-eyebrow">Technical SEO and AI visibility</div>
+<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Access is only the first step.</h2>
+<p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">Robots.txt opens the door. For ChatGPT, Gemini and AI Overviews to actually recommend you, the site has to be crawlable end to end and say clearly who you are and what you do. I audit crawl access, rendering and structured data, and give you a fix list your developers can work through.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Robots.txt%20and%20AI%20crawler%20review" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
+<a class="x7" href="/products/#brand-visibility" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Brand Visibility on Google and in AI Answers</a>
+<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
+</div>
+</div>
+</section>

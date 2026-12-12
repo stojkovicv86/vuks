@@ -1,0 +1,236 @@
+<section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
+<div class="sm-wrap">
+<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">XML sitemap analyzer</span></nav>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  Crawling  ·  Technical SEO</div>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">XML sitemap <span style="color: var(--acc, var(--acc-theme))">analyzer</span></h1>
+<p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Audit the whole sitemap set in one go: the index, every child sitemap, gzip and text sitemaps. See what breaks the protocol, which URLs don't belong, whether lastmod can be trusted, and which important pages the sitemap forgot.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Index + children together</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>.xml, .xml.gz and .txt</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Compare with a crawl</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Your files never leave the browser</span>
+</div>
+</div>
+</section>
+<section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
+<div class="sm-wrap">
+<div class="sm-card" id="tool">
+<div class="sm-load">
+<div>
+<div class="sm-h"><span class="n">01</span><h2>Load your sitemaps</h2><p>Drop one file or the whole set: index and child sitemaps together, so they can be checked against each other.</p></div>
+<label class="sm-drop" id="sm-drop">
+<input accept=".xml,.gz,.txt,application/xml,text/xml,text/plain,application/gzip" aria-label="Upload sitemap files" id="sm-input" multiple="" type="file"/>
+<span aria-hidden="true" class="ms">upload_file</span>
+<span><b>Drop sitemap files or click to browse</b><small>.xml · .xml.gz · .txt  |  several files at once</small></span>
+</label>
+<div aria-label="Other ways to add a sitemap" class="sm-tabs" role="tablist">
+<button aria-controls="sm-p-paste" aria-selected="true" id="sm-t-paste" role="tab" type="button">Paste XML</button>
+<button aria-controls="sm-p-cmp" aria-selected="false" id="sm-t-cmp" role="tab" tabindex="-1" type="button">Compare with a URL list</button>
+</div>
+<div aria-labelledby="sm-t-paste" class="sm-pane" id="sm-p-paste" role="tabpanel">
+<label class="sm-hint" for="sm-paste" style="display:block;margin-bottom:8px">Paste a sitemap or sitemap index. Add as many as you like, one at a time.</label>
+<textarea class="sm-ta" id="sm-paste" placeholder='&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;&lt;loc&gt;https://example.com/&lt;/loc&gt;&lt;/url&gt;
+&lt;/urlset&gt;' spellcheck="false"></textarea>
+<div class="sm-row" style="margin-top:10px"><button class="sm-btn sm-btn--acc" id="sm-paste-go" type="button"><span aria-hidden="true" class="ms">add</span>Add pasted sitemap</button></div>
+</div>
+<div aria-labelledby="sm-t-cmp" class="sm-pane" hidden="" id="sm-p-cmp" role="tabpanel">
+<label class="sm-hint" for="sm-cmp" style="display:block;margin-bottom:8px">Paste the URLs that <b>should</b> be in the sitemap, for example indexable HTML pages from a Screaming Frog crawl. One per line, or any text containing URLs.</label>
+<textarea class="sm-ta" id="sm-cmp" placeholder="https://example.com/
+https://example.com/services/
+https://example.com/blog/post-1/" spellcheck="false"></textarea>
+<div class="sm-row" style="margin-top:10px;justify-content:space-between">
+<label class="sm-chk"><input id="sm-cmp-slash" type="checkbox"/><span>Ignore trailing slash differences</span></label>
+<label class="sm-btn sm-btn--sm" style="position:relative"><span aria-hidden="true" class="ms">upload</span>Load list file<input accept=".txt,.csv,.tsv,text/plain,text/csv" aria-label="Upload URL list" id="sm-cmp-file" style="position:absolute;inset:0;opacity:0;cursor:pointer" type="file"/></label>
+</div>
+<span class="sm-hint" id="sm-cmp-n"></span>
+</div>
+<div class="sm-msg" hidden="" id="sm-msg" role="alert"></div>
+<div class="sm-files" id="sm-files"></div>
+</div>
+<div class="sm-side">
+<h3>What gets checked</h3>
+<ul class="sm-checks">
+<li><span aria-hidden="true" class="ms">rule</span>XML, namespace, encoding</li>
+<li><span aria-hidden="true" class="ms">straighten</span>50,000 URL and 50 MB limits</li>
+<li><span aria-hidden="true" class="ms">link_off</span>Invalid, relative and long URLs</li>
+<li><span aria-hidden="true" class="ms">content_copy</span>Duplicates and near duplicates</li>
+<li><span aria-hidden="true" class="ms">public</span>Mixed hosts, www and protocol</li>
+<li><span aria-hidden="true" class="ms">filter_alt</span>Parameters, cart, search, pagination</li>
+<li><span aria-hidden="true" class="ms">event</span>lastmod format, future and fake dates</li>
+<li><span aria-hidden="true" class="ms">account_tree</span>Index coverage and nested indexes</li>
+</ul>
+<h3>Try it</h3>
+<div class="sm-row">
+<button class="sm-btn sm-btn--sm" data-sample="urlset" type="button"><span aria-hidden="true" class="ms">description</span>Sitemap with issues</button>
+<button class="sm-btn sm-btn--sm" data-sample="index" type="button"><span aria-hidden="true" class="ms">account_tree</span>Index + children</button>
+<button class="sm-btn sm-btn--sm" data-sample="broken" type="button"><span aria-hidden="true" class="ms">error</span>Broken XML</button>
+</div>
+<div class="sm-row" style="margin-top:8px">
+<button class="sm-btn sm-btn--sm" id="sm-clear" type="button">Clear all</button>
+</div>
+<p class="sm-hint" style="margin:16px 0 0">Sitemaps on a live site: open the URL in your browser, save the page as a file (or copy the source), then drop it here. Files are never uploaded.</p>
+</div>
+</div>
+</div>
+<div class="sm-rep" hidden="" id="sm-rep">
+<aside aria-label="Report sections" class="sm-nav">
+<div class="sm-nav-in" id="sm-nav">
+<div class="lbl">Report</div>
+<a data-sec="overview" href="#sm-overview">Overview</a>
+<a data-sec="issues" href="#sm-issues">Issues <span id="sm-nav-iss"></span></a>
+<a data-sec="structure" href="#sm-structure">Structure</a>
+<a data-sec="fresh" href="#sm-fresh">Freshness</a>
+<a data-sec="urls" href="#sm-urls">URLs <span id="sm-nav-urls"></span></a>
+<a data-sec="compare" hidden="" href="#sm-compare" id="sm-nav-cmp">Compare</a>
+<a data-sec="export" href="#sm-export">Export</a>
+</div>
+</aside>
+<div class="sm-body">
+<section class="sm-sec" id="sm-overview">
+<h2>Overview</h2>
+<p class="sub" id="sm-meta"></p>
+<div class="sm-verdict" id="sm-verdict"></div>
+<div class="sm-stats" id="sm-stats"></div>
+<div class="sm-ext" id="sm-ext"></div>
+<div style="overflow-x:auto"><table class="sm-ftable" id="sm-ftable"></table></div>
+</section>
+<section class="sm-sec" id="sm-issues">
+<h2>Issues</h2>
+<p class="sub">File and URL problems, most severe first. URL-level patterns are grouped, and the URL explorer lists every affected URL.</p>
+<div class="sm-bar">
+<div aria-label="Filter by severity" class="sm-seg" id="sm-lv" role="group"></div>
+<input aria-label="Search issues" class="sm-input sm-search" id="sm-iq" placeholder="Search issues" type="search"/>
+</div>
+<div class="sm-types" id="sm-types"></div>
+<div class="sm-tablewrap">
+<table class="sm-table">
+<thead><tr><th>Issue</th><th>File</th><th>URL</th><th>Details</th></tr></thead>
+<tbody id="sm-itbody"></tbody>
+</table>
+</div>
+<div class="sm-foot"><span class="sm-hint" id="sm-icount"></span><button class="sm-btn sm-btn--sm" hidden="" id="sm-imore" type="button">Show more</button></div>
+</section>
+<section class="sm-sec" id="sm-structure">
+<h2>Structure</h2>
+<p class="sub">Where the URLs live. Click a section to see its URLs in the explorer.</p>
+<div class="sm-two">
+<div class="sm-panel"><h3>Top sections</h3><div class="sm-hbars" id="sm-folders"></div></div>
+<div class="sm-panel"><h3>URL depth</h3><div class="sm-hbars" id="sm-depth"></div><h3 style="margin-top:22px">Hosts</h3><div class="sm-hbars" id="sm-hosts"></div></div>
+</div>
+</section>
+<section class="sm-sec" id="sm-fresh">
+<h2>Freshness</h2>
+<p class="sub">lastmod by month for the last two years. Google only trusts lastmod when it is consistently accurate.</p>
+<div class="sm-panel">
+<div class="sm-vbars" id="sm-vbars"></div>
+<div class="sm-vlab" id="sm-vlab"></div>
+<div class="sm-kv" id="sm-fkv"></div>
+</div>
+</section>
+<section class="sm-sec" id="sm-urls">
+<h2>URL explorer</h2>
+<p class="sub">Every URL from every loaded sitemap, with the issues found on it.</p>
+<div class="sm-ufilters">
+<input aria-label="Search URLs" class="sm-input sm-search" id="sm-uq" placeholder="Search URLs" type="search"/>
+<select aria-label="Filter by issue" class="sm-select" id="sm-uflag"></select>
+<select aria-label="Filter by section" class="sm-select" id="sm-ufolder"></select>
+<select aria-label="Filter by file" class="sm-select" id="sm-ufile"></select>
+</div>
+<div class="sm-tablewrap">
+<table class="sm-table">
+<thead><tr><th>URL</th><th>File</th><th>lastmod</th><th>Issues</th></tr></thead>
+<tbody id="sm-utbody"></tbody>
+</table>
+</div>
+<div class="sm-foot"><span class="sm-hint" id="sm-ucount"></span><button class="sm-btn sm-btn--sm" hidden="" id="sm-umore" type="button">Show more</button></div>
+</section>
+<section class="sm-sec" hidden="" id="sm-compare">
+<h2>Sitemap vs. your URL list</h2>
+<p class="sub" id="sm-csub"></p>
+<div class="sm-stats" id="sm-cstats"></div>
+<div class="sm-bar" style="margin-top:18px">
+<div aria-label="Compare view" class="sm-seg" id="sm-cview" role="group">
+<button aria-pressed="true" data-c="missing" type="button">Missing from sitemap</button>
+<button aria-pressed="false" data-c="extra" type="button">Only in sitemap</button>
+</div>
+</div>
+<div class="sm-tablewrap"><table class="sm-table" style="min-width:0"><tbody id="sm-ctbody"></tbody></table></div>
+<div class="sm-foot"><span class="sm-hint" id="sm-ccount"></span><button class="sm-btn sm-btn--sm" id="sm-cx" type="button"><span aria-hidden="true" class="ms">download</span>Download this list</button></div>
+</section>
+<section class="sm-sec" id="sm-export">
+<h2>Export</h2>
+<p class="sub">Download the findings for a ticket, the full URL inventory, or a cleaned sitemap.</p>
+<div class="sm-exports">
+<button class="sm-x sm-x--main" id="sm-x-clean" type="button"><b><span aria-hidden="true" class="ms">auto_fix_high</span>Clean sitemap</b><span>Unique, valid URLs on the main host, without tracking parameters or fragments. Valid lastmod kept, priority and changefreq dropped. Split at 50,000.</span></button>
+<button class="sm-x" id="sm-x-find" type="button"><b><span aria-hidden="true" class="ms">download</span>Findings CSV</b><span>Every issue with severity, file, URL and details.</span></button>
+<button class="sm-x" id="sm-x-urls" type="button"><b><span aria-hidden="true" class="ms">table_view</span>URL inventory CSV</b><span>All URLs with file, lastmod, section, depth, extensions and issues.</span></button>
+</div>
+</section>
+</div>
+</div>
+<p class="sm-hint" style="margin:14px 2px 0">This analyses the files, not the live site. It does not request any URL, so it cannot see status codes, redirects, canonicals or noindex.</p>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
+<div class="sm-wrap">
+<div class="sm-prose">
+<div class="sm-eyebrow">Guide</div>
+<h2 style="margin-top:22px">What a good sitemap looks like</h2>
+<p>A sitemap is a list of the URLs you want search engines to index, and nothing else. Every entry should be canonical, return 200, be indexable, and use the same protocol and host as the rest of the site. Search engines treat the sitemap as a hint, so <a href="/redirect-map-validator/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">a list full of redirects</a>, parameters and duplicates teaches them to trust it less.</p>
+<div class="sm-limits">
+<div><b>50,000</b><span>URLs per sitemap, and sitemaps per index</span></div>
+<div><b>50 MB</b><span>uncompressed size per file, gzip or not</span></div>
+<div><b>UTF-8</b><span>encoding, with entity-escaped URLs</span></div>
+<div><b>Absolute</b><span>URLs with protocol and host in every &lt;loc&gt;</span></div>
+</div>
+<h2>What the analyzer checks</h2>
+<h3>The files</h3>
+<ul>
+<li><b>XML validity</b>, with the line and column of the first error. An unescaped <code>&amp;</code> in a URL is the most common cause.</li>
+<li><b>Root element and namespace.</b> Exactly <code>http://www.sitemaps.org/schemas/sitemap/0.9</code>, not https and not an old Google namespace.</li>
+<li><b>Encoding</b>, which must be UTF-8.</li>
+<li><b>Size limits</b> for URLs and bytes, with an early warning from 45,000 URLs.</li>
+</ul>
+<h3>The URLs</h3>
+<ul>
+<li><b>Missing, relative, malformed and over-long URLs.</b> Anything a crawler cannot fetch as written.</li>
+<li><b>Duplicates</b> across all loaded files, and <b>near duplicates</b> that differ only by trailing slash or letter case.</li>
+<li><b>Mixed hosts and protocols.</b> www next to non-www, HTTP next to HTTPS, and URLs on other domains.</li>
+<li><b>URLs that rarely belong in a sitemap:</b> tracking and session parameters, cart, checkout, account, search, feeds, pagination, tag and author archives, and static files like images or PDFs listed as pages.</li>
+</ul>
+<h3>lastmod, priority and changefreq</h3>
+<p>Google ignores <code>priority</code> and <code>changefreq</code>. It does use <code>lastmod</code>, but only when it is consistently and verifiably accurate. The analyzer flags invalid W3C Datetime values (a space instead of <code>T</code> is the classic one), dates in the future, and files where nearly every URL has the same date, which usually means the generator stamps the build time rather than the content change.</p>
+<h3>Sitemap indexes</h3>
+<p>Load the index together with its child sitemaps and the analyzer matches them by file name. It reports listed sitemaps you have not loaded, loaded sitemaps the index does not mention, indexes that point to other indexes, and children whose index lastmod is older than the newest URL inside them.</p>
+<h2>Compare the sitemap with a crawl</h2>
+<p>The most useful sitemap audit is a comparison. Crawl the site, filter to indexable HTML pages, and paste those URLs into the compare tab. <b>Missing from sitemap</b> shows real pages the sitemap forgot, often whole sections added after the generator was configured. <b>Only in sitemap</b> shows URLs the crawl did not find as indexable: redirected, noindexed, canonicalised or orphaned pages that should be fixed or removed.</p>
+<h2>What this tool does not do</h2>
+<p>It does not fetch anything. It cannot follow <a href="/robots-txt-generator/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">sitemap URLs from robots.txt</a>, download child sitemaps or see status codes. That is deliberate: it works on staging files, client exports and sitemaps behind a login, and nothing leaves your browser. For live checks, crawl the sitemap URLs in Screaming Frog list mode and bring the results back here as a URL list.</p>
+<h2 id="faq">FAQ</h2>
+<div class="sm-faq">
+<details><summary>Are my sitemaps uploaded anywhere?</summary><p>No. Files are read, unzipped and analysed by JavaScript in your browser. Nothing is sent to a server.</p></details>
+<details><summary>How do I check a sitemap index and its child sitemaps?</summary><p>Load the index and the child sitemaps together, as several files in one drop. The analyzer matches children to the index by file name, checks every URL across all of them, and tells you which listed sitemaps are missing and which loaded files are not in the index.</p></details>
+<details><summary>Does Google use priority and changefreq?</summary><p>No. Google ignores both. It uses lastmod, but only when the dates are consistently and verifiably accurate, so a sitemap where every URL has today's date is effectively a sitemap without lastmod.</p></details>
+<details><summary>What are the sitemap size limits?</summary><p>One sitemap can hold up to 50,000 URLs and be up to 50 MB uncompressed. Larger sets are split into several sitemaps listed in a sitemap index, which has the same 50,000 entry limit.</p></details>
+<details><summary>Why compare the sitemap with a crawl?</summary><p>A sitemap should list every indexable, canonical URL you want in search, and nothing else. Comparing it with the indexable URLs from a crawl shows important pages the sitemap forgot and stale or non-canonical URLs it still lists.</p></details>
+<details><summary>Does it check whether the URLs return 200?</summary><p>No. It analyses the files and does not request any URL. To check status codes, canonicals and noindex, crawl the sitemap URLs with Screaming Frog in list mode, then compare the indexable URLs with the sitemap here.</p></details>
+</div>
+</div>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
+<div class="sm-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="sm-eyebrow">Crawling and indexation</div>
+<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Pages not getting indexed?</h2>
+<p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">I compare your sitemaps, crawl data and Search Console coverage to find out why pages are discovered but not indexed, then fix the signals that <a href="/log-file-analyzer/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">waste crawl budget</a>. You get a prioritised list your developers can work through.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Sitemap%20and%20indexation%20review" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
+<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
+<a class="x7" href="/products/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">SEO guides</a>
+</div>
+</div>
+</section>

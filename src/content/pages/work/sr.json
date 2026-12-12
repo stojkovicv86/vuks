@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "Saradnja: SEO audit ili mesečni angažman",
+    "description": "Zaposlite me ili angažujte kao konsultanta: jednokratni audit ili mesečna saradnja. Uvodni poziv je besplatan."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://vukstojkovic.com/sr/saradnja/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Radite li sa malim sajtovima?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da, ali iskreno: ispod pedesetak stranica tehnički SEO retko nosi najveći deo rezultata. To vam kažem na pozivu, pre nego što potrošite budžet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Šta vam treba od nas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pristup Search Console-u i analitici, server logovi ako postoje, i jedna osoba iz dev tima kao kontakt. Bez toga rad je nagađanje."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Implementirate li sami izmene?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na WordPress sajtovima da, u dogovorenom obimu. Na većim sistemima pišem tikete i verifikujem implementaciju na stagingu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kada se vide rezultati?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Indeksacija i crawl reaguju u nedeljama, pozicije u mesecima. Ko vam obeća brže, prodaje nešto drugo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Radite li shopove?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tehnički SEO za postojeće eCommerce sajtove da. Izradu shopa ne, za to Vam treba developer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kako se naplaćuje?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Audit polovina unapred, polovina po predaji. Mesečna saradnja se fakturiše unapred, sa mesec dana otkaznog roka."
+          }
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "crumb": "SARADNJA",
+    "h1": "Dva puta do mene, <br><span class=\"accent\">dva načina da radimo</span>",
+    "lead": "Možete me zaposliti kao deo internog tima ili angažovati kao spoljnog konsultanta. Posao je isti razlikuje se obim, trajanje i to ko nosi odgovornost za implementaciju."
+  },
+  "paths": [
+    {
+      "icon": "badge",
+      "title": "Želite da me zaposlite",
+      "text": "Otvoren za Technical SEO Specialist pozicije, remote ili Beograd. Ulazim u interni tim, preuzimam tehnički deo portfolija i radim direktno sa dev i content timovima.",
+      "items": [
+        "Prvih 30 dana: audit stanja i mapa tehničkog duga",
+        "Do 90. dana: QA proces oko deploy-a i prvi rezultati",
+        "Dalje: crawl, indeksacija i hreflang kao redovan ritam"
+      ],
+      "actions": [
+        "Pošalji oglas",
+        "Vidi iskustvo →"
+      ]
+    },
+    {
+      "icon": "handshake",
+      "title": "Treba vam konsultant",
+      "text": "Jednokratni audit ili mesečna saradnja. Krećemo od najmanjeg obima koji odgovara na pitanje koje vas muči, proširiti se uvek može.",
+      "items": [
+        "Uvodni poziv je besplatan i bez obaveze",
+        "Pogledam sajt pre razgovora",
+        "Ako rešenje problema nije za mene, reći ću vam"
+      ],
+      "actions": [
+        "Pogledaj planove",
+        "Šta sve radim →"
+      ]
+    }
+  ],
+  "plans": {
+    "eyebrow": "Planovi",
+    "title": "Dva načina da radimo zajedno",
+    "text": "Obim i rokovi zavise od veličine sajta i broja tržišta. Tačnu ponudu dobijate posle uvodnog poziva.",
+    "cards": [
+      {
+        "kicker": "Jednokratno",
+        "title": "Tehnički audit",
+        "text": "Kompletna slika stanja sajta i prioritizovan plan koji dev tim može da izvrši.",
+        "items": [
+          "Crawl celog sajta (Screaming Frog, JetOctopus)",
+          "Analiza server logova i crawl budžeta",
+          "Indeksacija, canonical i redirect revizija",
+          "Lista zadataka rangirana po uticaju",
+          "GEO izveštaji: <a href=\"/robots-txt-generator/\">vidljivost u AI odgovorima</a>",
+          "Walkthrough poziv sa timom"
+        ],
+        "button": "Zatraži audit"
+      },
+      {
+        "kicker": "Mesečno",
+        "title": "Kontinuirana saradnja",
+        "text": "Audit je početak. Ovo je deo gde se stvari zaista implementiraju i održavaju.",
+        "items": [
+          "Sve iz audita, plus implementacija",
+          "Mesečni crawl i praćenje indeksacije",
+          "Hreflang održavanje i validacija",
+          "SEO QA pre i posle svakog deploy-a",
+          "Tiketi za dev tim i verifikacija na stagingu",
+          "GEO izveštaji: vidljivost u AI odgovorima",
+          "Mesečni izveštaj bez vate"
+        ],
+        "button": "Zakaži poziv"
+      }
+    ]
+  },
+  "steps": {
+    "label": "Kako teče",
+    "note": "Isti redosled bez obzira na plan, menja se samo gde se staje",
+    "title": "Od prvog mejla do predaje, sa uvidom u problem već prve nedelje",
+    "items": [
+      {
+        "icon": "mail",
+        "time": "24h",
+        "num": "01",
+        "title": "Mejl sa URL-om i problemom",
+        "text": "Dovoljna je adresa sajta i rečenica o tome šta vas brine. Pogledam sajt pre nego što se čujemo."
+      },
+      {
+        "icon": "call",
+        "time": "30 min",
+        "num": "02",
+        "title": "Uvodni poziv",
+        "text": "Trideset minuta, besplatno i bez prodaje. Kažem šta sam već video i da li sam prava osoba za taj problem."
+      },
+      {
+        "icon": "assignment",
+        "time": "2–3 dana",
+        "num": "03",
+        "title": "Ponuda sa jasnim obimom",
+        "text": "Šta ulazi, šta ne ulazi, koliko traje i šta mi treba od vas: pristupi, kontakt u dev timu i logovi."
+      },
+      {
+        "icon": "troubleshoot",
+        "time": "1. nedelja",
+        "num": "04",
+        "title": "Dijagnostika i nalaz",
+        "text": "Crawl, logovi, Search Console i poslednji deploy-evi. Šta zaista blokira vidljivost, rangirano po uticaju, sa konkretnim zadacima."
+      },
+      {
+        "icon": "build",
+        "time": "po planu",
+        "num": "05",
+        "title": "Implementacija",
+        "text": "Tiketi kroz vaš sistem, staging provere i verifikacija da je svaka izmena zaista otišla u produkciju."
+      },
+      {
+        "icon": "event_repeat",
+        "time": "+30 dana",
+        "num": "06",
+        "title": "Predaja i provera posle 30 dana",
+        "text": "Dokumentovan način rada koji tim nastavlja i kad mene više nema, pa jedan sat provere mesec dana kasnije, bez naplate."
+      }
+    ]
+  },
+  "faq": {
+    "label": "Pre nego što pitate",
+    "note": "Najčešća pitanja sa uvodnih poziva",
+    "items": [
+      {
+        "q": "Radite li sa malim sajtovima?",
+        "a": "Da, ali iskreno: ispod pedesetak stranica tehnički SEO retko nosi najveći deo rezultata. To vam kažem na pozivu, pre nego što potrošite budžet."
+      },
+      {
+        "q": "Šta vam treba od nas?",
+        "a": "Pristup Search Console-u i analitici, <a href=\"/log-file-analyzer/\">server logovi</a> ako postoje, i jedna osoba iz dev tima kao kontakt. Bez toga rad je nagađanje."
+      },
+      {
+        "q": "Implementirate li sami izmene?",
+        "a": "Na WordPress sajtovima da, u dogovorenom obimu. Na većim sistemima pišem tikete i <a href=\"/sr/usluge/\">verifikujem implementaciju na stagingu</a>."
+      },
+      {
+        "q": "Kada se vide rezultati?",
+        "a": "Indeksacija i crawl reaguju u nedeljama, pozicije u mesecima. Ko vam obeća brže, prodaje nešto drugo."
+      },
+      {
+        "q": "Radite li shopove?",
+        "a": "Tehnički SEO za postojeće eCommerce sajtove da. Izradu shopa ne, za to Vam treba developer."
+      },
+      {
+        "q": "Kako se naplaćuje?",
+        "a": "Audit polovina unapred, polovina po predaji. Mesečna saradnja se fakturiše unapred, sa mesec dana otkaznog roka."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Pošaljite URL i recite šta vas brine.",
+    "text": "Ako vidim nešto očigledno, čućete to u prvih pet minuta, bez obzira na to da li radimo zajedno.",
+    "reply": "Odgovaram u roku od 24h",
+    "actions": [
+      "Pošalji email",
+      "LinkedIn"
+    ]
+  }
+}

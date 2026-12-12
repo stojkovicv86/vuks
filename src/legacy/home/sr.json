@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "Optimizacija sajtova i TECH SEO Audit | Vuk Stojković",
+    "description": "Tehnički SEO auditi, crawl budget i hreflang za sajtove koji mnogo objavljuju, a malo rangiraju. Besplatan uvodni poziv: samo pošaljite URL."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://vukstojkovic.com/#business",
+      "name": "Vuk Stojković",
+      "url": "https://vukstojkovic.com/sr/",
+      "legalName": "Vuk Stojković PR Veb portali i optimizacija sajtova Beograd",
+      "taxID": "113287770",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "APR registration number (matični broj)",
+        "value": "66713270"
+      },
+      "isicV4": "6312",
+      "foundingDate": "2022-10-03",
+      "telephone": "+381642906197",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jurija Gagarina 259, sprat 13, stan 81",
+        "addressLocality": "Novi Beograd",
+        "addressRegion": "Beograd",
+        "postalCode": "11174",
+        "addressCountry": "RS"
+      },
+      "description": "Tehnički SEO, optimizacija sajtova i TECH SEO auditi: crawl budget, indeksacija, hreflang i log analiza.",
+      "email": "stojkovicv86@gmail.com",
+      "areaServed": {
+        "@type": "Place",
+        "name": "Ceo svet"
+      },
+      "availableLanguage": [
+        {
+          "@type": "Language",
+          "name": "Serbian"
+        },
+        {
+          "@type": "Language",
+          "name": "English"
+        }
+      ],
+      "founder": {
+        "@id": "https://vukstojkovic.com/#vuk"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Planovi saradnje",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tehnički audit",
+              "description": "Kompletna slika stanja sajta i prioritizovan plan koji dev tim može da izvrši."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kontinuirana saradnja",
+              "description": "Mesečni crawl, hreflang održavanje, SEO QA oko deploy-a i implementacija kroz dev tim."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://vukstojkovic.com/#vuk",
+      "name": "Vuk Stojković",
+      "jobTitle": "Technical SEO Executive",
+      "description": "Freelancer specijalizovan za optimizaciju za pretraživače (SEO), generativne odgovore (GEO) i PPC oglašavanje.",
+      "email": "stojkovicv86@gmail.com",
+      "url": "https://vukstojkovic.com/sr/o-meni/",
+      "knowsAbout": [
+        "Tehnički SEO",
+        "Crawl budget",
+        "Indeksacija",
+        "Hreflang",
+        "Log analiza",
+        "WordPress SEO",
+        "Google Search Console",
+        "Google Analytics 4",
+        "PPC oglašavanje"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Filozofski fakultet, Beograd"
+      },
+      "worksFor": {
+        "@id": "https://vukstojkovic.com/#business"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ]
+    }
+  ]
+}

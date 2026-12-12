@@ -1,0 +1,208 @@
+<section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
+<div class="hv-wrap">
+<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">Hreflang validator</span></nav>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  International SEO  ·  Technical SEO</div>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Hreflang <span style="color: var(--acc, var(--acc-theme))">validator</span></h1>
+<p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Check hreflang before it goes live, or audit what is live now. Load a mapping sheet, a Screaming Frog export or an XML sitemap and get every invalid code, missing return link and conflict in one table. Then see each page set as a language matrix and download clean annotations.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>CSV, Screaming Frog or XML sitemap</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Language matrix per page set</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Clean sitemap export</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Your file never leaves the browser</span>
+</div>
+</div>
+</section>
+<section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
+<div class="hv-wrap">
+<div class="hv-card" id="tool">
+<div class="hv-step">
+<div class="hv-step-h"><span class="hv-step-n">01</span><h2>Add your hreflang data</h2><p>A CSV or TSV, rows pasted from a spreadsheet, or an XML sitemap with <code>xhtml:link</code> entries. Column names don't matter.</p></div>
+<div class="hv-in">
+<div>
+<label class="hv-drop" id="hv-drop">
+<input accept=".csv,.tsv,.txt,.xml,text/csv,text/plain,application/xml,text/xml" aria-label="Upload hreflang file" id="hv-input" type="file"/>
+<span aria-hidden="true" class="ms">upload_file</span>
+<b>Drop a file here or click to browse</b>
+<small>.csv · .tsv · .txt · .xml  |  comma, semicolon or tab</small>
+<span class="hv-file" id="hv-file">No file selected</span>
+</label>
+<details class="hv-paste" style="margin-top:14px">
+<summary><span aria-hidden="true" class="ms">chevron_right</span>Or paste rows or sitemap XML</summary>
+<textarea class="hv-ta" id="hv-paste" placeholder="page_url,hreflang,target_url
+https://example.com/en/,en,https://example.com/en/
+https://example.com/en/,de,https://example.com/de/" spellcheck="false"></textarea>
+<button class="hv-btn hv-btn--acc" id="hv-paste-go" type="button">Use pasted data</button>
+</details>
+<div class="hv-msg" hidden="" id="hv-msg" role="alert"></div>
+</div>
+<div class="hv-side">
+<h3>Works with the formats you already have</h3>
+<ul class="hv-fmts">
+<li><span aria-hidden="true" class="ms">table_rows</span><span><b>One row per annotation:</b> page, hreflang, alternate URL, optionally the page language.</span></li>
+<li><span aria-hidden="true" class="ms">grid_on</span><span><b>Matrix:</b> one row per page set, one column per language.</span></li>
+<li><span aria-hidden="true" class="ms">bug_report</span><span><b>Screaming Frog</b> Hreflang › All export, with every hreflang pair.</span></li>
+<li><span aria-hidden="true" class="ms">code</span><span><b>XML sitemap</b> with <code>xhtml:link rel="alternate"</code>.</span></li>
+</ul>
+<div class="hv-row" style="margin-top:4px">
+<button class="hv-btn hv-btn--sm" data-sample="rows" type="button"><span aria-hidden="true" class="ms">table_rows</span>Rows sample</button>
+<button class="hv-btn hv-btn--sm" data-sample="matrix" type="button"><span aria-hidden="true" class="ms">grid_on</span>Matrix sample</button>
+<button class="hv-btn hv-btn--sm" data-sample="sf" type="button"><span aria-hidden="true" class="ms">bug_report</span>Screaming Frog sample</button>
+<button class="hv-btn hv-btn--sm" data-sample="xml" type="button"><span aria-hidden="true" class="ms">code</span>Sitemap sample</button>
+</div>
+<div class="hv-row">
+<button class="hv-btn hv-btn--sm" id="hv-clear" type="button">Clear</button>
+</div>
+</div>
+</div>
+</div>
+<div class="hv-step" hidden="" id="hv-step2">
+<div class="hv-step-h"><span class="hv-step-n">02</span><h2>Check how the file is read</h2><p id="hv-step2-p">Detected automatically. Change the layout or any column role if something was guessed wrong.</p></div>
+<div id="hv-layout-box" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+<label class="hv-lbl" for="hv-layout">Layout</label>
+<select class="hv-select" id="hv-layout" style="max-width:420px">
+<option value="pairs">Page URL + hreflang/URL pairs (rows, Screaming Frog)</option>
+<option value="matrix">Matrix: one row per page set, one column per language</option>
+</select>
+</div>
+<div class="hv-mapwrap" id="hv-map"></div>
+<div class="hv-hint" id="hv-map-msg" style="margin-top:10px"></div>
+<div class="hv-opts">
+<div class="hv-box">
+<h3>File</h3>
+<label class="hv-chk" id="hv-header-l"><input id="hv-header" type="checkbox"/><span>First row is a header</span></label>
+<label class="hv-lbl" for="hv-base">Site URL for relative paths</label>
+<input autocapitalize="off" class="hv-input" id="hv-base" inputmode="url" placeholder="https://example.com" spellcheck="false" type="text"/>
+<span class="hv-hint">Relative URLs are always reported, because hreflang needs absolute URLs. This setting only lets the rest of the check match them.</span>
+</div>
+<div class="hv-box">
+<h3>Treat these as the same URL</h3>
+<div class="hv-checks">
+<label class="hv-chk"><input id="hv-o-slash" type="checkbox"/><span>Trailing slash<small>/de and /de/</small></span></label>
+<label class="hv-chk"><input id="hv-o-proto" type="checkbox"/><span>Protocol<small>http:// and https://</small></span></label>
+<label class="hv-chk"><input id="hv-o-www" type="checkbox"/><span>www<small>www.site.com and site.com</small></span></label>
+<label class="hv-chk"><input id="hv-o-ci" type="checkbox"/><span>Letter case in paths<small>/DE/ and /de/</small></span></label>
+</div>
+<span class="hv-hint">Off by default: Google needs the return link to point to the exact URL, so <code>/de</code> and <code>/de/</code> are different pages here. Near misses are still pointed out in the findings.</span>
+</div>
+</div>
+</div>
+<div class="hv-step" hidden="" id="hv-step3">
+<div class="hv-step-h"><span class="hv-step-n">03</span><h2>Results</h2></div>
+<div class="hv-stats" id="hv-stats"></div>
+<div class="hv-meta" id="hv-meta"></div>
+<div class="hv-bar">
+<div class="hv-bar-l">
+<div aria-label="View" class="hv-seg" id="hv-view" role="group">
+<button aria-pressed="true" data-view="issues" type="button">Issues</button>
+<button aria-pressed="false" data-view="clusters" type="button">Page sets</button>
+</div>
+<div aria-label="Filter by severity" class="hv-seg" id="hv-lv" role="group"></div>
+</div>
+<input aria-label="Search URLs or codes" class="hv-input hv-search" id="hv-q" placeholder="Search URLs or codes" type="search"/>
+</div>
+<div id="hv-v-issues">
+<div class="hv-types" id="hv-types"></div>
+<div class="hv-tablewrap">
+<table class="hv-table">
+<thead><tr><th>Page to fix</th><th>Hreflang</th><th>Alternate URL</th><th>Issue</th><th>Details</th></tr></thead>
+<tbody id="hv-tbody"></tbody>
+</table>
+</div>
+<div class="hv-foot"><span class="hv-hint" id="hv-count"></span><button class="hv-btn hv-btn--sm" hidden="" id="hv-more" type="button">Show more</button></div>
+</div>
+<div hidden="" id="hv-v-clusters">
+<div class="hv-legend">
+<span><i class="hv-cell hv-cell--self">✓</i>Self-reference</span>
+<span><i class="hv-cell hv-cell--ok">✓</i>Correct, linked back</span>
+<span><i class="hv-cell hv-cell--warn">↩</i>No return link</span>
+<span><i class="hv-cell hv-cell--bad">!</i>Wrong URL or conflict</span>
+<span><i class="hv-cell hv-cell--miss">✕</i>Missing</span>
+<span><i class="hv-cell hv-cell--na">–</i>No data for this page</span>
+</div>
+<label class="hv-chk" style="margin-bottom:14px"><input id="hv-onlybad" type="checkbox"/><span>Only page sets with errors or warnings</span></label>
+<div class="hv-cls" id="hv-cls"></div>
+<div class="hv-foot"><span class="hv-hint" id="hv-ccount"></span><button class="hv-btn hv-btn--sm" hidden="" id="hv-cmore" type="button">Show more</button></div>
+</div>
+<div class="hv-exports">
+<button class="hv-x hv-x--main" id="hv-x-xml" type="button"><b><span aria-hidden="true" class="ms">code</span>Clean XML sitemap</b><span>Every page set rebuilt with one consistent set of annotations, including self-references.</span></button>
+<button class="hv-x" id="hv-x-tags" type="button"><b><span aria-hidden="true" class="ms">html</span>HTML tags per page</b><span>CSV with the complete <code>&lt;link&gt;</code> block for each URL, ready for developers.</span></button>
+<button class="hv-x" id="hv-x-matrix" type="button"><b><span aria-hidden="true" class="ms">grid_on</span>Matrix CSV</b><span>One row per page set, one column per language. The format clients and translators read best.</span></button>
+<button class="hv-x" id="hv-x-find" type="button"><b><span aria-hidden="true" class="ms">download</span>Findings CSV</b><span>Every issue with severity, page, code, URL and details, ready for a ticket.</span></button>
+</div>
+<p class="hv-hint" id="hv-x-note" style="margin:12px 2px 0">Clean exports resolve conflicts by majority within each page set and leave out invalid codes. Review the errors first.</p>
+</div>
+</div>
+<p class="hv-hint" style="margin:14px 2px 0">This checks the annotations in your file, not live pages. Nothing is uploaded: the file is read and processed in your browser.</p>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
+<div class="hv-wrap">
+<div class="hv-prose">
+<div class="hv-eyebrow">How it works</div>
+<h2 style="margin-top:22px">What the validator checks</h2>
+<p>Every annotation becomes an edge from a page to one of its alternates. All edges go into one graph, so the tool can see each complete page set, which the matrix view calls a cluster, and check it as a whole instead of row by row.</p>
+<ul>
+<li><b>Invalid codes.</b> Language must be ISO 639-1, region ISO 3166-1 alpha-2, with an optional script like <code>zh-Hant</code>. Common mistakes come with a suggested fix.</li>
+<li><b>Missing return links.</b> If page A lists page B, B must list A. Google ignores pairs that don't confirm each other. The finding names the page that has to add the link, and points out near misses like <code>/en</code> versus <code>/en/</code>.</li>
+<li><b>Conflicting targets.</b> One page sending the same code, or several x-defaults, to different URLs.</li>
+<li><b>Inconsistent mapping.</b> Pages in the same set disagreeing about which URL is which language, or one URL labelled as two different languages.</li>
+<li><b>Missing self-references.</b> A page that lists its alternates but not itself.</li>
+<li><b>Page language mismatch.</b> When the file has a page language column, it is checked against the code the annotations use for that page.</li>
+<li><b>Relative and HTTP URLs.</b> hreflang needs fully qualified URLs, and an HTTP alternate on an HTTPS site usually points to a redirect.</li>
+<li><b>Targets with no data</b> and <b>page sets without x-default</b>, reported so they are deliberate rather than accidental.</li>
+</ul>
+<h2>The page set matrix</h2>
+<p>A findings list tells you what is wrong. The matrix shows you where. Each page set gets a grid: pages down the side, hreflang codes across the top. A complete, healthy set is a solid block of ticks. A missing return link, a wrong URL or a hole in the set stands out immediately, and hovering a cell shows the exact URL and the reason.</p>
+<p>For each code, the expected URL is the one most pages in the set agree on, with a page's own self-reference as the tie-breaker. That is also how the clean exports are built.</p>
+<h2>Language and region codes</h2>
+<p>Google reads the value as a language, optionally followed by a script and a region. Codes are case-insensitive, so <code>en-gb</code> and <code>en-GB</code> are the same. These are the mistakes that show up most often in real projects:</p>
+<table class="hv-codes">
+<thead><tr><th>Written as</th><th>Problem</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>en-uk</code></td><td>UK is not an ISO 3166-1 code.</td><td><code>en-GB</code></td></tr>
+<tr><td><code>en_US</code></td><td>Underscore instead of a hyphen.</td><td><code>en-US</code></td></tr>
+<tr><td><code>us</code>, <code>at</code></td><td>Region without a language.</td><td><code>en-US</code>, <code>de-AT</code></td></tr>
+<tr><td><code>us-en</code></td><td>Region and language reversed.</td><td><code>en-US</code></td></tr>
+<tr><td><code>uk</code> for Britain</td><td><code>uk</code> is Ukrainian.</td><td><code>en-GB</code></td></tr>
+<tr><td><code>es-419</code></td><td>Valid BCP 47, but Google only reads two-letter regions.</td><td><code>es</code> or per-country codes</td></tr>
+<tr><td><code>en-eu</code></td><td>The EU is not a country.</td><td><code>en</code> or x-default</td></tr>
+<tr><td><code>eng</code>, <code>deu</code></td><td>Three-letter ISO 639-2 codes.</td><td><code>en</code>, <code>de</code></td></tr>
+</tbody>
+</table>
+<h2>Supported layouts</h2>
+<h3>One row per annotation</h3>
+<p>The most common audit format: page URL, hreflang code, alternate URL. A page language column is optional and gets its own check. Columns are recognised from their values, so the headers can say anything.</p>
+<h3>Matrix</h3>
+<p>The format most migration plans and translation trackers use: each row is one piece of content, each column header is an hreflang code, each cell is the URL for that version. Every URL in a row is assumed to carry the full set of annotations for that row, which is exactly what the implementation should produce.</p>
+<h3>Screaming Frog</h3>
+<p>Export <b>Hreflang › All</b>. Address becomes the page and every <code>HTML hreflang N</code> and <code>HTML hreflang N URL</code> pair becomes one annotation. Sitemap hreflang columns from a sitemap crawl are read the same way.</p>
+<h3>XML sitemap</h3>
+<p>Paste or upload a sitemap that uses <code>xhtml:link rel="alternate"</code>. Each <code>&lt;loc&gt;</code> is a page and each link one of its annotations. <a href="/xml-sitemap-analyzer/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">Sitemap index files</a> are not followed, so load the child sitemap that holds the hreflang entries.</p>
+<h2>What this tool does not do</h2>
+<p>It validates annotations, not the live site. It does not request any URL, so it cannot see whether <a href="/redirect-map-validator/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">an alternate redirects</a>, returns a 404, is noindexed or canonicalises somewhere else. Google ignores hreflang to any of those. Crawl the URLs in your export with Screaming Frog, check status and canonicals, then run the Hreflang › All export through this validator.</p>
+<h2 id="faq">FAQ</h2>
+<div class="hv-faq">
+<details><summary>Is my file uploaded anywhere?</summary><p>No. The file is read and processed by JavaScript in your browser. Nothing is sent to a server, so unreleased URL structures and client data stay private.</p></details>
+<details><summary>Which Screaming Frog export should I use?</summary><p>Crawl the site with hreflang extraction enabled, open the Hreflang tab and export All. Address becomes the page, and every HTML hreflang N and HTML hreflang N URL pair becomes one annotation. Sitemap hreflang columns work the same way.</p></details>
+<details><summary>Is a missing self-reference an error?</summary><p>Google's documentation asks every language version to list itself as well as all other versions. In practice a missing self-reference rarely breaks a cluster on its own, so the validator reports it as a warning rather than an error.</p></details>
+<details><summary>Do I need x-default?</summary><p>No, it is optional. It tells search engines which URL to show users whose language or region matches none of your versions, usually a language selector or the main international page. The validator lists page sets without one as a notice.</p></details>
+<details><summary>Can one URL be used for several hreflang codes?</summary><p>Yes, as long as it is the same language. One English page can serve en, en-GB and en-IE. The validator only flags a URL that is assigned two different languages, such as de and fr.</p></details>
+<details><summary>Does it check canonicals and status codes?</summary><p>No. It validates the annotations in the file and does not request any URL. Hreflang pointing to redirected, non-200 or canonicalised URLs is ignored by Google, so crawl the URLs in the export as well before launch.</p></details>
+</div>
+</div>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
+<div class="hv-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="hv-eyebrow">Hreflang and international SEO</div>
+<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Running a site in several languages?</h2>
+<p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">I <a href="/services/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">audit hreflang, canonicals and international targeting</a> across every market, find the clusters Google is ignoring, and hand your developers a mapping they can implement without guessing.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Hreflang%20review" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
+<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
+<a class="x7" href="/products/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">SEO guides</a>
+</div>
+</div>
+</section>

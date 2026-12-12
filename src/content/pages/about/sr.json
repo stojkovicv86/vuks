@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "O meni | Vuk Stojković, tehnički SEO",
+    "description": "Četiri godine tehničkog SEO-a kroz tri firme, od filozofije do server logova. Kako radim, šta sam vodio i ceo karijerni put, uz CV za preuzimanje."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://vukstojkovic.com/#vuk",
+      "name": "Vuk Stojković",
+      "jobTitle": "Technical SEO Executive",
+      "description": "Freelancer specijalizovan za optimizaciju za pretraživače (SEO), generativne odgovore (GEO) i PPC oglašavanje.",
+      "email": "stojkovicv86@gmail.com",
+      "url": "https://vukstojkovic.com/sr/o-meni/",
+      "knowsAbout": [
+        "Tehnički SEO",
+        "Crawl budget",
+        "Indeksacija",
+        "Hreflang",
+        "Log analiza",
+        "WordPress SEO",
+        "Google Search Console",
+        "Google Analytics 4",
+        "PPC oglašavanje"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Filozofski fakultet, Beograd"
+      },
+      "worksFor": {
+        "@id": "https://vukstojkovic.com/#business"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ]
+    }
+  ],
+  "hero": {
+    "crumb": "O MENI",
+    "h1": "Više od 4 godine u <span class=\"accent\">tehničkom SEO-u</span>",
+    "lead": "Četiri godine, tri firme, jedan isti nalaz: ono što blokira vidljivost gotovo nikada nije tekst na stranici.",
+    "actions": [
+      "Pošalji email",
+      "Preuzmi CV (PDF)"
+    ],
+    "cv": "/Vuk-Stojkovic-CV-sr.pdf",
+    "badge": "BEOGRAD, RS",
+    "photoAlt": "Vuk Stojković, SEO i GEO konsultant"
+  },
+  "stats": [
+    {
+      "value": "4+",
+      "label": "godine u tehničkom SEO-u"
+    },
+    {
+      "value": "20+",
+      "label": "sajtova paralelno"
+    },
+    {
+      "value": "iGaming",
+      "label": "& crypto vertikale"
+    },
+    {
+      "value": "Engleski",
+      "label": "profesionalni nivo"
+    }
+  ],
+  "story": {
+    "label": "Priča",
+    "note": "Filozofija → knjižara → produkcija → tehnički SEO",
+    "title": "Kako sam stigao dovde",
+    "paras": [
+      "Završio sam filozofiju na Filozofskom fakultetu u Beogradu, što zvuči kao zaobilazni put do server logova. I jedno i drugo se svodi na isto: razdvojiti ono što ljudi tvrde od onoga što podaci pokazuju, pa na osnovu toga doneti odluku koju umem da odbranim.",
+      "U <strong>Finixio</strong> sam ušao kao junior, freelance, i radio tehničke zadatke po tuđim specifikacijama canonical, redirecti, hreflang na WordPress backendu. Tamo sam video kako audit izgleda sa strane onoga ko ga implementira i zašto nejasno napisana preporuka nikada ne stigne do produkcije.",
+      "U <strong>Clickout Media</strong> obim je porastao: više sajtova, više tržišta, hreflang strukture i indeksacija u task-driven okruženju sa SEO i dev timovima. Danas sam Technical SEO Executive u <strong>Nexplay Media</strong>, gde vodim tehnički SEO na <a href=\"/sr/iskustvo/\">portfoliju od više od dvadeset WordPress sajtova</a> u crypto i iGaming vertikali.",
+      "Paralelno radim svoje projekte B2B eCommerce i content sajtove gde nosim ceo posao: dijagnostiku, implementaciju, on-page i analizu backlink profila. To je i razlog zašto umem da razgovaram i sa <a href=\"/sr/proizvodi/\">vlasnikom malog sajta</a> i sa dev timom od deset ljudi.",
+      "Alate koristim svakodnevno, uključujući AI za analizu <a href=\"/log-file-analyzer/\">crawl i log izveštaja</a> i prioritizaciju zadataka, uz ručnu proveru svega što ide dalje. AI ubrzava čitanje podataka; odluku i odgovornost ne preuzima."
+    ],
+    "principles": [
+      {
+        "title": "Podaci pre mišljenja",
+        "text": "Logovi i crawl podaci pokažu šta Googlebot radi. Pretpostavke dolaze posle toga, ako uopšte."
+      },
+      {
+        "title": "Prioritet je deo posla",
+        "text": "Osamdeset nalaza bez redosleda nije audit. <a href=\"/sr/usluge/\">Rangiranje po uticaju i naporu</a> je ono što se plaća."
+      },
+      {
+        "title": "Implementirano ili nije",
+        "text": "Preporuka u tiketu ne vredi ništa. Zato pišem <a href=\"/sr/saradnja/\">zadatke koje dev tim može da izvrši</a> i verifikujem ih."
+      },
+      {
+        "title": "Iskreno, i kad ne odgovara",
+        "text": "Ako problem nije tehnički ili nisam prava osoba za njega, bolje da to čujete od mene na prvom pozivu."
+      }
+    ]
+  },
+  "career": {
+    "label": "Karijera",
+    "note": "Ceo put, najnovije prvo",
+    "title": "Karijerni put",
+    "rows": [
+      {
+        "title": "Technical SEO Executive",
+        "org": "Nexplay Media SA",
+        "orgMuted": false,
+        "text": "Tehnički SEO na 20+ WordPress sajtova: auditi, log analiza, crawl budžet, hreflang mreže, QA oko deploy-a i saradnja sa dev timovima kroz ticketing sisteme.",
+        "when": "2026–danas"
+      },
+      {
+        "title": "Technical SEO Executive",
+        "org": "Clickout Media",
+        "orgMuted": false,
+        "text": "Tehnički zadaci na više WordPress sajtova, hreflang strukture i internacionalni SEO, rešavanje redirect i indeksacionih problema u task-driven okruženju.",
+        "when": "2024–2026"
+      },
+      {
+        "title": "SEO konsultant · freelance",
+        "org": null,
+        "orgMuted": false,
+        "text": "B2B eCommerce i content sajtovi: identifikacija i implementacija tehničkih poboljšanja, on-page optimizacija i analiza backlink profila.",
+        "when": "2026–danas"
+      },
+      {
+        "title": "Junior Technical SEO · freelance",
+        "org": "Finixio",
+        "orgMuted": false,
+        "text": "Izvršavanje tehničkih zadataka po specifikaciji, WordPress backend optimizacija i implementacija promena na osnovu SEO audita.",
+        "when": "2022–2024"
+      },
+      {
+        "title": "Asistent u produkciji · part-time",
+        "org": "Studio46",
+        "orgMuted": true,
+        "text": "Produkcija digitalnog sadržaja reklame, podcasti, branded content, koordinacija timova i tehnička podrška na setu.",
+        "when": "2020–danas"
+      },
+      {
+        "title": "Knjižara",
+        "org": "Delfi SKC",
+        "orgMuted": true,
+        "text": "Naplata, fakturisanje i online porudžbine, praćenje prodaje i zaliha, svakodnevni rad sa kupcima.",
+        "when": "2016–2020"
+      },
+      {
+        "title": "BA filozofija",
+        "org": "Filozofski fakultet, Beograd",
+        "orgMuted": true,
+        "text": null,
+        "when": "obrazovanje"
+      }
+    ]
+  },
+  "business": {
+    "label": "Firma",
+    "note": "Zvanični podaci iz Agencije za privredne registre (APR)",
+    "title": "Podaci o preduzetniku",
+    "rows": [
+      {
+        "k": "Poslovno ime",
+        "v": "Vuk Stojković PR Veb portali i optimizacija sajtova Beograd"
+      },
+      {
+        "k": "Oblik",
+        "v": "Preduzetnik, paušalno oporezivanje"
+      },
+      {
+        "k": "PDV",
+        "v": "Nisam u sistemu PDV-a"
+      },
+      {
+        "k": "Sedište",
+        "v": "Jurija Gagarina 259, sprat 13, stan 81, 11174 Beograd 43 (Novi Beograd), Srbija"
+      },
+      {
+        "k": "Matični broj",
+        "v": "66713270"
+      },
+      {
+        "k": "PIB",
+        "v": "113287770"
+      },
+      {
+        "k": "Pretežna delatnost",
+        "v": "6312 – Veb portali"
+      },
+      {
+        "k": "Početak rada",
+        "v": "03.10.2022."
+      },
+      {
+        "k": "Registrovan na",
+        "v": "Neodređeno vreme"
+      },
+      {
+        "k": "Email",
+        "v": "<a href=\"mailto:stojkovicv86@gmail.com\">stojkovicv86@gmail.com</a>"
+      },
+      {
+        "k": "Telefon",
+        "v": "<a href=\"tel:+381642906197\">+381 (0)64 2906197</a>"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ovo je kratka verzija. Ostalo pitajte direktno.",
+    "text": "Zapošljavate ili vam treba konsultant? Oba razgovora počinju istim mejlom.",
+    "reply": "Odgovaram u roku od 24h",
+    "actions": [
+      "Pošalji email",
+      "Kako izgleda saradnja"
+    ]
+  }
+}

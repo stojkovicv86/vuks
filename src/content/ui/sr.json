@@ -1,0 +1,58 @@
+{
+  "lang": "sr-Latn",
+  "ogLocale": "sr_RS",
+  "menu": "Meni",
+  "switchTheme": "Promeni temu",
+  "nav": [
+    { "route": "experience", "label": "Iskustvo" },
+    { "route": "services", "label": "Usluge" },
+    { "route": "work", "label": "Saradnja" }
+  ],
+  "navAfterTools": [
+    { "route": "products", "label": "Proizvodi" },
+    { "route": "about", "label": "O meni" }
+  ],
+  "toolsLabel": "SEO alati",
+  "tools": [
+    { "route": "redirectMap", "label": "Redirect map validator", "note": "Lanci, petlje i konflikti (EN)" },
+    { "route": "hreflang", "label": "Hreflang validator", "note": "Povratni linkovi, kodovi i klasteri (EN)" },
+    { "route": "sitemap", "label": "XML sitemap analyzer", "note": "Limiti, lastmod i duplikati (EN)" },
+    { "route": "logs", "label": "Log file analyzer", "note": "Aktivnost Googlebota i AI botova (EN)" },
+    { "route": "robots", "label": "Robots.txt generator", "note": "Pristup za Google i AI botove (EN)" }
+  ],
+  "footer": {
+    "name": "Vuk Stojković",
+    "about": "Tehnički SEO, GEO i PPC. Beograd, Srbija rad sa klijentima i timovima na daljinu.",
+    "explore": "Radi sa mnom",
+    "exploreLinks": [
+      { "route": "experience", "label": "Iskustvo" },
+      { "route": "services", "label": "Usluge" },
+      { "route": "work", "label": "Saradnja" },
+      { "route": "about", "label": "O meni" }
+    ],
+    "products": "Proizvodi",
+    "productLinks": [
+      { "hash": "google-starter-pack", "label": "Google Starter Pack i pravljenje sajta uz AI" },
+      { "hash": "technical-seo-audit", "label": "Tehnički SEO audit za 60 minuta" },
+      { "hash": "brand-visibility", "label": "Brend vidljiv na Google-u i u AI odgovorima" },
+      { "hash": "seo-ai-bundle", "label": "Kompletan SEO + AI Visibility paket" }
+    ],
+    "toolsTitle": "SEO alati",
+    "contact": "Kontakt",
+    "email": "Email",
+    "place": "Beograd, Srbija · CET/CEST",
+    "rights": "Vuk Stojković. Sva prava zadržana.",
+    "home": "Početna",
+    "privacy": "Politika privatnosti",
+    "terms": "Uslovi korišćenja",
+    "cookies": "Cookie podešavanja"
+  },
+  "cookie": {
+    "title": "Kolačići",
+    "text": "Koristim analitičke kolačiće da vidim koje stranice pomažu, a koje ne. Nijedan se ne postavlja dok ne izaberete.",
+    "privacy": "Politika privatnosti",
+    "accept": "Prihvatam",
+    "reject": "Samo neophodni"
+  },
+  "home": "POČETNA"
+}

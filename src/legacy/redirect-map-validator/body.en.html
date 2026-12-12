@@ -1,0 +1,165 @@
+<section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
+<div class="rv-wrap">
+<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">Redirect map validator</span></nav>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  Migrations  ·  Technical SEO</div>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Redirect map <span style="color: var(--acc, var(--acc-theme))">validator</span></h1>
+<p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Check a redirect map before it goes live. Upload a migration sheet or a Screaming Frog export, tell the tool which column is which, and get every chain, loop, conflict and broken row in one table. Then download a flattened map where each old URL points straight to its final destination.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Any column layout</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Multi-hop chains</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Flattened export</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Your file never leaves the browser</span>
+</div>
+</div>
+</section>
+<section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
+<div class="rv-wrap">
+<div class="rv-card" id="tool">
+<div class="rv-step">
+<div class="rv-step-h"><span class="rv-step-n">01</span><h2>Add your redirect map</h2><p>CSV, TSV or rows pasted from Google Sheets or Excel. Column names don't matter.</p></div>
+<div class="rv-in">
+<div>
+<label class="rv-drop" id="rv-drop">
+<input accept=".csv,.tsv,.txt,text/csv,text/plain" aria-label="Upload redirect CSV" id="rv-input" type="file"/>
+<span aria-hidden="true" class="ms">upload_file</span>
+<b>Drop a CSV here or click to browse</b>
+<small>.csv · .tsv · .txt  |  comma, semicolon or tab</small>
+<span class="rv-file" id="rv-file">No file selected</span>
+</label>
+<details class="rv-paste" style="margin-top:14px">
+<summary><span aria-hidden="true" class="ms">chevron_right</span>Or paste rows from a spreadsheet</summary>
+<textarea class="rv-ta" id="rv-paste" placeholder="Source	Target
+/old-page/	/new-page/" spellcheck="false"></textarea>
+<button class="rv-btn rv-btn--acc" id="rv-paste-go" type="button">Use pasted rows</button>
+</details>
+<div class="rv-msg" hidden="" id="rv-msg" role="alert"></div>
+</div>
+<div class="rv-side">
+<h3>Works with your layout</h3>
+<p>Two columns, a full chain across several columns, or a raw Screaming Frog export with ten columns. You pick the role of each column in the next step.</p>
+<pre class="rv-code">Source,Redirect 1,Redirect 2,Final
+/old-page/,/page-1/,/page-2/,/new-page/
+/category/seo,/category/seo/,—,/category/seo/</pre>
+<div class="rv-row">
+<button class="rv-btn" id="rv-s-chain" type="button"><span aria-hidden="true" class="ms">account_tree</span>Chain sample</button>
+<button class="rv-btn" id="rv-s-sf" type="button"><span aria-hidden="true" class="ms">table_view</span>Screaming Frog sample</button>
+</div>
+<div class="rv-row">
+<button class="rv-btn" id="rv-s-dl" type="button"><span aria-hidden="true" class="ms">download</span>Download sample CSV</button>
+<button class="rv-btn" id="rv-clear" type="button">Clear</button>
+</div>
+</div>
+</div>
+</div>
+<div class="rv-step" hidden="" id="rv-step2">
+<div class="rv-step-h"><span class="rv-step-n">02</span><h2>Check the column roles</h2><p>Detected automatically from the values. Change any column with the dropdown. Hops are read left to right, then the target.</p></div>
+<div class="rv-mapwrap" id="rv-map"></div>
+<div class="rv-hint" id="rv-map-msg" style="margin-top:10px"></div>
+<div class="rv-opts">
+<div class="rv-box">
+<h3>File</h3>
+<label class="rv-chk"><input id="rv-header" type="checkbox"/><span>First row is a header</span></label>
+<label for="rv-base" style="font-size:14.5px;color:var(--ink2)">Site URL for relative paths</label>
+<input autocapitalize="off" class="rv-input" id="rv-base" inputmode="url" placeholder="https://example.com" spellcheck="false" type="text"/>
+<span class="rv-hint">Leave empty to use the first full URL in the file.</span>
+</div>
+<div class="rv-box">
+<h3>Treat these as the same URL</h3>
+<div class="rv-checks">
+<label class="rv-chk"><input id="rv-o-slash" type="checkbox"/><span>Trailing slash<small>/page and /page/</small></span></label>
+<label class="rv-chk"><input id="rv-o-proto" type="checkbox"/><span>Protocol<small>http:// and https://</small></span></label>
+<label class="rv-chk"><input id="rv-o-www" type="checkbox"/><span>www<small>www.site.com and site.com</small></span></label>
+<label class="rv-chk"><input id="rv-o-ci" type="checkbox"/><span>Letter case in paths<small>/Page and /page</small></span></label>
+</div>
+<span class="rv-hint">Off by default: most servers treat these as different URLs, so a redirect between them is valid.</span>
+</div>
+</div>
+</div>
+<div class="rv-step" hidden="" id="rv-step3">
+<div class="rv-step-h"><span class="rv-step-n">03</span><h2>Results</h2></div>
+<div class="rv-stats" id="rv-stats"></div>
+<div class="rv-meta" id="rv-meta"></div>
+<div class="rv-relhint" hidden="" id="rv-relhint">The file has relative paths and no full URLs. Add the site URL above so paths and full URLs are matched correctly.</div>
+<div class="rv-bar">
+<div aria-label="Filter by result" class="rv-seg" id="rv-lv" role="group"></div>
+<input aria-label="Search URLs" class="rv-input rv-search" id="rv-q" placeholder="Search URLs" type="search"/>
+</div>
+<div class="rv-types" id="rv-types"></div>
+<div class="rv-tablewrap">
+<table class="rv-table">
+<thead><tr><th>Row</th><th>Source</th><th>Redirect path</th><th>Hops</th><th>Result</th><th>Findings</th></tr></thead>
+<tbody id="rv-tbody"></tbody>
+</table>
+</div>
+<div class="rv-foot"><span class="rv-hint" id="rv-count"></span><button class="rv-btn" hidden="" id="rv-more" type="button">Show more rows</button></div>
+<div class="rv-exports">
+<button class="rv-x rv-x--main" id="rv-x-flat" type="button"><b><span aria-hidden="true" class="ms">alt_route</span>Flattened map (CSV)</b><span>Every redirecting URL, hops included, pointed straight to its final URL. Loops are left out.</span></button>
+<button class="rv-x" id="rv-x-find" type="button"><b><span aria-hidden="true" class="ms">fact_check</span>Findings (CSV)</b><span>All rows with result, final URL, hop count and findings, ready for a ticket.</span></button>
+<button class="rv-x" id="rv-x-apache" type="button"><b><span aria-hidden="true" class="ms">dns</span>Apache .htaccess</b><span>Exact-match RedirectMatch 301 rules from the flattened map.</span></button>
+<button class="rv-x" id="rv-x-nginx" type="button"><b><span aria-hidden="true" class="ms">dns</span>Nginx</b><span>Exact-match location blocks with return 301.</span></button>
+</div>
+</div>
+</div>
+<p class="rv-hint" style="margin:14px 2px 0">This checks the mapping file, not live URLs. Nothing is uploaded: the CSV is read and processed in your browser.</p>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
+<div class="rv-wrap">
+<div class="rv-prose">
+<div class="rv-eyebrow">How it works</div>
+<h2 style="margin-top:22px">What the validator checks</h2>
+<p>Every row becomes a set of steps: source, any hops, then the target. All steps from the whole file go into one redirect graph, so a problem is found even when it spans several rows.</p>
+<ul>
+<li><b>Chains.</b> A source that needs two or more hops to reach its final URL, whether the hops sit in one row or in different rows.</li>
+<li><b>Loops.</b> URLs that redirect back to themselves through one or more steps, including loops closed across separate rows.</li>
+<li><b>Conflicts.</b> The same URL sent to two different destinations. Only one can win on the server, and it is rarely the one you expect.</li>
+<li><b>Duplicates.</b> The same redirect listed twice. Harmless, but a sign the sheet needs a cleanup.</li>
+<li><b>Self-redirects.</b> A source that points to itself.</li>
+<li><b>Missing or malformed values.</b> Empty cells, notes typed into a URL column, broken URLs.</li>
+<li><b>Temporary redirects.</b> 302, 303 or 307 status codes, when the file has a redirect status column.</li>
+<li><b>Final URL not 200.</b> Chains that end on a 404 or another error, when the file has a final status column.</li>
+<li><b>HTTPS to HTTP steps</b> and <b>targets on another host</b>, flagged so they are deliberate rather than accidental.</li>
+</ul>
+<h2>Column roles instead of column names</h2>
+<p>Redirect maps arrive in every shape: a two-column migration sheet, a client's Excel file with notes, a chain export with Redirect URL 1, 2 and 3, a raw crawler export. Instead of asking you to rename headers, the tool looks at the values. Columns full of URLs or paths become the source, hops and target. Columns of three-digit numbers become status codes. Everything else is ignored.</p>
+<p>You can override any column in step 02. Hops are read from left to right, and the target always comes last, so a layout like <code>Address, Final Address, Redirect 1, Redirect 2</code> still gives the right path.</p>
+<h3>Formats that work as-is</h3>
+<ul>
+<li>Screaming Frog <b>Response Codes › Redirection (3xx)</b> export: Address becomes the source, Redirect URL the target, Status Code the redirect status.</li>
+<li>Chain sheets with several redirect columns and a final URL column, including dashes in empty cells.</li>
+<li>Relative paths such as <code>/old-page/</code>, matched against full URLs through the site URL setting.</li>
+<li>Comma, semicolon and tab separated files. Excel on European locale settings saves CSV with semicolons, and that works too.</li>
+</ul>
+<h2>Why flatten redirect chains</h2>
+<p>Each extra hop is another request before the page loads, for users and for crawlers. Google documents that its crawlers follow a limited number of redirect hops, and long chains left over from older migrations <a href="/log-file-analyzer/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">waste crawl activity</a> on URLs that should resolve in one step.</p>
+<p>The flattened export fixes this at the source. Every URL that redirects, including the intermediate hops, points straight to its final destination. If <code>/old-page/</code> went through <code>/page-1/</code> and <code>/page-2/</code>, all three now go directly to <code>/new-page/</code>.</p>
+<h2>When to use the normalization options</h2>
+<p>By default <code>/page</code> and <code>/page/</code> are different URLs, because on most servers they are. Turn on trailing slash, protocol, www or letter case matching only when your server already treats those versions as one URL, for example when a global rule adds the trailing slash. With matching on, a row like <code>/category/seo → /category/seo/</code> is reported as a self-redirect, because the global rule already handles it.</p>
+<h2>What this tool does not do</h2>
+<p>It validates the map, not the live site. It does not request any URL, so it cannot see redirects your server adds on its own, such as HTTP to HTTPS or trailing slash rules. Once the redirects are live, crawl the old URLs in Screaming Frog list mode with redirects followed, and run the export through this validator again.</p>
+<h2 id="faq">FAQ</h2>
+<div class="rv-faq">
+<details><summary>Is my CSV uploaded anywhere?</summary><p>No. The file is read and processed by JavaScript in your browser. Nothing is sent to a server, so client redirect maps stay private.</p></details>
+<details><summary>Which Screaming Frog exports work?</summary><p>Response Codes › Redirection (3xx) works as-is: Address is the source, Redirect URL the target and Status Code the redirect status. Chain reports with several redirect columns work too. Check the column roles in step 02 and adjust anything that was guessed wrong.</p></details>
+<details><summary>Do I need to rename my columns?</summary><p>No. Roles are detected from the values in each column, not from the header text. You can change any role with the dropdown above the column.</p></details>
+<details><summary>How are relative paths handled?</summary><p>Paths such as /old-page/ are resolved against the site URL you enter, or against the first full URL found in the file. That way /old-page/ and https://example.com/old-page/ are recognised as the same URL.</p></details>
+<details><summary>How many rows can it handle?</summary><p>Tens of thousands of rows run in well under a second in a modern browser. The results table shows the first rows and loads more on demand. Exports always include every row.</p></details>
+<details><summary>Why does the Apache export use RedirectMatch instead of Redirect?</summary><p>Apache's Redirect directive matches by prefix, so a rule for /old would also catch /old-anything. The export uses anchored RedirectMatch rules so each rule matches exactly one URL. Sources with query strings are listed as comments, because they need a RewriteCond rule.</p></details>
+</div>
+</div>
+</div>
+</section>
+<section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
+<div class="rv-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="rv-eyebrow">SEO QA and migrations</div>
+<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Planning a migration?</h2>
+<p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">I <a href="/services/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">build and test the redirect map before launch</a>, check staging, and verify the live redirects, canonicals and indexation after the switch. You get tickets your developers can close without guessing.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Site%20migration" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
+<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
+<a class="x7" href="/products/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">SEO guides</a>
+</div>
+</div>
+</section>

@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../lib/routes';
+import { MAILTO, type Locale } from '../lib/site';
+import en from '../content/pages/products/en.json';
+import sr from '../content/pages/products/sr.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = locale === 'sr' ? sr : en;
+const b = c.bundle;
+---
+<Base locale={locale} route="products" meta={{ ...c.meta, ogImage: locale === 'sr' ? 'sr-proizvodi' : 'products', ogImageAlt: locale === 'sr' ? 'Tri vodiča za one koji rade sami' : 'Three guides for people doing it themselves' }}>
+  <script is:inline slot="head" src="https://gumroad.com/js/gumroad.js" defer></script>
+
+  <section class="hero-sec">
+    <div class="wrap">
+      <Crumb locale={locale} label={c.hero.crumb} />
+      <h1 class="page-h1" set:html={c.hero.h1} />
+      <p class="lead rt" set:html={c.hero.lead} />
+      <ul class="badges">{c.hero.badges.map((x) => <li><Icon name={x.icon} size={17} />{x.text}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec p80 bb">
+    <div class="wrap">
+      <div class="pgrid">
+        {c.products.map((p) => (
+          <div id={p.id} class="card hv prod">
+            <div class="cover-wrap"><div class="cover"><img src={p.img} alt={p.alt} loading="lazy" decoding="async" width={p.w} height={p.h} /></div></div>
+            <div class="prod-body">
+              <div>
+                <div class="mono-label">{p.kicker}</div>
+                <h2>{p.title}</h2>
+                <p class="text-ink4 rt" set:html={p.text} />
+                {p.bonus && <div class="bonus">{p.bonus}</div>}
+              </div>
+              <a class="peek" href={p.peekHref}><Icon name="menu_book" size={18} />{p.peek}</a>
+              <div class="price"><span class="amount">{p.price}</span><span class="pnote">{p.priceNote}</span></div>
+              <a class="buy" href={p.url} data-gumroad-overlay-checkout="true">{p.buy}</a>
+            </div>
+          </div>
+        ))}
+        <div id={b.id} class="card-acc hv bundle">
+          <div class="bundle-img"><img src={b.img} alt={b.alt} loading="lazy" decoding="async" width={b.w} height={b.h} /></div>
+          <div class="bundle-body">
+            <div class="mono-label is-acc">{b.kicker}</div>
+            <h2>{b.title}</h2>
+            <p class="rt" set:html={b.text} />
+            <ol class="brows">
+              {b.rows.map((r) => <li><span class="bname"><span class="bnum">{r.num}</span><span>{r.name}</span></span><s class="bprice">{r.price}</s></li>)}
+            </ol>
+            <div class="bprice-row"><span class="bamount">{b.price}</span><s class="bwas">{b.was}</s><span class="bsave">{b.save}</span><span class="pnote">{b.priceNote}</span></div>
+            <a class="btn btn-primary bbuy" href={b.url} data-gumroad-overlay-checkout="true">{b.buy}</a>
+          </div>
+        </div>
+        <div class="gnote">{c.note[0]}<br>{c.note[1]}</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside" class="inside-sec">
+    <div class="wrap">
+      <div class="eyebrow">{c.inside.eyebrow}</div>
+      <h2 class="inside-h2" set:html={c.inside.title} />
+      <p class="inside-p rt" set:html={c.inside.text} />
+      {c.inside.blocks.map((k) => (
+        <div id={k.id} class="iblock">
+          <div class="toc">
+            <div class="mono-label">{k.kicker}</div>
+            <h3>{k.title}</h3>
+            <div class="toc-h">{k.contents}</div>
+            {k.parts.map((p) => <>{p.label && <div class="toc-part">{p.label}</div>}<ol>{p.items.map((i) => <li>{i}</li>)}</ol></>)}
+            <a class="toc-buy" href={k.buyHref}>{k.buy}<Icon name="arrow_upward" size={18} /></a>
+          </div>
+          <div class="pages">
+            {k.pages.map((f) => (
+              <figure><a href={f.full} data-lb={f.group}><img src={f.src} alt={f.alt} loading="lazy" decoding="async" width={f.w} height={f.h} /></a><figcaption>{f.caption}</figcaption></figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec p96 bb bg2">
+    <div class="wrap split">
+      <div class="split-side"><h2 class="side-label">{c.who.label}</h2><p class="side-note">{c.who.note}</p></div>
+      <div class="split-main who">
+        <div class="card hv who-c">
+          <h3>{c.who.yes.title}</h3>
+          <ul>{c.who.yes.items.map((i) => <li><Icon name="check" size={18} class="acc" /><span class="rt" set:html={i} /></li>)}</ul>
+        </div>
+        <div class="card hv who-c is-no">
+          <h3>{c.who.no.title}</h3>
+          <ul>{c.who.no.items.map((i) => <li><Icon name="close" size={18} /><span class="rt" set:html={i} /></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec p100">
+    <div class="wrap">
+      <div class="card-acc hv stuck">
+        <div class="cta-text">
+          <div class="mono-label is-acc kicker12">{c.cta.kicker}</div>
+          <h2 set:html={c.cta.title} />
+          <p class="rt" set:html={c.cta.text} />
+        </div>
+        <div class="cta-actions">
+          <Button href={href('work', locale)}>{c.cta.actions[0]}</Button>
+          <Button href={MAILTO} variant="secondary">{c.cta.actions[1]}</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+  // lightbox for the sample pages: click to open, arrows to move, Esc or click outside to close
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-lb]'); if (!a) return; e.preventDefault();
+    var g = [].slice.call(document.querySelectorAll('a[data-lb="' + a.getAttribute('data-lb') + '"]')), i = g.indexOf(a);
+    var o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.className = 'lb';
+    var im = document.createElement('img');
+    var show = function () { im.src = g[i].href; var t = g[i].querySelector('img'); im.alt = t ? t.alt : ''; };
+    show(); o.appendChild(im);
+    var close = function () { o.remove(); document.removeEventListener('keydown', k); a.focus(); };
+    var k = function (ev) { if (ev.key === 'Escape') close(); if (ev.key === 'ArrowRight') { i = (i + 1) % g.length; show(); } if (ev.key === 'ArrowLeft') { i = (i - 1 + g.length) % g.length; show(); } };
+    document.addEventListener('keydown', k); o.addEventListener('click', close);
+    im.addEventListener('click', function (ev) { ev.stopPropagation(); i = (i + 1) % g.length; show(); });
+    document.body.appendChild(o);
+  });
+  </script>
+</Base>
+
+<style>
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+  .badges li { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2); }
+  .badges :global(.ic) { color: var(--acc); }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(280px, calc((100% - 36px) / 3))), 1fr)); gap: 18px; margin-top: clamp(32px, 4vw, 52px); align-items: stretch; }
+  .prod { scroll-margin-top: 96px; overflow: hidden; display: flex; flex-direction: column; }
+  .cover-wrap { padding: clamp(24px, 3vw, 30px) clamp(24px, 3vw, 30px) 0; }
+  .cover { aspect-ratio: 3 / 4; border-radius: 4px; border: 1px solid var(--line2); overflow: hidden; background: var(--ph1); }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .prod-body { padding: clamp(24px, 3vw, 30px); display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .prod h2 { margin: 12px 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+  .bonus { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line2); font-family: var(--font-mono); font-size: 12px; color: var(--ink5); text-wrap: pretty; }
+  .peek { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-size: 14px; font-weight: 600; }
+  .price { display: flex; align-items: baseline; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .amount { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .pnote { font-family: var(--font-mono); font-size: 12px; color: var(--ink5); }
+  .buy { text-align: center; border: 1px solid var(--btnline); color: var(--ink); font-weight: 600; font-size: 15px; padding: 13px 20px; border-radius: 10px; }
+  .buy:hover { border-color: var(--btnline2); color: var(--ink); }
+  .bundle { scroll-margin-top: 96px; grid-column: 1 / -1; overflow: hidden; display: flex; flex-wrap: wrap; }
+  .bundle-img { flex: 1 1 340px; max-width: 520px; min-width: 0; padding: clamp(24px, 3vw, 30px); }
+  .bundle-img img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line2); }
+  .bundle-body { flex: 1 1 360px; min-width: 0; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; }
+  .kicker12 { font-size: 12px; }
+  .bundle h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+  .bundle-body > p { margin: 0; color: var(--ink3); font-size: 17px; max-width: 46ch; text-wrap: pretty; }
+  .brows { display: flex; flex-direction: column; border-top: 1px solid var(--line2); margin: 0; padding: 0; list-style: none; }
+  .brows li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line2); font-size: 15px; color: var(--ink2); }
+  .bname { display: flex; gap: 12px; min-width: 0; }
+  .bnum { font-family: var(--font-mono); color: var(--acc); }
+  .bprice { font-family: var(--font-mono); color: var(--ink5); flex: none; }
+  .bprice-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: auto; }
+  .bamount { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+  .bwas { font-family: var(--font-mono); font-size: 14px; color: var(--ink5); }
+  .bsave { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; background: var(--acc); color: var(--onacc); padding: 4px 9px; border-radius: 6px; }
+  .bbuy { align-self: flex-start; padding: 15px 28px; }
+  .gnote { font-family: var(--font-mono); font-size: 13px; color: var(--ink5); margin-top: 26px; line-height: 1.7; grid-column: 1 / -1; text-align: center; }
+  .inside-sec { padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--line); }
+  .inside-h2 { margin: 24px 0 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+  .inside-p { margin: 20px 0 clamp(32px, 4vw, 48px); color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty; }
+  .iblock { scroll-margin-top: 96px; display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); padding: clamp(36px, 4.5vw, 52px) 0; border-top: 1px solid var(--line); }
+  .toc { flex: 1 1 340px; min-width: 0; }
+  .toc h3 { margin: 12px 0 22px; font-size: clamp(21px, 2.2vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+  .toc-h { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink5); margin-bottom: 14px; }
+  .toc-part { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--acc); margin: 0 0 10px; }
+  .toc ol { margin: 0 0 18px; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 6px; color: var(--ink2); font-size: 15px; line-height: 1.45; }
+  .toc li { padding-left: 4px; }
+  .toc-buy { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
+  .pages { flex: 1.4 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 18px); align-content: start; }
+  .pages figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .pages a { display: block; border: 1px solid var(--line2); border-radius: 6px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .pages img { display: block; width: 100%; height: auto; }
+  .pages figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--ink5); line-height: 1.45; text-wrap: pretty; }
+  .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .who-c { border-radius: 12px; padding: 26px; }
+  .who-c h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+  .who-c ul { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .who-c li { display: flex; gap: 11px; color: var(--ink2); font-size: 15px; }
+  .who-c.is-no li { color: var(--ink4); }
+  .who-c.is-no :global(.ic) { color: var(--ink5); }
+  .stuck { border-radius: 18px; padding: clamp(28px, 4vw, 52px); display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between; }
+  .stuck h2 { margin: 20px 0 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+  .stuck p { margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 48ch; text-wrap: pretty; }
+  :global(.lb) { position: fixed; inset: 0; z-index: 200; background: rgba(10, 8, 8, .9); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  :global(.lb img) { max-width: 100%; max-height: 100%; border-radius: 4px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #fff; cursor: pointer; }
+</style>

@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "Work With Me: SEO Audit or Monthly Engagement",
+    "description": "Hire me in-house or as a consultant: a one-off audit or a monthly engagement. Intro call is free."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://vukstojkovic.com/work-with-me/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you work with small sites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but honestly: below about fifty pages technical SEO rarely carries most of the result. I will say so on the call, before you spend the budget."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need from us?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Access to Search Console and analytics, server logs if they exist, and one person from the dev team as a contact. Without those, the work is guesswork."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you implement the changes yourself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On WordPress sites yes, within an agreed scope. On larger systems I write tickets and verify the implementation on staging."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When do results show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Indexation and crawl respond in weeks, rankings in months. Anyone promising faster is selling something else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you build shops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Technical SEO for existing eCommerce sites, yes. Building a shop, no. For that you need a developer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is it billed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Audits: half upfront, half on delivery. Monthly engagements are invoiced in advance, with one month notice."
+          }
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "crumb": "WORK WITH ME",
+    "h1": "Two ways to reach me, <br><span class=\"accent\">two ways to work</span>",
+    "lead": "You can hire me into an in-house team or engage me as an external consultant. The work is the same; what differs is scope, duration and who carries responsibility for implementation."
+  },
+  "paths": [
+    {
+      "icon": "badge",
+      "title": "You want to hire me",
+      "text": "Open to Technical SEO Specialist roles, remote or Belgrade. I join the in-house team, take over the technical side of the portfolio and work directly with dev and content teams.",
+      "items": [
+        "First 30 days: a state-of-play audit and a map of technical debt",
+        "By day 90: a QA process around deploys and first results",
+        "After that: crawl, indexation and hreflang as a regular rhythm"
+      ],
+      "actions": [
+        "Send the job ad",
+        "See my work →"
+      ]
+    },
+    {
+      "icon": "handshake",
+      "title": "You need a consultant",
+      "text": "A one-off audit or a monthly engagement. We start with the smallest scope that answers the question bothering you; expanding is always possible.",
+      "items": [
+        "The intro call is free and without obligation",
+        "I look at the site before we talk",
+        "If solving your problem is not for me, I will tell you"
+      ],
+      "actions": [
+        "See the plans",
+        "Everything I do →"
+      ]
+    }
+  ],
+  "plans": {
+    "eyebrow": "Plans",
+    "title": "Two ways to work together",
+    "text": "Scope and timing depend on site size and number of markets. You get an exact quote after the intro call.",
+    "cards": [
+      {
+        "kicker": "One-off",
+        "title": "Technical audit",
+        "text": "A complete picture of the site and a prioritised plan the dev team can execute.",
+        "items": [
+          "Full-site crawl (Screaming Frog, JetOctopus)",
+          "Server log and crawl budget analysis",
+          "Indexation, canonical and redirect review",
+          "A task list ranked by impact",
+          "GEO reports: <a href=\"/robots-txt-generator/\">visibility in AI answers</a>",
+          "A walkthrough call with the team"
+        ],
+        "button": "Request an audit"
+      },
+      {
+        "kicker": "Monthly",
+        "title": "Ongoing engagement",
+        "text": "The audit is the start. This is the part where things actually get implemented and maintained.",
+        "items": [
+          "Everything in the audit, plus implementation",
+          "Monthly crawl and indexation monitoring",
+          "Hreflang maintenance and validation",
+          "SEO QA before and after every deploy",
+          "Tickets for the dev team and staging verification",
+          "GEO reports: visibility in AI answers",
+          "A monthly report with no filler"
+        ],
+        "button": "Book a call"
+      }
+    ]
+  },
+  "steps": {
+    "label": "How it runs",
+    "note": "The same order whatever the plan; only the stopping point changes",
+    "title": "From the first email to handover, with insight into the problem in the first week",
+    "items": [
+      {
+        "icon": "mail",
+        "time": "24h",
+        "num": "01",
+        "title": "An email with the URL and the problem",
+        "text": "The site address and one sentence about what worries you is enough. I look at the site before we speak."
+      },
+      {
+        "icon": "call",
+        "time": "30 min",
+        "num": "02",
+        "title": "Intro call",
+        "text": "Thirty minutes, free and with no pitch. I tell you what I have already seen and whether I am the right person for the problem."
+      },
+      {
+        "icon": "assignment",
+        "time": "2–3 days",
+        "num": "03",
+        "title": "A proposal with a clear scope",
+        "text": "What is included, what is not, how long it takes and what I need from you: access, a contact in the dev team and logs."
+      },
+      {
+        "icon": "troubleshoot",
+        "time": "week 1",
+        "num": "04",
+        "title": "Diagnostics and findings",
+        "text": "Crawl, logs, Search Console and recent deploys. What is actually blocking visibility, ranked by impact, with concrete tasks."
+      },
+      {
+        "icon": "build",
+        "time": "per plan",
+        "num": "05",
+        "title": "Implementation",
+        "text": "Tickets through your system, staging checks and verification that each change really reached production."
+      },
+      {
+        "icon": "event_repeat",
+        "time": "+30 days",
+        "num": "06",
+        "title": "Handover and a 30-day check-in",
+        "text": "A documented way of working the team keeps using once I am gone, plus one free hour of review a month later."
+      }
+    ]
+  },
+  "faq": {
+    "label": "Before you ask",
+    "note": "The questions that come up most on intro calls",
+    "items": [
+      {
+        "q": "Do you work with small sites?",
+        "a": "Yes, but honestly: below about fifty pages technical SEO rarely carries most of the result. I will say so on the call, before you spend the budget."
+      },
+      {
+        "q": "What do you need from us?",
+        "a": "Access to Search Console and analytics, <a href=\"/log-file-analyzer/\">server logs</a> if they exist, and one person from the dev team as a contact. Without those, the work is guesswork."
+      },
+      {
+        "q": "Do you implement the changes yourself?",
+        "a": "On WordPress sites yes, within an agreed scope. On larger systems I write tickets and <a href=\"/services/\">verify the implementation on staging</a>."
+      },
+      {
+        "q": "When do results show?",
+        "a": "Indexation and crawl respond in weeks, rankings in months. Anyone promising faster is selling something else."
+      },
+      {
+        "q": "Do you build shops?",
+        "a": "Technical SEO for existing eCommerce sites, yes. Building a shop, no. For that you need a developer."
+      },
+      {
+        "q": "How is it billed?",
+        "a": "Audits: half upfront, half on delivery. Monthly engagements are invoiced in advance, with one month notice."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Send a URL and tell me what worries you.",
+    "text": "If I see something obvious, you will hear it in the first five minutes, whether or not we end up working together.",
+    "reply": "I reply within 24h",
+    "actions": [
+      "Send an email",
+      "LinkedIn"
+    ]
+  }
+}

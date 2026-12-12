@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Technical SEO Experience | Vuk Stojković",
+    "description": "Three engagements across 20+ WordPress sites in iGaming and crypto: audits, log analysis, hreflang and SEO QA. See what I owned on each one, and how."
+  },
+  "hero": {
+    "crumb": "EXPERIENCE",
+    "h1": "Experience",
+    "lead": "Three engagements, three different technical problems. What the situation was, what I owned and what the hardest part of the job turned out to be."
+  },
+  "jobs": [
+    {
+      "title": "Technical SEO across a portfolio of 20+ sites",
+      "company": "Nexplay Media SA",
+      "role": "Technical SEO Executive · 2026–present",
+      "paras": [
+        "<strong>The situation.</strong> Twenty-plus WordPress sites in the crypto and iGaming verticals, each with its own stack, publishing pace and migration history. No single audit covers them all, so what is needed is a repeatable system.",
+        "<strong>What I own.</strong> Technical audits through Screaming Frog, JetOctopus and Lumar; <a href=\"/log-file-analyzer/\">log analysis</a> to understand crawl behaviour and optimise crawl budget; implementing and validating hreflang networks; resolving <a href=\"/redirect-map-validator/\">redirect chains</a>, broken links and canonical conflicts.",
+        "<strong>The hardest part.</strong> Preventing SEO regression on a portfolio that never stops changing. That means <a href=\"/services/\">QA before and after deploys</a>, staging verification and validation of SEO-critical elements during migrations, all through the dev teams’ ticketing systems."
+      ],
+      "tags": [
+        "Log analysis",
+        "Crawl budget",
+        "Hreflang",
+        "SEO QA",
+        "Migrations",
+        "AI in report analysis"
+      ],
+      "facts": [
+        {
+          "title": "20+ sites",
+          "text": "A portfolio run in parallel, with different stacks and publishing rhythms"
+        },
+        {
+          "title": "Log-level insight",
+          "text": "Decisions based on what server logs show Googlebot doing"
+        },
+        {
+          "title": "No regression",
+          "text": "A QA cycle before and after deploys, with verification on staging"
+        }
+      ]
+    },
+    {
+      "title": "International SEO across multiple markets",
+      "company": "Clickout Media",
+      "role": "Technical SEO Executive · 2024–2026",
+      "paras": [
+        "<strong>The situation.</strong> Several WordPress sites targeting different markets and languages. <a href=\"/hreflang-validator/\">Incomplete hreflang networks</a>, redirects inherited from old structures, and indexation that was unpredictable from site to site.",
+        "<strong>What I owned.</strong> Implementing technical SEO tasks across the portfolio, working on hreflang structures and <a href=\"/services/\">international SEO</a>, and systematically resolving redirect, broken-link and indexation issues.",
+        "<strong>The hardest part.</strong> A task-driven environment where a recommendation counts only once implemented. Working through ticketing systems and spreadsheets, aligning SEO and dev teams on priorities that shifted weekly."
+      ],
+      "tags": [
+        "Hreflang networks",
+        "Indexation",
+        "Redirect clean-up",
+        "Working with dev teams"
+      ],
+      "facts": [
+        {
+          "title": "Multiple markets",
+          "text": "Language and regional versions aligned through validated hreflang sets"
+        },
+        {
+          "title": "Parallel work",
+          "text": "Tasks across several sites at once, in a structured task system"
+        },
+        {
+          "title": "Implemented",
+          "text": "Focus on recommendations that reach production"
+        }
+      ]
+    },
+    {
+      "title": "Technical tasks to specification",
+      "company": "Finixio",
+      "role": "Junior Technical SEO, freelance · 2022–2024",
+      "paras": [
+        "<strong>The situation.</strong> Other people’s audits, clear specifications and WordPress sites where a change has to be right the first time. There was no room for improvisation.",
+        "<strong>What I did.</strong> Executing technical SEO tasks to specification, optimising the WordPress backend (canonicals, redirects, hreflang) and implementing changes based on SEO audits.",
+        "<strong>What I learned.</strong> Precision and the discipline of working to a brief: what an audit looks like from the implementer’s side, and why a vaguely written recommendation never reaches production."
+      ],
+      "tags": [
+        "WordPress backend",
+        "Canonical",
+        "Redirects",
+        "Audit implementation"
+      ],
+      "facts": [
+        {
+          "title": "To specification",
+          "text": "Changes made exactly as defined, with no improvising on production"
+        },
+        {
+          "title": "Backend focus",
+          "text": "Work in the WordPress setup itself, beyond SEO plugin settings"
+        },
+        {
+          "title": "The foundation",
+          "text": "Where the routine of technical SEO turned into practice"
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "label": "Tools and skills",
+    "note": "What I work with every day",
+    "groups": [
+      {
+        "title": "Crawl and diagnostics",
+        "items": [
+          "Screaming Frog",
+          "JetOctopus",
+          "Lumar",
+          "Server log analysis"
+        ]
+      },
+      {
+        "title": "Analytics and data",
+        "items": [
+          "Google Search Console",
+          "Google Analytics 4",
+          "Ahrefs",
+          "Semrush"
+        ]
+      },
+      {
+        "title": "Areas",
+        "items": [
+          "Crawl, indexation, log analysis",
+          "Hreflang and international SEO",
+          "WordPress SEO",
+          "On-page and technical audits"
+        ]
+      },
+      {
+        "title": "Way of working",
+        "items": [
+          "QA and SEO validation",
+          "Tickets, staging, deploy checks",
+          "AI for analysing technical reports",
+          "AI as support in content work"
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "title": "Got a site with a similar problem?",
+    "text": "Send a URL and describe what worries you. I look at the site before the call and tell you what I see.",
+    "actions": [
+      "Send an email",
+      "See engagement plans"
+    ]
+  }
+}

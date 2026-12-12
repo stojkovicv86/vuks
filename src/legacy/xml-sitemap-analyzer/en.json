@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "XML Sitemap Analyzer: Limits, Lastmod & Duplicates | Vuk Stojković",
+    "description": "Free XML sitemap analyzer. Load sitemaps, sitemap indexes and .gz files together and check protocol limits, invalid and duplicate URLs, lastmod quality and index coverage. Compare against a crawl and export a clean sitemap.",
+    "ogTitle": "XML sitemap analyzer: limits, lastmod and duplicates",
+    "ogDescription": "Audit a whole sitemap set at once: indexes, children and .gz files. Find invalid and duplicate URLs, lastmod problems and pages missing from the sitemap. Runs in your browser."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://vukstojkovic.com/xml-sitemap-analyzer/#app",
+          "name": "XML Sitemap Analyzer",
+          "url": "https://vukstojkovic.com/xml-sitemap-analyzer/",
+          "inLanguage": "en",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free browser-based XML sitemap analyzer. Checks sitemaps, sitemap indexes, gzip and text sitemaps for protocol limits, invalid and duplicate URLs, lastmod quality and index coverage, compares the sitemap with a URL list and exports a clean sitemap.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@id": "https://vukstojkovic.com/#vuk"
+          },
+          "provider": {
+            "@id": "https://vukstojkovic.com/#business"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://vukstojkovic.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "XML sitemap analyzer",
+              "item": "https://vukstojkovic.com/xml-sitemap-analyzer/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://vukstojkovic.com/xml-sitemap-analyzer/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my sitemaps uploaded anywhere?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Files are read, unzipped and analysed by JavaScript in your browser. Nothing is sent to a server."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I check a sitemap index and its child sitemaps?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Load the index and the child sitemaps together, as several files in one drop. The analyzer matches children to the index by file name, checks every URL across all of them, and tells you which listed sitemaps are missing and which loaded files are not in the index."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Google use priority and changefreq?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Google ignores both. It uses lastmod, but only when the dates are consistently and verifiably accurate, so a sitemap where every URL has today's date is effectively a sitemap without lastmod."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the sitemap size limits?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "One sitemap can hold up to 50,000 URLs and be up to 50 MB uncompressed. Larger sets are split into several sitemaps listed in a sitemap index, which has the same 50,000 entry limit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why compare the sitemap with a crawl?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A sitemap should list every indexable, canonical URL you want in search, and nothing else. Comparing it with the indexable URLs from a crawl shows important pages the sitemap forgot and stale or non-canonical URLs it still lists."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it check whether the URLs return 200?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It analyses the files and does not request any URL. To check status codes, canonicals and noindex, crawl the sitemap URLs with Screaming Frog in list mode, then compare the indexable URLs with the sitemap here."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

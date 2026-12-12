@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Redirect Map Validator: Chains, Loops & Conflicts | Vuk Stojković",
+    "description": "Free redirect map validator. Upload any CSV or Screaming Frog export, map columns by role, and find chains, loops, conflicts and broken rows. Export a flattened map.",
+    "ogTitle": "Redirect Map Validator: chains, loops and conflicts",
+    "ogDescription": "Validate a redirect map before launch. Works with any column layout, multi-hop chains and Screaming Frog exports. Runs in your browser."
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://vukstojkovic.com/redirect-map-validator/#app",
+          "name": "Redirect Map Validator",
+          "url": "https://vukstojkovic.com/redirect-map-validator/",
+          "inLanguage": "en",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free browser-based validator for redirect maps. Detects chains, loops, conflicts, duplicates, self-redirects and malformed rows in any CSV layout, and exports a flattened redirect map.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@id": "https://vukstojkovic.com/#vuk"
+          },
+          "provider": {
+            "@id": "https://vukstojkovic.com/#business"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://vukstojkovic.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Redirect map validator",
+              "item": "https://vukstojkovic.com/redirect-map-validator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://vukstojkovic.com/redirect-map-validator/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is my CSV uploaded anywhere?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The file is read and processed by JavaScript in your browser. Nothing is sent to a server, so client redirect maps stay private."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which Screaming Frog exports work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Response Codes › Redirection (3xx) works as-is: Address is the source, Redirect URL the target and Status Code the redirect status. Chain reports with several redirect columns work too. Check the column roles in step 02 and adjust anything that was guessed wrong."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to rename my columns?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Roles are detected from the values in each column, not from the header text. You can change any role with the dropdown above the column."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are relative paths handled?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Paths such as /old-page/ are resolved against the site URL you enter, or against the first full URL found in the file. That way /old-page/ and https://example.com/old-page/ are recognised as the same URL."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many rows can it handle?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tens of thousands of rows run in well under a second in a modern browser. The results table shows the first rows and loads more on demand. Exports always include every row."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does the Apache export use RedirectMatch instead of Redirect?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Apache's Redirect directive matches by prefix, so a rule for /old would also catch /old-anything. The export uses anchored RedirectMatch rules so each rule matches exactly one URL. Sources with query strings are listed as comments, because they need a RewriteCond rule."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+---
+import { icons } from '../lib/icons';
+interface Props { name: string; size?: 16 | 17 | 18 | 19 | 20 | 21 | 26; class?: string }
+const { name, size, class: cls } = Astro.props;
+const i = icons[name];
+if (!i) throw new Error(`Unknown icon: ${name}`);
+---
+<svg class:list={['ic', size && `ic-${size}`, cls]} viewBox={i.vb} aria-hidden="true" focusable="false"><path d={i.d}></path></svg>

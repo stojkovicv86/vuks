@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "title": "SEO vodiči: praktični PDF proizvodi | Vuk Stojković",
+    "description": "Tri praktična SEO vodiča za one koji sami vode sajt: Google Starter Pack, tehnički audit za 60 minuta i vidljivost brenda u AI odgovorima."
+  },
+  "hero": {
+    "crumb": "PROIZVODI",
+    "h1": "Tri vodiča <br><span class=\"accent\">za one koji rade sami</span>",
+    "lead": "Isti <a href=\"/sr/usluge/\">procesi koje koristim u radu sa klijentima</a>, zapisani tako da ih možete primeniti bez mene. Bez teorije, bez uvoda od deset strana, redosled poteza i alati kojima se to radi.",
+    "badges": [
+      {
+        "icon": "download",
+        "text": "Trenutno preuzimanje"
+      },
+      {
+        "icon": "all_inclusive",
+        "text": "Trajni pristup i izmene"
+      },
+      {
+        "icon": "checklist",
+        "text": "Praktično, sa checklistama"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "google-starter-pack",
+      "img": "/assets/cover-google-starter-pack.jpg",
+      "w": 900,
+      "h": 1165,
+      "alt": "Korica vodiča: Google Starter Pack i pravljenje sajta uz AI",
+      "kicker": "PDF · 125 strana · EN + SR",
+      "title": "Google Starter Pack i pravljenje sajta uz AI",
+      "text": "Nemate sajt? Napravite ga uz AI za jedan dan. Zatim, korak po korak sa screenshotima: GSC preko DNS-a, GA4, Tag Manager, Business profil, povezivanje sa Ads-om i Merchant Center za prodavnice. Na kraju checklista „sve je povezano kako treba“.",
+      "bonus": "+ bonus poglavlje: Ko je vlasnik vaših naloga? Pravilno davanje pristupa.",
+      "peek": "Pogledaj unutra: sadržaj i primeri stranica",
+      "peekHref": "#inside-gsp",
+      "price": "$34",
+      "priceNote": "/ trajni pristup",
+      "buy": "Kupi vodič",
+      "url": "https://vukstojkovic8.gumroad.com/l/google-starter-pack-and-building-a-web-site-with-ai"
+    },
+    {
+      "id": "technical-seo-audit",
+      "img": "/assets/cover-60-minute-technical-seo-audit.jpg",
+      "w": 900,
+      "h": 1273,
+      "alt": "Korica vodiča: Tehnički SEO audit za 60 minuta",
+      "kicker": "PDF · 100 strana · EN + SR",
+      "title": "Tehnički SEO audit za 60 minuta",
+      "text": "Checklista po oblastima, indeksacija, crawl, brzina, struktura, schema i mobilna verzija. Uz alate i ekstenzije koje su dovoljne za ceo posao. Jezgro vodiča je matrica „uticaj × napor“ koja odmah kaže šta se popravlja prvo.",
+      "bonus": null,
+      "peek": "Pogledaj unutra: sadržaj i primeri stranica",
+      "peekHref": "#inside-audit",
+      "price": "$24",
+      "priceNote": "/ trajni pristup",
+      "buy": "Kupi vodič",
+      "url": "https://vukstojkovic8.gumroad.com/l/60-minute-technical-seo-audit"
+    },
+    {
+      "id": "brand-visibility",
+      "img": "/assets/cover-brand-visibility.jpg",
+      "w": 900,
+      "h": 1350,
+      "alt": "Korica vodiča: Brend vidljiv na Google-u i u AI odgovorima",
+      "kicker": "PDF · 115 strana · EN + SR",
+      "title": "Brend vidljiv na Google-u i u AI odgovorima",
+      "text": "Kako Google i AI modeli prepoznaju brend kao entitet: Organization schema i sameAs, konzistentni podaci svuda, Wikidata i pominjanja koja se broje. Uključuje test da proverite da li vas <a href=\"/robots-txt-generator/\">ChatGPT, Perplexity, Gemini i AI Overviews</a> uopšte pominju.",
+      "bonus": "+ bonus poglavlje: Lični brend za stručnjake: E-E-A-T u praksi, Person schema i put do Knowledge Panela.",
+      "peek": "Pogledaj unutra: sadržaj i primeri stranica",
+      "peekHref": "#inside-brand",
+      "price": "$39",
+      "priceNote": "/ trajni pristup",
+      "buy": "Kupi vodič",
+      "url": "https://vukstojkovic8.gumroad.com/l/brand-visibility-guide-in-ai-answers"
+    }
+  ],
+  "bundle": {
+    "id": "seo-ai-bundle",
+    "img": "/assets/bundle-from-zero-to-visible.jpg",
+    "w": 1000,
+    "h": 1000,
+    "alt": "Korica paketa: From Zero to Visible, tri vodiča",
+    "kicker": "Paket · 3 vodiča · 340 strana · EN + SR",
+    "title": "Kompletan SEO + AI Visibility paket",
+    "text": "Od pravljenja sajta do vidljivosti na Google-u i u AI odgovorima. Sva tri vodiča, redom kojim su vam potrebni.",
+    "rows": [
+      {
+        "num": "01",
+        "name": "Google Starter Pack i pravljenje sajta uz AI",
+        "price": "$34"
+      },
+      {
+        "num": "02",
+        "name": "Tehnički SEO audit za 60 minuta",
+        "price": "$24"
+      },
+      {
+        "num": "03",
+        "name": "Brend vidljiv na Google-u i u AI odgovorima",
+        "price": "$39"
+      }
+    ],
+    "price": "$69",
+    "was": "$97",
+    "save": "ušteda $28",
+    "priceNote": "/ trajni pristup",
+    "buy": "Kupi paket",
+    "url": "https://vukstojkovic8.gumroad.com/l/site-from-zero-to-visibility-on-google-and-ai-responses"
+  },
+  "note": [
+    "Prodaja ide preko eksterne platforme. Dugme vodi na stranicu proizvoda.",
+    "Svi vodiči su dvojezični, dostupni na engleskom i srpskom."
+  ],
+  "inside": {
+    "eyebrow": "Šta je unutra",
+    "title": "Pogledajte šta dobijate pre kupovine",
+    "text": "Sadržaj i tri stranice iz svakog vodiča. Kliknite na stranicu da je uvećate.",
+    "blocks": [
+      {
+        "id": "inside-gsp",
+        "kicker": "PDF · 125 strana",
+        "title": "Google Starter Pack i pravljenje sajta uz AI",
+        "contents": "Sadržaj",
+        "parts": [
+          {
+            "label": "Deo 1 · Izrada sajta za dan uz pomoć AI",
+            "items": [
+              "Šta vam je potrebno",
+              "Pokretanje Claude Design-a",
+              "Opišite svoj sajt",
+              "Doterivanje teksta, slika i stranica",
+              "Mobilna verzija",
+              "Osnovni SEO pre eksporta",
+              "Eksport i test verzija na GitHub-u",
+              "Kupovina domena",
+              "Povezivanje domena preko Cloudflare-a",
+              "GitHub Pages i HTTPS",
+              "Izmene na sajtu posle objave"
+            ]
+          },
+          {
+            "label": "Deo 2 · Google Starter Pack",
+            "items": [
+              "Pre nego što počnete",
+              "Google Search Console",
+              "Google Tag Manager",
+              "Google Analytics 4",
+              "Ključni događaji",
+              "Google Business Profile",
+              "Google Ads i povezivanje svega",
+              "Checklista: sve je povezano",
+              "Bonus: Ko je vlasnik vaših naloga?",
+              "Prilog: Zadatak za programera"
+            ]
+          }
+        ],
+        "buy": "Kupi vodič",
+        "buyHref": "#google-starter-pack",
+        "pages": [
+          {
+            "full": "/assets/guides/gsp-sr-1.jpg",
+            "src": "/assets/guides/gsp-sr-1-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Primer stranice: Povezivanje Google Search Console-a",
+            "caption": "Povezivanje Google Search Console-a",
+            "group": "gsp"
+          },
+          {
+            "full": "/assets/guides/gsp-sr-2.jpg",
+            "src": "/assets/guides/gsp-sr-2-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Primer stranice: Potvrda vlasništva nad domenom",
+            "caption": "Potvrda vlasništva nad domenom",
+            "group": "gsp"
+          },
+          {
+            "full": "/assets/guides/gsp-sr-3.jpg",
+            "src": "/assets/guides/gsp-sr-3-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Primer stranice: Završna checklista",
+            "caption": "Završna checklista",
+            "group": "gsp"
+          }
+        ]
+      },
+      {
+        "id": "inside-audit",
+        "kicker": "PDF · 100 strana",
+        "title": "Tehnički SEO audit za 60 minuta",
+        "contents": "Sadržaj",
+        "parts": [
+          {
+            "label": null,
+            "items": [
+              "Uvod",
+              "Priprema",
+              "Matrica uticaj × napor",
+              "Oblast 1 · Indeksacija · 10 min",
+              "Oblast 2 · Crawl · 10 min",
+              "Oblast 3 · Brzina · 10 min",
+              "Oblast 4 · Struktura · 10 min",
+              "Oblast 5 · Schema · 8 min",
+              "Oblast 6 · Mobilna verzija · 7 min",
+              "Od audita do plana popravki",
+              "Prilog: alati i rečnik"
+            ]
+          }
+        ],
+        "buy": "Kupi vodič",
+        "buyHref": "#technical-seo-audit",
+        "pages": [
+          {
+            "full": "/assets/guides/audit-sr-1.jpg",
+            "src": "/assets/guides/audit-sr-1-sm.jpg",
+            "w": 420,
+            "h": 594,
+            "alt": "Primer stranice: Matrica uticaj × napor",
+            "caption": "Matrica uticaj × napor",
+            "group": "audit"
+          },
+          {
+            "full": "/assets/guides/audit-sr-2.jpg",
+            "src": "/assets/guides/audit-sr-2-sm.jpg",
+            "w": 420,
+            "h": 594,
+            "alt": "Primer stranice: Search Console: verifikacija preko DNS-a",
+            "caption": "Search Console: verifikacija preko DNS-a",
+            "group": "audit"
+          },
+          {
+            "full": "/assets/guides/audit-sr-3.jpg",
+            "src": "/assets/guides/audit-sr-3-sm.jpg",
+            "w": 420,
+            "h": 594,
+            "alt": "Primer stranice: Provera preusmerenja na https",
+            "caption": "Provera preusmerenja na https",
+            "group": "audit"
+          }
+        ]
+      },
+      {
+        "id": "inside-brand",
+        "kicker": "PDF · 115 strana",
+        "title": "Brend vidljiv na Google-u i u AI odgovorima",
+        "contents": "Sadržaj",
+        "parts": [
+          {
+            "label": null,
+            "items": [
+              "Uvod: brend je entitet, a ne ključna reč",
+              "Dva puta do kupca: klasični SEO i AI pretraga",
+              "Test: da li vas AI uopšte pominje?",
+              "Tehnički preduslov: mogu li AI botovi da vas pročitaju?",
+              "Organization schema, sameAs i graf entiteta",
+              "Konzistentni podaci svuda",
+              "Sadržaj koji AI može da citira",
+              "Pravna osnova: zaštita naziva brenda žigom",
+              "Wikidata i Wikipedia",
+              "Pominjanja koja se broje",
+              "Knowledge Panel za brend",
+              "Bonus: Lični brend za stručnjake",
+              "Prilog A: Skraćena čeklista",
+              "Prilog B: Plan za 90 dana",
+              "Prilog C: Radna sveska u Google Sheets-u"
+            ]
+          }
+        ],
+        "buy": "Kupi vodič",
+        "buyHref": "#brand-visibility",
+        "pages": [
+          {
+            "full": "/assets/guides/brand-sr-1.jpg",
+            "src": "/assets/guides/brand-sr-1-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Primer stranice: Tri sloja vidljivosti",
+            "caption": "Tri sloja vidljivosti",
+            "group": "brand"
+          },
+          {
+            "full": "/assets/guides/brand-sr-2.jpg",
+            "src": "/assets/guides/brand-sr-2-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Primer stranice: AI test: tabela za beleženje",
+            "caption": "AI test: tabela za beleženje",
+            "group": "brand"
+          },
+          {
+            "full": "/assets/guides/brand-sr-3.jpg",
+            "src": "/assets/guides/brand-sr-3-sm.jpg",
+            "w": 420,
+            "h": 544,
+            "alt": "Primer stranice: Plan za 90 dana",
+            "caption": "Plan za 90 dana",
+            "group": "brand"
+          }
+        ]
+      }
+    ]
+  },
+  "who": {
+    "label": "Za koga su",
+    "note": "I, isto toliko važno, za koga nisu",
+    "yes": {
+      "title": "Vodiči su za vas ako",
+      "items": [
+        "Vodite sajt sami ili u malom timu",
+        "Znate da nešto ne valja, ali ne znate odakle da krenete",
+        "Budžet za konsultanta trenutno nije opcija"
+      ]
+    },
+    "no": {
+      "title": "Nisu za vas ako",
+      "items": [
+        "Tražite prečicu bez rada - nema je",
+        "Imate portfolio od više sajtova i tržišta. <a href=\"/sr/saradnja/\">Tu treba saradnja</a>",
+        "Problem je već dijagnostikovan i treba vam neko da ga implementira"
+      ]
+    }
+  },
+  "cta": {
+    "kicker": "Ako ipak zapne",
+    "title": "Vodič odgovara na „šta“. Ponekad je problem u „zašto baš kod nas“.",
+    "text": "Kada checklista pokaže problem koji ne umete sami da rešite, pogledajte kako izgleda saradnja - od jednokratnog audita do mesečnog rada sa vašim timom.",
+    "actions": [
+      "Pogledaj saradnju",
+      "Pošalji email"
+    ]
+  }
+}

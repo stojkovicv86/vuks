@@ -1,0 +1,89 @@
+---
+import { href, type RouteKey } from '../lib/routes';
+import { MAILTO, LINKEDIN, INSTAGRAM, type Locale } from '../lib/site';
+import en from '../content/ui/en.json';
+import sr from '../content/ui/sr.json';
+
+interface Props { locale: Locale; variant?: 'full' | 'simple'; route?: RouteKey }
+const { locale, variant = 'full', route } = Astro.props;
+const t = (locale === 'sr' ? sr : en).footer;
+// on a tool page the footer lists only the other tools, as before
+const tools = (locale === 'sr' ? sr : en).tools.filter((x) => x.route !== route);
+const year = new Date().getFullYear();
+// simple footer (legal pages, 404): Home, the other legal page, Cookie settings
+const legal = route === 'privacy'
+  ? [{ href: href('home', locale), label: t.home }, { href: href('terms', locale), label: t.terms }]
+  : route === 'terms'
+    ? [{ href: href('home', locale), label: t.home }, { href: href('privacy', locale), label: t.privacy }]
+    : [{ href: href('home', locale), label: t.home }, { href: href('terms', locale), label: t.terms }];
+---
+{variant === 'full' ? (
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-cols">
+        <div class="ft-about">
+          <div class="ft-name">{t.name}</div>
+          <p>{t.about}</p>
+        </div>
+        <div class="ft-col">
+          <div class="ft-h">{t.explore}</div>
+          <div class="ft-links">{t.exploreLinks.map((l) => <a href={href(l.route as RouteKey, locale)}>{l.label}</a>)}</div>
+        </div>
+        <div class="ft-col">
+          <div class="ft-h">{t.products}</div>
+          <div class="ft-links">{t.productLinks.map((l) => <a href={`${href('products', locale)}#${l.hash}`}>{l.label}</a>)}</div>
+        </div>
+        <div class="ft-col">
+          <div class="ft-h">{t.toolsTitle}</div>
+          <div class="ft-links">{tools.map((l) => <a href={href(l.route as RouteKey, locale)}>{l.label}</a>)}</div>
+        </div>
+        <div class="ft-col">
+          <div class="ft-h">{t.contact}</div>
+          <div class="ft-links">
+            <a href={MAILTO}>{t.email}</a>
+            <a href={LINKEDIN}>LinkedIn</a>
+            <a href={INSTAGRAM} rel="me noopener" target="_blank">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <div>{t.place}</div>
+        <div>© {year} {t.rights}</div>
+        <div class="ft-legal">
+          <a href={href('privacy', locale)}>{t.privacy}</a>
+          <a href={href('terms', locale)}>{t.terms}</a>
+          <a href="#" data-cc-open>{t.cookies}</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+) : (
+  <footer class="ft ft-simple">
+    <div class="wrap ft-bottom">
+      <div>{t.place}</div>
+      <div>© {year} {t.rights}</div>
+      <div class="ft-legal">
+        {legal.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="#" data-cc-open>{t.cookies}</a>
+      </div>
+    </div>
+  </footer>
+)}
+
+<style>
+  .ft { border-top: 1px solid var(--line); background: var(--bg2); padding: clamp(48px, 6vw, 80px) var(--gutter) 32px; }
+  .ft-cols { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); }
+  .ft-about { flex: 1 1 280px; max-width: 360px; min-width: 0; }
+  .ft-name { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .ft-about p { margin: 16px 0 0; color: var(--ink4); font-size: 15px; text-wrap: pretty; }
+  .ft-col { flex: 1 1 180px; min-width: 0; }
+  .ft-h { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink5); margin-bottom: 22px; }
+  .ft-links { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .ft-links a { font-size: 16px; color: var(--ink2); }
+  .ft-links a:hover, .ft-legal a:hover { color: var(--acc); }
+  .ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: clamp(40px, 5vw, 64px); padding-top: 26px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 13px; color: var(--ink5); }
+  .ft-legal { display: flex; gap: 20px; }
+  .ft-legal a { color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+  .ft-simple { padding: clamp(40px, 5vw, 56px) var(--gutter) 32px; }
+  .ft-simple .ft-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
+</style>
