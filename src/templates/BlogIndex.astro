@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { href } from '../lib/routes';
 import { SITE, type Locale } from '../lib/site';
-import { posts, blogUi, formatDate, CATEGORIES } from '../lib/blog';
+import { posts, blogUi, formatDate, isoDateTime, CATEGORIES } from '../lib/blog';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -27,7 +27,15 @@ const schema = [
     inLanguage: locale === 'sr' ? 'sr-Latn' : 'en',
     author: { '@id': `${SITE}/#vuk` },
     publisher: { '@id': `${SITE}/#business` },
-    blogPost: list.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + p.url, datePublished: p.published, dateModified: p.updated })),
+    blogPost: list.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: SITE + p.url,
+      datePublished: isoDateTime(p.published),
+      dateModified: isoDateTime(p.updated),
+      image: `${SITE}/assets/og/${locale === 'sr' ? 'sr-blog-' : 'blog-'}${p.slug}.png`,
+      author: { '@type': 'Person', '@id': `${SITE}/#vuk`, name: 'Vuk Stojković', url: SITE + href('about', locale) },
+    })),
   },
   {
     '@context': 'https://schema.org',

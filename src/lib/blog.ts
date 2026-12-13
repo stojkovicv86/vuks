@@ -119,6 +119,13 @@ export function blogUi(locale: Locale) {
   return locale === 'sr' ? srUi : enUi;
 }
 
+/** 2026-12-13 -> 2026-12-13T00:00:00+01:00 (Belgrade time, summer +02:00), the form Google expects in schema dates. */
+export function isoDateTime(d: string): string {
+  const tz = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Belgrade', timeZoneName: 'longOffset' })
+    .formatToParts(new Date(`${d}T12:00:00Z`)).find((x) => x.type === 'timeZoneName')?.value ?? 'GMT+01:00';
+  return `${d}T00:00:00${tz.replace('GMT', '') || '+00:00'}`;
+}
+
 /** 2026-12-13 -> "13 Dec 2026" / "13. 12. 2026." */
 export function formatDate(d: string, locale: Locale): string {
   const [y, m, day] = d.split('-').map(Number);

@@ -6,7 +6,7 @@
   "hero": {
     "crumb": "PROIZVODI",
     "h1": "Tri vodiča <br><span class=\"accent\">za one koji rade sami</span>",
-    "lead": "Isti <a href=\"/sr/usluge/\">procesi koje koristim u radu sa klijentima</a>, zapisani tako da ih možete primeniti bez mene. Bez teorije, bez uvoda od deset strana, redosled poteza i alati kojima se to radi.",
+    "lead": "Isti <a href=\"/sr/usluge/\">procesi koje koristim u radu sa klijentima</a>, zapisani tako da ih možeš primeniti bez mene. Bez teorije, bez uvoda od deset strana, redosled poteza i alati kojima se to radi.",
     "badges": [
       {
         "icon": "download",
@@ -31,7 +31,7 @@
       "alt": "Korica vodiča: Google Starter Pack i pravljenje sajta uz AI",
       "kicker": "PDF · 125 strana · EN + SR",
       "title": "Google Starter Pack i pravljenje sajta uz AI",
-      "text": "Nemate sajt? Napravite ga uz AI za jedan dan. Zatim, korak po korak sa screenshotima: GSC preko DNS-a, GA4, Tag Manager, Business profil, povezivanje sa Ads-om i Merchant Center za prodavnice. Na kraju checklista „sve je povezano kako treba“.",
+      "text": "Nemaš sajt? Napravi ga uz AI za jedan dan. Zatim, korak po korak sa screenshotima: GSC preko DNS-a, GA4, Tag Manager, Business profil, povezivanje sa Ads-om i Merchant Center za prodavnice. Na kraju checklista „sve je povezano kako treba“.",
       "bonus": "+ bonus poglavlje: Ko je vlasnik vaših naloga? Pravilno davanje pristupa.",
       "peek": "Pogledaj unutra: sadržaj i primeri stranica",
       "peekHref": "#inside-gsp",
@@ -65,7 +65,7 @@
       "alt": "Korica vodiča: Brend vidljiv na Google-u i u AI odgovorima",
       "kicker": "PDF · 115 strana · EN + SR",
       "title": "Brend vidljiv na Google-u i u AI odgovorima",
-      "text": "Kako Google i AI modeli prepoznaju brend kao entitet: Organization schema i sameAs, konzistentni podaci svuda, Wikidata i pominjanja koja se broje. Uključuje test da proverite da li vas <a href=\"/robots-txt-generator/\">ChatGPT, Perplexity, Gemini i AI Overviews</a> uopšte pominju.",
+      "text": "Kako Google i AI modeli prepoznaju brend kao entitet: Organization schema i sameAs, konzistentni podaci svuda, Wikidata i pominjanja koja se broje. Uključuje test da proveriš da li te <a href=\"/robots-txt-generator/\">ChatGPT, Perplexity, Gemini i AI Overviews</a> uopšte pominju.",
       "bonus": "+ bonus poglavlje: Lični brend za stručnjake: E-E-A-T u praksi, Person schema i put do Knowledge Panela.",
       "peek": "Pogledaj unutra: sadržaj i primeri stranica",
       "peekHref": "#inside-brand",
@@ -83,7 +83,7 @@
     "alt": "Korica paketa: From Zero to Visible, tri vodiča",
     "kicker": "Paket · 3 vodiča · 340 strana · EN + SR",
     "title": "Kompletan SEO + AI Visibility paket",
-    "text": "Od pravljenja sajta do vidljivosti na Google-u i u AI odgovorima. Sva tri vodiča, redom kojim su vam potrebni.",
+    "text": "Od pravljenja sajta do vidljivosti na Google-u i u AI odgovorima. Sva tri vodiča, redom kojim su ti potrebni.",
     "rows": [
       {
         "num": "01",
@@ -114,8 +114,8 @@
   ],
   "inside": {
     "eyebrow": "Šta je unutra",
-    "title": "Pogledajte šta dobijate pre kupovine",
-    "text": "Sadržaj i tri stranice iz svakog vodiča. Kliknite na stranicu da je uvećate.",
+    "title": "Pogledaj šta dobijaš pre kupovine",
+    "text": "Sadržaj i tri stranice iz svakog vodiča. Klikni na stranicu da je uvećaš.",
     "blocks": [
       {
         "id": "inside-gsp",
@@ -307,26 +307,26 @@
     "label": "Za koga su",
     "note": "I, isto toliko važno, za koga nisu",
     "yes": {
-      "title": "Vodiči su za vas ako",
+      "title": "Vodiči su za tebe ako",
       "items": [
-        "Vodite sajt sami ili u malom timu",
-        "Znate da nešto ne valja, ali ne znate odakle da krenete",
+        "Vodiš sajt samostalno ili u malom timu",
+        "Znaš da nešto ne valja, ali ne znaš odakle da kreneš",
         "Budžet za konsultanta trenutno nije opcija"
       ]
     },
     "no": {
-      "title": "Nisu za vas ako",
+      "title": "Nisu za tebe ako",
       "items": [
-        "Tražite prečicu bez rada - nema je",
-        "Imate portfolio od više sajtova i tržišta. <a href=\"/sr/saradnja/\">Tu treba saradnja</a>",
-        "Problem je već dijagnostikovan i treba vam neko da ga implementira"
+        "Tražiš prečicu bez rada - nema je",
+        "Imaš portfolio od više sajtova i tržišta. <a href=\"/sr/saradnja/\">Tu treba saradnja</a>",
+        "Problem je već dijagnostikovan i treba ti neko da ga implementira"
       ]
     }
   },
   "cta": {
     "kicker": "Ako ipak zapne",
     "title": "Vodič odgovara na „šta“. Ponekad je problem u „zašto baš kod nas“.",
-    "text": "Kada checklista pokaže problem koji ne umete sami da rešite, pogledajte kako izgleda saradnja - od jednokratnog audita do mesečnog rada sa vašim timom.",
+    "text": "Kada checklista pokaže problem koji ne umeš samostalno da rešiš, pogledaj kako izgleda saradnja - od jednokratnog audita do mesečnog rada sa tvojim timom.",
     "actions": [
       "Pogledaj saradnju",
       "Pošalji email"

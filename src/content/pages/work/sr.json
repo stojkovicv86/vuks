@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Saradnja: SEO audit ili mesečni angažman",
-    "description": "Zaposlite me ili angažujte kao konsultanta: jednokratni audit ili mesečna saradnja. Uvodni poziv je besplatan."
+    "description": "Zaposli me ili angažuj kao konsultanta: jednokratni audit ili mesečna saradnja. Uvodni poziv je besplatan."
   },
   "schema": [
     {
@@ -11,15 +11,15 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Radite li sa malim sajtovima?",
+          "name": "Radiš li sa malim sajtovima?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Da, ali iskreno: ispod pedesetak stranica tehnički SEO retko nosi najveći deo rezultata. To vam kažem na pozivu, pre nego što potrošite budžet."
+            "text": "Da, ali iskreno: ispod pedesetak stranica tehnički SEO retko nosi najveći deo rezultata. To ti kažem na pozivu, pre nego što potrošiš budžet."
           }
         },
         {
           "@type": "Question",
-          "name": "Šta vam treba od nas?",
+          "name": "Šta ti treba od nas?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Pristup Search Console-u i analitici, server logovi ako postoje, i jedna osoba iz dev tima kao kontakt. Bez toga rad je nagađanje."
@@ -27,7 +27,7 @@
         },
         {
           "@type": "Question",
-          "name": "Implementirate li sami izmene?",
+          "name": "Implementiraš li sam izmene?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Na WordPress sajtovima da, u dogovorenom obimu. Na većim sistemima pišem tikete i verifikujem implementaciju na stagingu."
@@ -38,15 +38,15 @@
           "name": "Kada se vide rezultati?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Indeksacija i crawl reaguju u nedeljama, pozicije u mesecima. Ko vam obeća brže, prodaje nešto drugo."
+            "text": "Indeksacija i crawl reaguju u nedeljama, pozicije u mesecima. Ko ti obeća brže, prodaje nešto drugo."
           }
         },
         {
           "@type": "Question",
-          "name": "Radite li shopove?",
+          "name": "Radiš li shopove?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tehnički SEO za postojeće eCommerce sajtove da. Izradu shopa ne, za to Vam treba developer."
+            "text": "Tehnički SEO za postojeće eCommerce sajtove da. Izradu shopa ne, za to ti treba developer."
           }
         },
         {
@@ -63,12 +63,12 @@
   "hero": {
     "crumb": "SARADNJA",
     "h1": "Dva puta do mene, <br><span class=\"accent\">dva načina da radimo</span>",
-    "lead": "Možete me zaposliti kao deo internog tima ili angažovati kao spoljnog konsultanta. Posao je isti razlikuje se obim, trajanje i to ko nosi odgovornost za implementaciju."
+    "lead": "Možeš me zaposliti kao deo internog tima ili angažovati kao spoljnog konsultanta. Posao je isti razlikuje se obim, trajanje i to ko nosi odgovornost za implementaciju."
   },
   "paths": [
     {
       "icon": "badge",
-      "title": "Želite da me zaposlite",
+      "title": "Želiš da me zaposliš",
       "text": "Otvoren za Technical SEO Specialist pozicije, remote ili Beograd. Ulazim u interni tim, preuzimam tehnički deo portfolija i radim direktno sa dev i content timovima.",
       "items": [
         "Prvih 30 dana: audit stanja i mapa tehničkog duga",
@@ -82,12 +82,12 @@
     },
     {
       "icon": "handshake",
-      "title": "Treba vam konsultant",
-      "text": "Jednokratni audit ili mesečna saradnja. Krećemo od najmanjeg obima koji odgovara na pitanje koje vas muči, proširiti se uvek može.",
+      "title": "Treba ti konsultant",
+      "text": "Jednokratni audit ili mesečna saradnja. Krećemo od najmanjeg obima koji odgovara na pitanje koje te muči, proširiti se uvek može.",
       "items": [
         "Uvodni poziv je besplatan i bez obaveze",
         "Pogledam sajt pre razgovora",
-        "Ako rešenje problema nije za mene, reći ću vam"
+        "Ako rešenje problema nije za mene, reći ću ti"
       ],
       "actions": [
         "Pogledaj planove",
@@ -98,7 +98,7 @@
   "plans": {
     "eyebrow": "Planovi",
     "title": "Dva načina da radimo zajedno",
-    "text": "Obim i rokovi zavise od veličine sajta i broja tržišta. Tačnu ponudu dobijate posle uvodnog poziva.",
+    "text": "Obim i rokovi zavise od veličine sajta i broja tržišta. Tačnu ponudu dobijaš posle uvodnog poziva.",
     "cards": [
       {
         "kicker": "Jednokratno",
@@ -141,7 +141,7 @@
         "time": "24h",
         "num": "01",
         "title": "Mejl sa URL-om i problemom",
-        "text": "Dovoljna je adresa sajta i rečenica o tome šta vas brine. Pogledam sajt pre nego što se čujemo."
+        "text": "Dovoljna je adresa sajta i rečenica o tome šta te brine. Pogledam sajt pre nego što se čujemo."
       },
       {
         "icon": "call",
@@ -155,7 +155,7 @@
         "time": "2–3 dana",
         "num": "03",
         "title": "Ponuda sa jasnim obimom",
-        "text": "Šta ulazi, šta ne ulazi, koliko traje i šta mi treba od vas: pristupi, kontakt u dev timu i logovi."
+        "text": "Šta ulazi, šta ne ulazi, koliko traje i šta mi treba od tebe: pristupi, kontakt u dev timu i logovi."
       },
       {
         "icon": "troubleshoot",
@@ -169,7 +169,7 @@
         "time": "po planu",
         "num": "05",
         "title": "Implementacija",
-        "text": "Tiketi kroz vaš sistem, staging provere i verifikacija da je svaka izmena zaista otišla u produkciju."
+        "text": "Tiketi kroz tvoj sistem, staging provere i verifikacija da je svaka izmena zaista otišla u produkciju."
       },
       {
         "icon": "event_repeat",
@@ -181,28 +181,28 @@
     ]
   },
   "faq": {
-    "label": "Pre nego što pitate",
+    "label": "Pre nego što pitaš",
     "note": "Najčešća pitanja sa uvodnih poziva",
     "items": [
       {
-        "q": "Radite li sa malim sajtovima?",
-        "a": "Da, ali iskreno: ispod pedesetak stranica tehnički SEO retko nosi najveći deo rezultata. To vam kažem na pozivu, pre nego što potrošite budžet."
+        "q": "Radiš li sa malim sajtovima?",
+        "a": "Da, ali iskreno: ispod pedesetak stranica tehnički SEO retko nosi najveći deo rezultata. To ti kažem na pozivu, pre nego što potrošiš budžet."
       },
       {
-        "q": "Šta vam treba od nas?",
+        "q": "Šta ti treba od nas?",
         "a": "Pristup Search Console-u i analitici, <a href=\"/log-file-analyzer/\">server logovi</a> ako postoje, i jedna osoba iz dev tima kao kontakt. Bez toga rad je nagađanje."
       },
       {
-        "q": "Implementirate li sami izmene?",
+        "q": "Implementiraš li sam izmene?",
         "a": "Na WordPress sajtovima da, u dogovorenom obimu. Na većim sistemima pišem tikete i <a href=\"/sr/usluge/\">verifikujem implementaciju na stagingu</a>."
       },
       {
         "q": "Kada se vide rezultati?",
-        "a": "Indeksacija i crawl reaguju u nedeljama, pozicije u mesecima. Ko vam obeća brže, prodaje nešto drugo."
+        "a": "Indeksacija i crawl reaguju u nedeljama, pozicije u mesecima. Ko ti obeća brže, prodaje nešto drugo."
       },
       {
-        "q": "Radite li shopove?",
-        "a": "Tehnički SEO za postojeće eCommerce sajtove da. Izradu shopa ne, za to Vam treba developer."
+        "q": "Radiš li shopove?",
+        "a": "Tehnički SEO za postojeće eCommerce sajtove da. Izradu shopa ne, za to ti treba developer."
       },
       {
         "q": "Kako se naplaćuje?",
@@ -211,8 +211,8 @@
     ]
   },
   "cta": {
-    "title": "Pošaljite URL i recite šta vas brine.",
-    "text": "Ako vidim nešto očigledno, čućete to u prvih pet minuta, bez obzira na to da li radimo zajedno.",
+    "title": "Pošalji URL i reci šta te brine.",
+    "text": "Ako vidim nešto očigledno, čućeš to u prvih pet minuta, bez obzira na to da li radimo zajedno.",
     "reply": "Odgovaram u roku od 24h",
     "actions": [
       "Pošalji email",

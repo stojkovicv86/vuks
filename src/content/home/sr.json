@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Optimizacija sajtova i tehnički SEO audit | Vuk Stojković",
-    "description": "Tehnički SEO auditi, crawl budget i hreflang za sajtove koji mnogo objavljuju, a malo rangiraju. Besplatan uvodni poziv: samo pošaljite URL."
+    "description": "Tehnički SEO auditi, crawl budget i hreflang za sajtove koji mnogo objavljuju, a malo rangiraju. Besplatan uvodni poziv: samo pošalji URL."
   },
   "ogTitle": "Tehnički SEO audit za sajtove koji objavljuju mnogo, a rangiraju malo",
   "hero": {
@@ -239,6 +239,7 @@
       "@id": "https://vukstojkovic.com/#business",
       "name": "Vuk Stojković",
       "url": "https://vukstojkovic.com/sr/",
+      "image": "https://vukstojkovic.com/assets/vuk-stojkovic.jpg",
       "legalName": "Vuk Stojković PR Veb portali i optimizacija sajtova Beograd",
       "taxID": "113287770",
       "identifier": {

@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Usluge tehničkog SEO-a: auditi, crawl, hreflang",
-    "description": "Šest usluga tehničkog SEO-a: auditi, crawl i log analiza, indeksacija, hreflang, SEO QA, migracije i rad sa dev timom. Vidite tačno šta dobijate za svaku."
+    "description": "Šest usluga tehničkog SEO-a: auditi, crawl i log analiza, indeksacija, hreflang, SEO QA, migracije i rad sa dev timom. Vidi tačno šta dobijaš za svaku."
   },
   "hero": {
     "crumb": "USLUGE",
-    "h1": "Šest stvari koje popravljam <br><span class=\"accent\">i šta tačno dobijate</span>",
+    "h1": "Šest stvari koje popravljam <br><span class=\"accent\">i šta tačno dobijaš</span>",
     "lead": "Svaka od ovih usluga može biti jednokratni angažman ili deo mesečne saradnje. Posao je isti, razlikuje se samo koliko dugo ostajem na projektu.",
     "actions": [
       "Pošalji email",
@@ -50,7 +50,7 @@
       "title": "Tehnički SEO audit",
       "problem": "<strong>Problem:</strong> postojeći audit je lista od osamdeset grešaka bez redosleda. Dev tim ne zna šta prvo, pa se ne radi ništa ili se radi ono najlakše, što ne menja rezultat.",
       "work": "<strong>Šta radim:</strong> crawl celog sajta kroz Screaming Frog, JetOctopus ili Lumar, proveru Search Console podataka i istorije poslednjih izmena, pa nalaz rangiran po <a href=\"/sr/proizvodi/\">matrici uticaj × napor</a> sa objašnjenjem zašto nešto čeka.",
-      "getsLabel": "Šta dobijate",
+      "getsLabel": "Šta dobijaš",
       "gets": [
         "Nalaz prioritizovan po uticaju",
         "Lista zadataka koju dev tim može direktno da izvrši",
@@ -63,7 +63,7 @@
       "title": "Crawl budget i log analiza",
       "problem": "<strong>Problem:</strong> nove stranice čekaju nedeljama na indeksaciju dok Googlebot obilazi filtere, parametre i paginaciju. Search Console to pokaže mesec dana kasnije, logovi odmah.",
       "work": "<strong>Šta radim:</strong> <a href=\"/log-file-analyzer/\">analizu server logova</a> da vidim šta Googlebot zaista obilazi i koliko često, pa zatvaram rasipanje robots pravila, parametri, interno linkovanje i <a href=\"/xml-sitemap-analyzer/\">sitemap koji odgovara realnom stanju sajta</a>.",
-      "getsLabel": "Šta dobijate",
+      "getsLabel": "Šta dobijaš",
       "gets": [
         "Jasnu sliku gde se troši crawl budžet",
         "Konkretna pravila za ono što ne treba da se obilazi",
@@ -76,7 +76,7 @@
       "title": "Indeksacija i arhitektura sajta",
       "problem": "<strong>Problem:</strong> canonical govori jedno, interni linkovi drugo, a sitemap treće. Kada signali nisu usklađeni, Google bira sam, obično stranicu koju nisi hteo da rangiraš.",
       "work": "<strong>Šta radim:</strong> reviziju canonical logike, <a href=\"/redirect-map-validator/\">čišćenje redirect lanaca</a>, ispravku interne strukture linkova i kontrolu onoga što uopšte sme u indeks tako da svi signali govore istu stvar.",
-      "getsLabel": "Šta dobijate",
+      "getsLabel": "Šta dobijaš",
       "gets": [
         "Usklađene canonical, sitemap i interne signale",
         "Redirect lance svedene na jedan skok",
@@ -89,12 +89,12 @@
       "title": "Hreflang i internacionalni SEO",
       "problem": "<strong>Problem:</strong> jednosmerne veze, pogrešni kodovi regiona i stranice koje nedostaju u setu. Rezultat je da pogrešna jezička verzija rangira na pogrešnom tržištu.",
       "work": "<strong>Šta radim:</strong> postavljanje i <a href=\"/hreflang-validator/\">validaciju kompletnih hreflang mreža</a> za sajtove na više jezika i tržišta, uz kontrolu da svaka verzija ima svog para i da se setovi ne raspadnu kod sledeće objave.",
-      "getsLabel": "Šta dobijate",
+      "getsLabel": "Šta dobijaš",
       "gets": [
         "Validiranu hreflang mrežu bez jednosmernih veza",
         "Pravu jezičku verziju na pravom tržištu",
         "Manje kanibalizacije između lokalizovanih stranica",
-        "Proces koji vaš tim može da ponovi za novo tržište"
+        "Proces koji tvoj tim može da ponovi za novo tržište"
       ]
     },
     {
@@ -102,7 +102,7 @@
       "title": "SEO QA i migracije",
       "problem": "<strong>Problem:</strong> noindex ostane sa staginga, <a href=\"/robots-txt-generator/\">robots.txt se prepiše</a>, schema nestane posle redizajna. Bez provere pre i posle deploy-a, to se otkrije tek kroz mesec dana i to po padu saobraćaja.",
       "work": "<strong>Šta radim:</strong> QA ciklus oko svakog deploy-a, verifikaciju na stagingu i validaciju SEO kritičnih elemenata tokom migracije, mapiranje redirecta, provera pre lansiranja i praćenje odmah posle.",
-      "getsLabel": "Šta dobijate",
+      "getsLabel": "Šta dobijaš",
       "gets": [
         "Checklistu provere pre i posle svakog deploy-a",
         "Migraciju bez izgubljenih URL-ova i snage linkova",
@@ -115,7 +115,7 @@
       "title": "Rad sa dev timovima",
       "problem": "<strong>Problem:</strong> SEO preporuke završe u backlogu kao nejasne beleške. Developeri ne znaju tačno šta treba promeniti ni kako to proveriti, pa tiketi stoje mesecima ili se zatvore napola urađeni.",
       "work": "<strong>Šta radim:</strong> Nalaze pretvaram u tikete koje developeri mogu odmah da izvrše: pogođeni URL-ovi, tačna izmena i kriterijumi prihvatanja. Kad treba, učestvujem u planiranju sprinta, proveravam rad na stagingu i odgovaram na pitanja dok posao traje.",
-      "getsLabel": "Šta dobijate",
+      "getsLabel": "Šta dobijaš",
       "gets": [
         "Tiketi napisani jezikom dev tima",
         "Jasna definicija završenog posla za svaku izmenu",
@@ -125,8 +125,8 @@
     }
   ],
   "cta": {
-    "title": "Ne znate koja vam od ovih šest usluga treba?",
-    "text": "To je upravo ono što otkrivamo na <a href=\"/sr/saradnja/\">uvodnom pozivu</a>. Pošaljite URL i opišite šta vas brine. Sajt pogledam pre razgovora.",
+    "title": "Ne znaš koja ti od ovih šest usluga treba?",
+    "text": "To je upravo ono što otkrivamo na <a href=\"/sr/saradnja/\">uvodnom pozivu</a>. Pošalji URL i opiši šta te brine. Sajt pogledam pre razgovora.",
     "actions": [
       "Pošalji email",
       "Vidi iskustvo"

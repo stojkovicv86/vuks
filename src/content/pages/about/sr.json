@@ -93,7 +93,7 @@
       },
       {
         "title": "Iskreno, i kad ne odgovara",
-        "text": "Ako problem nije tehnički ili nisam prava osoba za njega, bolje da to čujete od mene na prvom pozivu."
+        "text": "Ako problem nije tehnički ili nisam prava osoba za njega, bolje da to čuješ od mene na prvom pozivu."
       }
     ]
   },
@@ -205,8 +205,8 @@
     ]
   },
   "cta": {
-    "title": "Ovo je kratka verzija. Ostalo pitajte direktno.",
-    "text": "Zapošljavate ili vam treba konsultant? Oba razgovora počinju istim mejlom.",
+    "title": "Ovo je kratka verzija. Ostalo pitaj direktno.",
+    "text": "Zapošljavaš ili ti treba konsultant? Oba razgovora počinju istim mejlom.",
     "reply": "Odgovaram u roku od 24h",
     "actions": [
       "Pošalji email",

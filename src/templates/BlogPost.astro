@@ -9,7 +9,7 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import { href, type RouteKey } from '../lib/routes';
 import { MAILTO, SITE, SERVICE_IDS } from '../lib/site';
-import { posts, translation, postAlternates, blogUi, formatDate, type Post } from '../lib/blog';
+import { posts, translation, postAlternates, blogUi, formatDate, isoDateTime, type Post } from '../lib/blog';
 import uiEn from '../content/ui/en.json';
 import uiSr from '../content/ui/sr.json';
 import servicesEn from '../content/pages/services/en.json';
@@ -47,13 +47,14 @@ const schema = [
     url: SITE + post.url,
     mainEntityOfPage: SITE + post.url,
     inLanguage: locale === 'sr' ? 'sr-Latn' : 'en',
-    datePublished: post.published,
-    dateModified: post.updated,
+    datePublished: isoDateTime(post.published),
+    dateModified: isoDateTime(post.updated),
     articleSection: ui.categories[post.category],
     wordCount: post.words,
     image: { '@type': 'ImageObject', url: `${SITE}/assets/og/${ogSlug}.png`, width: 1200, height: 630 },
     author: { '@type': 'Person', '@id': `${SITE}/#vuk`, name: 'Vuk Stojković', url: SITE + href('about', locale) },
-    publisher: { '@type': 'ProfessionalService', '@id': `${SITE}/#business`, name: 'Vuk Stojković', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
+    // the business is a ProfessionalService on the homepage; as publisher it only needs to be an Organization
+    publisher: { '@type': 'Organization', '@id': `${SITE}/#business`, name: 'Vuk Stojković', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
   },
   {
     '@context': 'https://schema.org',
@@ -74,8 +75,8 @@ const schema = [
   preload={['/fonts/archivo-display-v1.woff2', '/fonts/source-serif-400-v1.woff2']}
   rss={{ href: `${blogHref}rss.xml`, title: ui.rssTitle }}>
   <Fragment slot="head">
-    <meta property="article:published_time" content={post.published}>
-    <meta property="article:modified_time" content={post.updated}>
+    <meta property="article:published_time" content={isoDateTime(post.published)}>
+    <meta property="article:modified_time" content={isoDateTime(post.updated)}>
   </Fragment>
 
   <article class="post">
