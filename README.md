@@ -10,6 +10,7 @@ Statičan sajt napravljen u [Astro](https://astro.build). Cloudflare Pages ga gr
 | Politika privatnosti i uslovi korišćenja | `src/content/legal/<privacy ili terms>/en.md` i `sr.md` |
 | Meni, footer, cookie baner (natpisi) | `src/content/ui/en.json` i `sr.json` |
 | Boje i fontovi (tokeni) | `src/styles/tokens.css` |
+| Fajlovi fontova (pravi ih `scripts/build-fonts.py`) | `public/fonts/`, `src/styles/fonts.css` |
 | Zajednički stilovi (dugmad, liste, kartice) | `src/styles/base.css` |
 | Header, footer, dugmad, liste i ostali delovi | `src/components/` |
 | Raspored svake vrste stranice | `src/templates/` |
