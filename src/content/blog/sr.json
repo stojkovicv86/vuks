@@ -9,6 +9,7 @@
   "all": "Sve",
   "filterLabel": "Filtriraj po kategoriji",
   "empty": "U ovoj kategoriji još nema beleški.",
+  "emptyAll": "Još nema beleški.",
   "categories": {
     "audits": "Tehnički auditi",
     "crawl": "Crawl i logovi",

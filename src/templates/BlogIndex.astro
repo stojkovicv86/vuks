@@ -2,7 +2,8 @@
 /**
  * Blog index, /blog/ and /sr/blog/ (brief, section 6): title "Notes from audits", category filter as
  * text tabs, the latest post featured with a short code snippet instead of a stock image, the rest as rows.
- * Without JavaScript the tabs are hidden and every post is listed.
+ * Without JavaScript the tabs are hidden and every post is listed. With no posts yet the tabs are left out
+ * and the page says so.
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -57,11 +58,11 @@ const schema = [
         <ol><li><a href={href('home', locale)}>{ui.home}</a></li><li aria-current="page">{ui.blog}</li></ol>
       </nav>
       <h1 class="b-h1">{ui.title}</h1>
-      <div class="b-tabs" role="group" aria-label={ui.filterLabel} data-tabs>
+      {list.length > 0 && <div class="b-tabs" role="group" aria-label={ui.filterLabel} data-tabs>
         <button type="button" class="b-tab" data-cat="all" aria-pressed="true">{ui.all}</button>
         {CATEGORIES.map((c) => <button type="button" class="b-tab" data-cat={c} aria-pressed="false">{ui.categories[c]}</button>)}
         <span class="b-ul" aria-hidden="true"></span>
-      </div>
+      </div>}
     </div>
   </section>
 
@@ -88,7 +89,7 @@ const schema = [
           </li>
         ))}
       </ul>
-      <p class="b-empty" hidden>{ui.empty}</p>
+      {list.length > 0 ? <p class="b-empty" hidden>{ui.empty}</p> : <p class="b-empty">{ui.emptyAll}</p>}
     </div>
   </section>
 </Base>

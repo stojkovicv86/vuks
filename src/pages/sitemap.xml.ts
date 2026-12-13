@@ -19,8 +19,8 @@ export const GET: APIRoute = () => {
     for (const k of ORDER) {
       if (NOINDEX.has(k)) continue;
       const r = routes[k] as { en: string; sr: string };
-      // blog index: the date of the newest post in that language
-      const date = k === 'blog' ? newestDate(locale) : (lastmod as Record<string, string>)[r[locale]];
+      // blog index: the date of the newest post in that language (before the first post: lastmod.json)
+      const date = (k === 'blog' ? newestDate(locale) : undefined) ?? (lastmod as Record<string, string>)[r[locale]];
       urls.push(entry(r[locale], date, pair(r)));
     }
     // blog posts: lastmod from the post, hreflang only when the translation exists

@@ -19,5 +19,7 @@
   "/hreflang-validator/": "2026-12-12",
   "/xml-sitemap-analyzer/": "2026-12-12",
   "/log-file-analyzer/": "2026-12-12",
-  "/robots-txt-generator/": "2026-12-12"
+  "/robots-txt-generator/": "2026-12-12",
+  "/blog/": "2026-12-13",
+  "/sr/blog/": "2026-12-13"
 }

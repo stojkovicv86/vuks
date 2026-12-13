@@ -9,6 +9,7 @@
   "all": "All",
   "filterLabel": "Filter by category",
   "empty": "No notes in this category yet.",
+  "emptyAll": "No notes yet.",
   "categories": {
     "audits": "Technical audits",
     "crawl": "Crawl and logs",

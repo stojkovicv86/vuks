@@ -21,7 +21,10 @@ const pages = {
 for (const t of ['redirect-map-validator', 'hreflang-validator', 'xml-sitemap-analyzer', 'log-file-analyzer', 'robots-txt-generator'])
   pages[`/${t}/`] = [`src/legacy/${t}/body.en.html`, `src/legacy/${t}/script.js`];
 
-// Blog pages are not listed here: the sitemap takes their dates from the posts' front matter.
+// Blog posts carry their own dates in front matter. The blog indexes use the newest post; until the first
+// post exists they fall back to the dates below (blog labels and template).
+pages['/blog/'] = ['src/content/blog/en.json', 'src/templates/BlogIndex.astro'];
+pages['/sr/blog/'] = ['src/content/blog/sr.json', 'src/templates/BlogIndex.astro'];
 const out = {};
 for (const [url, files] of Object.entries(pages)) {
   if (files.some((f) => dirty.has(f))) { out[url] = today; continue; }
