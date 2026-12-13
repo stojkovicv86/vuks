@@ -10,6 +10,7 @@ export const routes = {
   products: { en: '/products/', sr: '/sr/proizvodi/' },
   privacy: { en: '/privacy-policy/', sr: '/sr/politika-privatnosti/' },
   terms: { en: '/terms/', sr: '/sr/uslovi-koriscenja/' },
+  blog: { en: '/blog/', sr: '/sr/blog/' },
   redirectMap: { en: '/redirect-map-validator/' },
   hreflang: { en: '/hreflang-validator/' },
   sitemap: { en: '/xml-sitemap-analyzer/' },

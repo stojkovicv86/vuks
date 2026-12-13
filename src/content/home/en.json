@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Website Optimization & Tech SEO Audit | Vuk Stojković",
+    "description": "Technical SEO audits, crawl budget and hreflang for WordPress sites that publish a lot and rank little. Free 30-minute intro call: just send a URL."
+  },
+  "ogTitle": "Technical SEO audits for sites that publish a lot and rank little",
+  "hero": {
+    "label": "Technical SEO and GEO · Belgrade, remote",
+    "h1": "Technical SEO audits for sites that publish a lot and rank little.",
+    "lead": "I crawl your site the way Googlebot and AI crawlers do, find what blocks visibility and turn it into tickets your developers can close.",
+    "button": "Send me your URL",
+    "link": "or book a free 30-min call",
+    "note": "Free, no pitch. If it is not for me, I will say so."
+  },
+  "graph": {
+    "caption": "This site's own sitemap and links, rebuilt on every deploy.",
+    "counter": "crawled {n} / {total}",
+    "label": "Graph of this site's pages and the internal links between them: {total} URLs, {ok} return status 200."
+  },
+  "proof": "Four years of technical SEO on WordPress sites in iGaming and crypto, 20+ sites at once, for <a href=\"/experience/\">Nexplay Media, Clickout Media and Finixio</a>.",
+  "five": {
+    "title": "Five ways a site quietly loses visibility",
+    "text": "New content ships every day, and traffic is still sitting at the crossroads. The reasons pile up: an <a href=\"/hreflang-validator/\">incomplete hreflang network</a> that sends the wrong version of the site to the wrong market, <a href=\"/redirect-map-validator/\">redirect chains left over from a migration</a>, slow rendering that serves the bot an empty page, duplicates on parameter URLs, recommendations that sit in a ticket for months.",
+    "panel": {
+      "command": "crawl --render=js --depth=3",
+      "live": "LIVE",
+      "rows": [
+        {
+          "icon": "error",
+          "text": "noindex left over from staging",
+          "status": "BLOCKED",
+          "tone": "bad"
+        },
+        {
+          "icon": "swap_horiz",
+          "text": "redirect chain ×4",
+          "status": "SIGNAL LOST",
+          "tone": "bad"
+        },
+        {
+          "icon": "link_off",
+          "text": "canonical ≠ internal links",
+          "status": "CONFLICT",
+          "tone": "bad"
+        },
+        {
+          "icon": "check_circle",
+          "text": "sitemap.xml fresh",
+          "status": "OK",
+          "tone": "ok"
+        }
+      ]
+    }
+  },
+  "diagnostic": {
+    "title": "What is your site doing?",
+    "text": "Pick the symptom closest to yours.",
+    "groupLabel": "Symptoms",
+    "checks": "Three checks",
+    "tool": "Free tool",
+    "toolNote": "",
+    "service": "Related service",
+    "article": "Read",
+    "symptoms": [
+      {
+        "id": "indexing",
+        "label": "New pages take weeks to get indexed",
+        "checks": [
+          "Crawl budget in the server logs",
+          "New URLs in the sitemap with an honest lastmod",
+          "Internal links reach new pages within three clicks"
+        ],
+        "tool": "logs",
+        "toolLabel": "Log file analyzer",
+        "service": "Crawl and log analysis",
+        "serviceHref": "/services/#crawl",
+        "article": null
+      },
+      {
+        "id": "hreflang",
+        "label": "The wrong language or country version ranks",
+        "checks": [
+          "Hreflang return links",
+          "Language and region codes (en-GB is valid, en-UK is ignored)",
+          "Canonical and hreflang point at the same URL"
+        ],
+        "tool": "hreflang",
+        "toolLabel": "Hreflang validator",
+        "service": "Hreflang and international SEO",
+        "serviceHref": "/services/#hreflang",
+        "article": "hreflang-return-links"
+      },
+      {
+        "id": "migration",
+        "label": "Traffic dropped after a migration",
+        "checks": [
+          "Redirect chains, loops and 404s on old URLs",
+          "Canonicals and internal links that still point to old URLs",
+          "The sitemap lists only new URLs that return 200"
+        ],
+        "tool": "redirectMap",
+        "toolLabel": "Redirect map validator",
+        "service": "SEO QA and migrations",
+        "serviceHref": "/services/#qa-migrations",
+        "article": null
+      },
+      {
+        "id": "junk",
+        "label": "Google indexes junk (parameters, filters, tags)",
+        "checks": [
+          "Which parameter URLs Googlebot crawls",
+          "robots.txt versus noindex",
+          "Canonical logic on filtered and paginated pages"
+        ],
+        "tool": "sitemap",
+        "toolLabel": "XML sitemap analyzer",
+        "service": "Indexation and architecture",
+        "serviceHref": "/services/#indexation",
+        "article": null
+      },
+      {
+        "id": "ai",
+        "label": "My site does not show up in AI answers",
+        "checks": [
+          "AI crawlers allowed in robots.txt",
+          "Main content in the HTML, without JavaScript",
+          "Organization and Person schema"
+        ],
+        "tool": "robots",
+        "toolLabel": "Robots.txt generator",
+        "service": "GEO report (part of the audit)",
+        "serviceHref": "/work-with-me/",
+        "article": null
+      },
+      {
+        "id": "ranking",
+        "label": "Pages are indexed but do not rank",
+        "checks": [
+          "Search intent",
+          "Competing pages on the same site",
+          "Whether the cause is technical at all. If it is not, I will say so."
+        ],
+        "tool": null,
+        "toolLabel": null,
+        "service": "Free 30-min intro call",
+        "serviceHref": "mailto:stojkovicv86@gmail.com?subject=Intro%20call",
+        "article": null
+      }
+    ]
+  },
+  "six": {
+    "title": "Six things I fix",
+    "all": "All six services in detail",
+    "items": [
+      {
+        "title": "Technical audits",
+        "text": "Screaming Frog, JetOctopus and Lumar. Findings ranked by impact, biggest first."
+      },
+      {
+        "title": "Crawl & log analysis",
+        "text": "What Googlebot actually crawls, how often, and where the budget leaks. Conclusions come from server logs."
+      },
+      {
+        "title": "Indexation & architecture",
+        "text": "Canonical logic, internal linking, redirect clean-up and control over what is allowed into the index at all."
+      },
+      {
+        "title": "Hreflang & international SEO",
+        "text": "Setting up and validating hreflang networks for sites across multiple languages and markets."
+      },
+      {
+        "title": "SEO QA & migrations",
+        "text": "Checks before and after a deploy, staging verification and validation of SEO-critical elements during a migration."
+      },
+      {
+        "title": "Working with dev teams",
+        "text": "Recommendations turned into tickets developers can execute, with a clear definition of done."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Two ways to work together",
+    "text": "Start with the smallest scope that answers the question. We can always expand; going the other way rarely makes sense.",
+    "cards": [
+      {
+        "kicker": "One-off",
+        "title": "Technical audit",
+        "text": "A complete picture of the site and a prioritised plan the dev team can execute.",
+        "items": [
+          "Full-site crawl (Screaming Frog, JetOctopus)",
+          "Server log and crawl budget analysis",
+          "Indexation, canonical and redirect review",
+          "A task list ranked by impact",
+          "GEO reports: visibility in AI answers",
+          "A walkthrough call with the team"
+        ],
+        "button": "Request an audit"
+      },
+      {
+        "kicker": "Monthly",
+        "title": "Ongoing engagement",
+        "text": "The audit is the start. This is the part where things actually get implemented and maintained.",
+        "items": [
+          "Everything in the audit, plus implementation",
+          "Monthly crawl and indexation monitoring",
+          "Hreflang maintenance and validation",
+          "SEO QA before and after every deploy",
+          "Tickets for the dev team and staging verification",
+          "GEO reports: visibility in AI answers",
+          "A monthly report with no filler"
+        ],
+        "button": "Book a call"
+      }
+    ],
+    "note": "Scope and timing depend on site size and number of markets. The intro call is free."
+  },
+  "notes": {
+    "title": "Notes from audits",
+    "all": "All notes"
+  },
+  "guides": {
+    "title": "Three guides for people doing it themselves",
+    "text": "The same processes I use with clients, written so you can apply them without me. Download instantly after purchase.",
+    "all": "See all three guides",
+    "note": "All guides are bilingual: English and Serbian"
+  },
+  "contact": {
+    "title": "Send me a URL and tell me what worries you.",
+    "text": "I look at the site before the call. If I see something obvious, you will hear it in the first five minutes, whether or not we end up working together.",
+    "button": "Send an email",
+    "linkedin": "LinkedIn → vuk-stojkovic",
+    "reply": "I reply within 24h",
+    "photoAlt": "Vuk Stojković, SEO and GEO consultant"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://vukstojkovic.com/#business",
+      "name": "Vuk Stojković",
+      "url": "https://vukstojkovic.com/",
+      "legalName": "Vuk Stojković PR Veb portali i optimizacija sajtova Beograd",
+      "taxID": "113287770",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "APR registration number (matični broj)",
+        "value": "66713270"
+      },
+      "isicV4": "6312",
+      "foundingDate": "2022-10-03",
+      "telephone": "+381642906197",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jurija Gagarina 259, sprat 13, stan 81",
+        "addressLocality": "Novi Beograd",
+        "addressRegion": "Beograd",
+        "postalCode": "11174",
+        "addressCountry": "RS"
+      },
+      "description": "Technical SEO, website optimization and tech SEO audits: crawl budget, indexation, hreflang and log analysis.",
+      "email": "stojkovicv86@gmail.com",
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      },
+      "availableLanguage": [
+        {
+          "@type": "Language",
+          "name": "Serbian"
+        },
+        {
+          "@type": "Language",
+          "name": "English"
+        }
+      ],
+      "founder": {
+        "@id": "https://vukstojkovic.com/#vuk"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Engagement plans",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Technical audit",
+              "description": "A complete picture of the site and a prioritised plan the dev team can execute."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ongoing engagement",
+              "description": "Monthly crawl, hreflang maintenance, SEO QA around deploys and implementation through the dev team."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://vukstojkovic.com/#vuk",
+      "name": "Vuk Stojković",
+      "jobTitle": "Technical SEO Executive",
+      "description": "Freelancer specialising in search engine optimisation (SEO), generative answers (GEO) and PPC advertising.",
+      "email": "stojkovicv86@gmail.com",
+      "url": "https://vukstojkovic.com/about-me/",
+      "knowsAbout": [
+        "Technical SEO",
+        "Crawl budget",
+        "Indexation",
+        "Hreflang",
+        "Log analysis",
+        "WordPress SEO",
+        "Google Search Console",
+        "Google Analytics 4",
+        "PPC advertising"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Faculty of Philosophy, Belgrade"
+      },
+      "worksFor": {
+        "@id": "https://vukstojkovic.com/#business"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ]
+    }
+  ]
+}

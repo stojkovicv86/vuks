@@ -12,9 +12,15 @@
   --headerbg: rgb(16, 13, 14); --hamburger: #ece6e4; --sunmoon: #f7c948;
   --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.28);
 
-  --font-ui: 'Archivo Variable', Archivo, Helvetica, Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
-  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-ui: 'Archivo Variable', 'Archivo Fallback', Archivo, Helvetica, Arial, sans-serif;
+  --font-display: 'Archivo Display', 'Archivo Display Fallback', 'Archivo Variable', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
+  --font-serif: 'Source Serif 4', 'Source Serif Fallback', Georgia, serif;
+
+  /* motion (brief, section 7) */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-hover: 180ms;
+  --t-state: 260ms;
 
   --wrap: 1240px;
   --gutter: clamp(20px, 5vw, 64px);

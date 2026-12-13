@@ -10,6 +10,7 @@
   ],
   "navAfterTools": [
     { "route": "products", "label": "Proizvodi" },
+    { "route": "blog", "label": "Blog" },
     { "route": "about", "label": "O meni" }
   ],
   "toolsLabel": "SEO alati",
@@ -28,7 +29,8 @@
       { "route": "experience", "label": "Iskustvo" },
       { "route": "services", "label": "Usluge" },
       { "route": "work", "label": "Saradnja" },
-      { "route": "about", "label": "O meni" }
+      { "route": "about", "label": "O meni" },
+      { "route": "blog", "label": "Blog" }
     ],
     "products": "Proizvodi",
     "productLinks": [
@@ -45,7 +47,7 @@
     "home": "Početna",
     "privacy": "Politika privatnosti",
     "terms": "Uslovi korišćenja",
-    "cookies": "Cookie podešavanja"
+    "cookies": "Podešavanja kolačića"
   },
   "cookie": {
     "title": "Kolačići",

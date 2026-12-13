@@ -1,0 +1,306 @@
+---
+/**
+ * Blog article (brief, section 6): breadcrumb, H1, author, dates, reading time, table of contents,
+ * Source Serif 4 body (19 px / 1.7, about 700 px wide), code blocks with Copy, a "Check your own site"
+ * callout to the matching tool, author box, one related service, one CTA, next and related posts.
+ */
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { href, type RouteKey } from '../lib/routes';
+import { MAILTO, SITE, SERVICE_IDS } from '../lib/site';
+import { posts, translation, postAlternates, blogUi, formatDate, type Post } from '../lib/blog';
+import uiEn from '../content/ui/en.json';
+import uiSr from '../content/ui/sr.json';
+import servicesEn from '../content/pages/services/en.json';
+import servicesSr from '../content/pages/services/sr.json';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const locale = post.locale;
+const ui = blogUi(locale);
+const siteUi = locale === 'sr' ? uiSr : uiEn;
+const other = locale === 'sr' ? 'en' : 'sr';
+const pair = translation(post);
+const list = posts(locale);
+const at = list.findIndex((p) => p.url === post.url);
+const newer = at > 0 ? list[at - 1] : undefined;
+const older = list[at + 1];
+const related = list.filter((p) => p.category === post.category && p.url !== post.url && p !== newer && p !== older).slice(0, 2);
+const tool = post.tool ? siteUi.tools.find((x) => x.route === post.tool) : undefined;
+const svcIndex = post.service ? SERVICE_IDS.indexOf(post.service as (typeof SERVICE_IDS)[number]) : -1;
+const service = svcIndex >= 0 ? (locale === 'sr' ? servicesSr : servicesEn).items[svcIndex] : undefined;
+const toc = post.headings.filter((h) => h.depth === 2);
+const homeHref = href('home', locale);
+const blogHref = href('blog', locale);
+const ogSlug = (locale === 'sr' ? 'sr-blog-' : 'blog-') + post.slug;
+const body = await post.html();
+const title = post.title.length <= 48 ? `${post.title} | Vuk Stojković` : post.title;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${SITE}${post.url}#article`,
+    headline: post.title,
+    description: post.description,
+    url: SITE + post.url,
+    mainEntityOfPage: SITE + post.url,
+    inLanguage: locale === 'sr' ? 'sr-Latn' : 'en',
+    datePublished: post.published,
+    dateModified: post.updated,
+    articleSection: ui.categories[post.category],
+    wordCount: post.words,
+    image: { '@type': 'ImageObject', url: `${SITE}/assets/og/${ogSlug}.png`, width: 1200, height: 630 },
+    author: { '@type': 'Person', '@id': `${SITE}/#vuk`, name: 'Vuk Stojković', url: SITE + href('about', locale) },
+    publisher: { '@type': 'ProfessionalService', '@id': `${SITE}/#business`, name: 'Vuk Stojković', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui.home, item: SITE + homeHref },
+      { '@type': 'ListItem', position: 2, name: ui.blog, item: SITE + blogHref },
+      { '@type': 'ListItem', position: 3, name: post.title, item: SITE + post.url },
+    ],
+  },
+];
+---
+<Base locale={locale} path={post.url} navRoute="blog"
+  alternates={postAlternates(post)}
+  switchTo={pair ? pair.url : href('blog', other)}
+  meta={{ title, description: post.description, ogImage: ogSlug, ogImageAlt: post.title, ogType: 'article', ogTitle: post.title }}
+  schema={schema}
+  preload={['/fonts/archivo-display-v1.woff2', '/fonts/source-serif-400-v1.woff2']}
+  rss={{ href: `${blogHref}rss.xml`, title: ui.rssTitle }}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={post.published}>
+    <meta property="article:modified_time" content={post.updated}>
+  </Fragment>
+
+  <article class="post">
+    <div class="post-layout">
+      <header class="post-head">
+        <nav class="bc" aria-label="Breadcrumb">
+          <ol>
+            <li><a href={homeHref}>{ui.home}</a></li>
+            <li><a href={blogHref}>{ui.blog}</a></li>
+            <li aria-current="page"><span>{post.title}</span></li>
+          </ol>
+        </nav>
+        <h1 class="post-h1">{post.title}</h1>
+        <div class="post-meta">
+          <a class="post-author" href={href('about', locale)} rel="author">
+            <img src="/assets/vuk-stojkovic-96.webp" width="96" height="96" alt="" />
+            <span>{ui.author.name}</span>
+          </a>
+          <span>{ui.published} <time datetime={post.published}>{formatDate(post.published, locale)}</time></span>
+          {post.updated !== post.published && <span>{ui.updated} <time datetime={post.updated}>{formatDate(post.updated, locale)}</time></span>}
+          <span>{ui.minutes.replace('{n}', String(post.minutes))}</span>
+          <a class="post-cat" href={blogHref}>{ui.categories[post.category]}</a>
+        </div>
+      </header>
+
+      {toc.length > 1 && (
+        <nav class="toc" aria-labelledby="toc-t" data-toc>
+          <p class="toc-t" id="toc-t">{ui.toc}</p>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`} data-for={h.slug}>{h.text}</a></li>)}
+          </ol>
+          <span class="toc-bar" aria-hidden="true"></span>
+        </nav>
+      )}
+
+      <div class="prose" data-prose set:html={body} />
+
+      <div class="post-end">
+        {tool && (
+          <aside class="callout" aria-labelledby="check-t">
+            <h2 class="callout-t" id="check-t">{ui.check.title}</h2>
+            <p>{post.check ?? tool.note}</p>
+            <a class="callout-a" href={href(tool.route as RouteKey, locale)}>{ui.check.open.replace('{tool}', tool.label)}<Icon name="arrow_forward" size={18} /></a>
+          </aside>
+        )}
+
+        <div class="author-box">
+          <img src="/assets/vuk-stojkovic-96.webp" width="96" height="96" alt={ui.author.photoAlt} loading="lazy" />
+          <div>
+            <p class="ab-name">{ui.author.name}</p>
+            <p class="ab-role">{ui.author.role}</p>
+            <p class="ab-bio">{ui.author.bio}</p>
+            <a class="ab-more" href={href('about', locale)}>{ui.author.more}</a>
+          </div>
+        </div>
+
+        {service && (
+          <p class="svc-line">
+            <span class="svc-l">{ui.service}</span>
+            <a href={`${href('services', locale)}#${post.service}`}>{service.title}<Icon name="arrow_forward" size={18} /></a>
+          </p>
+        )}
+
+        <section class="post-cta" aria-labelledby="cta-t">
+          <h2 id="cta-t">{ui.cta.title}</h2>
+          <p>{ui.cta.text}</p>
+          <Button href={MAILTO}>{ui.cta.button}</Button>
+          <div class="reply">{ui.cta.reply}</div>
+        </section>
+
+        {(newer || older || related.length > 0) && (
+          <nav class="more" aria-label={ui.related}>
+            <ul class="more-list">
+              {older && <li><a class="more-a" href={older.url}><span class="more-l">{ui.previous}</span><span class="more-t">{older.title}</span></a></li>}
+              {newer && <li><a class="more-a" href={newer.url}><span class="more-l">{ui.next}</span><span class="more-t">{newer.title}</span></a></li>}
+              {related.map((p) => <li><a class="more-a" href={p.url}><span class="more-l">{ui.related}</span><span class="more-t">{p.title}</span></a></li>)}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post { padding: clamp(32px, 5vw, 64px) var(--gutter) clamp(56px, 7vw, 96px); }
+  .post-layout { max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 700px); grid-template-areas: ". head" "toc body" ". end"; column-gap: clamp(40px, 6vw, 88px); justify-content: center; }
+  .post-head { grid-area: head; min-width: 0; }
+  .toc { grid-area: toc; }
+  .prose { grid-area: body; min-width: 0; }
+  .post-end { grid-area: end; min-width: 0; }
+
+  .bc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); min-width: 0; }
+  .bc li { white-space: nowrap; }
+  .bc li + li::before { content: "/"; margin-right: 8px; color: var(--line4); }
+  .bc li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink5); }
+  .bc a { color: var(--ink5); transition: color var(--t-hover) ease; }
+  .bc a:hover { color: var(--ink); }
+  .post-h1 { margin: 22px 0 0; font-family: var(--font-display); font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 26px 0 0; padding-bottom: 26px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12.5px; color: var(--ink5); }
+  .post-author { display: inline-flex; align-items: center; gap: 10px; color: var(--ink2); font-family: var(--font-ui); font-size: 15px; font-weight: 600; }
+  .post-author img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line3); }
+  .post-author:hover { color: var(--ink); }
+  .post-cat { color: var(--ink2); text-decoration: underline; text-decoration-color: var(--line4); text-underline-offset: 3px; }
+  .post-cat:hover { color: var(--ink); }
+
+  /* table of contents: highlights the section being read, the bar moves in 200 ms */
+  .toc { position: sticky; top: 104px; align-self: start; margin-top: 40px; padding-left: 16px; border-left: 1px solid var(--line); }
+  .toc-t { margin: 0 0 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .toc a { display: block; font-size: 14px; line-height: 1.45; color: var(--ink3); transition: color var(--t-hover) ease; }
+  .toc a:hover, .toc a[aria-current] { color: var(--ink); }
+  .toc-bar { position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--acc); opacity: 0; transition: transform 200ms var(--ease), opacity 200ms ease; }
+
+  /* article body: Source Serif 4, 19 px / 1.7 */
+  .prose { margin-top: 40px; font-family: var(--font-serif); font-size: 19px; line-height: 1.7; color: var(--ink1); }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.15em; }
+  .prose :global(h2) { margin: 2em 0 0.6em; font-family: var(--font-ui); font-size: clamp(24px, 2.4vw, 28px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); scroll-margin-top: 96px; }
+  .prose :global(h3) { margin: 1.6em 0 0.5em; font-family: var(--font-ui); font-size: 21px; line-height: 1.3; font-weight: 600; color: var(--ink); scroll-margin-top: 96px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; }
+  .prose :global(li) { margin: 0.35em 0; padding-left: 0.2em; }
+  .prose :global(ol > li::marker) { font-family: var(--font-mono); font-size: 0.8em; color: var(--acc); }
+  .prose :global(ul > li::marker) { color: var(--acc); }
+  .prose :global(strong) { font-weight: 600; color: var(--ink); }
+  .prose :global(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .prose :global(a:hover) { color: var(--acc); }
+  .prose :global(:not(pre) > code) { font-family: var(--font-mono); font-size: 0.84em; padding: 0.1em 0.35em; border-radius: 4px; background: var(--card); border: 1px solid var(--line); color: var(--ink); word-break: break-word; }
+  .prose :global(.code) { position: relative; margin: 0 0 1.4em; }
+  .prose :global(pre) { margin: 0; padding: 42px 20px 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); font-family: var(--font-mono); font-size: 14px; line-height: 1.6; color: var(--ink2); tab-size: 2; }
+  .prose :global(.code-copy) { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border: 1px solid var(--line3); border-radius: 6px; background: var(--card); color: var(--ink3); font: 12px/1.5 var(--font-mono); cursor: pointer; transition: color var(--t-hover) ease, border-color var(--t-hover) ease; }
+  .prose :global(.code-copy:hover) { color: var(--ink); border-color: var(--btnline2); }
+  .prose :global(.code-copy.is-done) { color: var(--ok); }
+  .prose :global(.code-lang) { position: absolute; top: 9px; left: 20px; font: 12px/1.5 var(--font-mono); color: var(--ink5); pointer-events: none; }
+
+  .post-end { margin-top: 40px; display: flex; flex-direction: column; gap: 32px; }
+  .callout { padding: 24px 26px; border: 1px solid var(--accline); border-left: 3px solid var(--acc); border-radius: 10px; background: var(--cardacc); }
+  .callout-t { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .callout p { margin: 10px 0 14px; color: var(--ink2); font-size: 16px; line-height: 1.6; }
+  .callout-a, .svc-line a, .ab-more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; }
+  .callout-a :global(.ic), .svc-line a :global(.ic) { color: var(--acc); transition: transform var(--t-hover) ease; }
+  .callout-a:hover :global(.ic), .svc-line a:hover :global(.ic) { transform: translateX(4px); }
+  .callout-a:hover, .svc-line a:hover, .ab-more:hover { color: var(--ink); }
+
+  .author-box { display: flex; gap: 20px; align-items: flex-start; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .author-box img { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line3); }
+  .ab-name { margin: 0; font-weight: 700; font-size: 17px; color: var(--ink); }
+  .ab-role { margin: 2px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--ink5); }
+  .ab-bio { margin: 10px 0 8px; font-size: 16px; line-height: 1.6; color: var(--ink2); }
+  .ab-more { font-size: 15px; }
+
+  .svc-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: 17px; }
+  .svc-l { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ink5); }
+
+  .post-cta { padding: clamp(26px, 3vw, 34px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .post-cta h2 { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+  .post-cta p { margin: 14px 0 22px; color: var(--ink3); font-size: 16px; line-height: 1.6; }
+
+  .more-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .more-list li { border-bottom: 1px solid var(--line); }
+  .more-a { display: flex; flex-direction: column; gap: 4px; padding: 16px 8px; transition: background-color var(--t-hover) ease; }
+  .more-a:hover { background: var(--card); }
+  .more-l { font-family: var(--font-mono); font-size: 12px; color: var(--ink5); }
+  .more-t { font-weight: 600; font-size: 17px; color: var(--ink); }
+
+  @media (max-width: 1100px) {
+    .post-layout { grid-template-columns: minmax(0, 700px); grid-template-areas: "head" "toc" "body" "end"; }
+    .toc { position: static; margin-top: 28px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; }
+    .toc-bar { display: none; }
+  }
+  @media (max-width: 600px) {
+    .prose { font-size: 18px; }
+    .prose :global(pre) { font-size: 13px; padding: 40px 16px 16px; }
+    .prose :global(.code-lang) { left: 16px; }
+    .post-meta { gap: 6px 14px; }
+  }
+</style>
+
+<script>
+  // table of contents: highlight the section being read
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  const bar = toc?.querySelector<HTMLElement>('.toc-bar');
+  if (toc && bar) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[data-for]')];
+    const heads = links.map((a) => document.getElementById(a.dataset.for!)).filter(Boolean) as HTMLElement[];
+    const set = (id: string) => {
+      links.forEach((a) => (a.dataset.for === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      const a = links.find((l) => l.dataset.for === id);
+      if (!a) return;
+      bar.style.height = `${a.offsetHeight}px`;
+      bar.style.transform = `translateY(${a.offsetTop}px)`;
+      bar.style.opacity = '1';
+    };
+    const seen = new Set<string>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
+      const firstVisible = heads.find((h) => seen.has(h.id));
+      if (firstVisible) return set(firstVisible.id);
+      // between headings: the last one above the viewport
+      const above = heads.filter((h) => h.getBoundingClientRect().top < 0).pop();
+      set((above ?? heads[0]).id);
+    }, { rootMargin: '-80px 0px -55% 0px' });
+    heads.forEach((h) => io.observe(h));
+  }
+
+  // code blocks: Copy shows "Copied" for 1.5 s
+  const copyText = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    // older browsers or a refused clipboard permission: copy through a hidden textarea
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+    return ok;
+  };
+  document.querySelectorAll<HTMLButtonElement>('.prose .code-copy').forEach((b) => {
+    const label = b.textContent;
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      const code = b.parentElement?.querySelector('pre')?.innerText ?? '';
+      if (!(await copyText(code))) return;
+      b.textContent = b.dataset.copied || label;
+      b.classList.add('is-done');
+      setTimeout(() => { b.textContent = label; b.classList.remove('is-done'); }, 1500);
+    });
+  });
+</script>

@@ -1,0 +1,155 @@
+---
+/**
+ * Interactive diagnostic (brief, section 5). Copy lives in src/content/home/<locale>.json under "diagnostic".
+ * - buttons with aria-pressed, result in an aria-live region, works with Tab, Enter/Space and arrow keys
+ * - every result has its own address: #diagnose/<id>
+ * - GA4 event diagnostic_select (symptom_id) is pushed only after analytics consent
+ * - all results sit in one grid cell, so the panel is as tall as the tallest result and switching
+ *   never changes the page height
+ * Without JavaScript the buttons are hidden and every result is listed under its own heading.
+ */
+import Icon from './Icon.astro';
+import { href, type RouteKey } from '../lib/routes';
+import type { Locale } from '../lib/site';
+import { posts, blogUi } from '../lib/blog';
+
+interface Symptom { id: string; label: string; checks: string[]; tool: string | null; toolLabel: string | null; service: string; serviceHref: string; article: string | null }
+interface Props {
+  locale: Locale;
+  d: { groupLabel: string; checks: string; tool: string; toolNote: string; service: string; article: string; symptoms: Symptom[] };
+}
+const { locale, d } = Astro.props;
+const ui = blogUi(locale);
+// the article in this language if it exists, otherwise the English one, labelled EN
+const article = (key: string | null) => {
+  if (!key) return undefined;
+  const own = posts(locale).find((p) => p.translationKey === key);
+  if (own) return { url: own.url, title: own.title, foreign: false };
+  const en = posts('en').find((p) => p.translationKey === key);
+  return en ? { url: en.url, title: en.title, foreign: true } : undefined;
+};
+---
+<div class="dx" data-dx>
+  <div class="dx-list" role="group" aria-label={d.groupLabel}>
+    {d.symptoms.map((s, i) => (
+      <button type="button" class="dx-btn" data-id={s.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`dx-${s.id}`}>
+        <span>{s.label}</span>
+        <Icon name="arrow_forward" size={18} class="dx-arrow" />
+      </button>
+    ))}
+  </div>
+  <div class="dx-panel" aria-live="polite">
+    {d.symptoms.map((s, i) => {
+      const a = article(s.article);
+      return (
+        <div class="dx-res" id={`dx-${s.id}`} data-id={s.id} data-on={i === 0 ? '' : undefined}>
+          <h3 class="dx-h">{s.label}</h3>
+          <p class="dx-lbl">{d.checks}</p>
+          <ol class="dx-checks">
+            {s.checks.map((c, j) => <li style={`--j: ${j}`}><span class="dx-num" aria-hidden="true">{String(j + 1).padStart(2, '0')}</span><span>{c}</span></li>)}
+          </ol>
+          <dl class="dx-links">
+            {s.tool && (
+              <div style="--j: 3">
+                <dt>{d.tool}</dt>
+                <dd><a href={href(s.tool as RouteKey, locale)}>{s.toolLabel}</a>{d.toolNote && <span class="dx-note"> ({d.toolNote})</span>}</dd>
+              </div>
+            )}
+            <div style="--j: 4">
+              <dt>{d.service}</dt>
+              <dd><a href={s.serviceHref}>{s.service}</a></dd>
+            </div>
+            {a && (
+              <div style="--j: 5">
+                <dt>{d.article}</dt>
+                <dd><a href={a.url} hreflang={a.foreign ? 'en' : undefined}>{a.title}</a>{a.foreign && <span class="dx-en" title={ui.enNote}>{ui.enLabel}</span>}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .dx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(32px, 4vw, 48px); }
+  .dx-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .dx-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 16px 16px 14px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink2); font: 500 16px/1.45 var(--font-ui); text-align: left; cursor: pointer; transition: background-color var(--t-hover) ease, color var(--t-hover) ease; }
+  .dx-btn:hover { background: var(--card); color: var(--ink); }
+  .dx-btn[aria-pressed="true"] { background: var(--card); color: var(--ink); }
+  .dx-btn :global(.dx-arrow) { color: var(--ink5); transition: transform var(--t-hover) ease, color var(--t-hover) ease; }
+  .dx-btn[aria-pressed="true"] :global(.dx-arrow) { color: var(--acc); transform: translateX(4px); }
+
+  .dx-panel { display: grid; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .dx-res { grid-area: 1 / 1; padding: clamp(22px, 3vw, 32px); min-width: 0; }
+  .dx-h { margin: 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; color: var(--ink); text-wrap: balance; }
+  .dx-lbl { margin: 22px 0 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
+  .dx-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .dx-checks li { display: flex; gap: 14px; color: var(--ink2); font-size: 16px; line-height: 1.5; }
+  .dx-num { flex: none; font-family: var(--font-mono); font-size: 13px; line-height: 1.85; color: var(--acc); }
+  .dx-links { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+  .dx-links > div { display: grid; grid-template-columns: minmax(110px, 150px) 1fr; gap: 4px 16px; }
+  .dx-links dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ink5); line-height: 1.9; }
+  .dx-links dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink2); }
+  .dx-links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--t-hover) ease; }
+  .dx-links a:hover { color: var(--acc); }
+  .dx-note { color: var(--ink5); font-size: 14px; }
+  .dx-en { margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink5); border: 1px solid var(--line3); border-radius: 4px; padding: 0 5px; }
+
+  /* with JavaScript: one result at a time, crossfade (opacity + 6 px, 220 ms), checks 60 ms apart */
+  :global(:root.js) .dx-res { transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 0s linear 0s; }
+  :global(:root.js) .dx-res:not([data-on]) { visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 0s linear 220ms; }
+  :global(:root.js) .dx-res .dx-checks li, :global(:root.js) .dx-res .dx-links > div { transition: opacity 220ms var(--ease) calc(var(--j) * 60ms), transform 220ms var(--ease) calc(var(--j) * 60ms); }
+  :global(:root.js) .dx-res:not([data-on]) .dx-checks li, :global(:root.js) .dx-res:not([data-on]) .dx-links > div { opacity: 0; transform: translateY(6px); transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
+
+  /* without JavaScript: no buttons, every result in a list */
+  :global(:root:not(.js)) .dx { grid-template-columns: 1fr; }
+  :global(:root:not(.js)) .dx-list { display: none; }
+  :global(:root:not(.js)) .dx-panel { display: flex; flex-direction: column; }
+  :global(:root:not(.js)) .dx-res + .dx-res { border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .dx { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .dx-links > div { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+
+<script>
+  const dx = document.querySelector<HTMLElement>('[data-dx]');
+  if (dx) {
+    const btns = [...dx.querySelectorAll<HTMLButtonElement>('.dx-btn')];
+    const res = [...dx.querySelectorAll<HTMLElement>('.dx-res')];
+    const ids = btns.map((b) => b.dataset.id!);
+    const select = (id: string, opts: { track?: boolean; url?: boolean } = {}) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+      res.forEach((r) => r.toggleAttribute('data-on', r.dataset.id === id));
+      if (opts.url) history.replaceState(null, '', `#diagnose/${id}`);
+      if (opts.track) {
+        let ok = false;
+        try { ok = localStorage.getItem('vs-consent') === 'granted'; } catch {}
+        if (ok) ((window as any).dataLayer ||= []).push({ event: 'diagnostic_select', symptom_id: id });
+      }
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => select(b.dataset.id!, { track: true, url: true }));
+      // arrow keys move between symptoms; Home and End jump to the first and last
+      b.addEventListener('keydown', (e) => {
+        const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: btns.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        btns[(to + btns.length) % btns.length].focus();
+      });
+    });
+    const fromHash = () => {
+      const m = location.hash.match(/^#diagnose\/([\w-]+)$/);
+      if (!m || !ids.includes(m[1])) return false;
+      select(m[1]);
+      return true;
+    };
+    if (fromHash()) requestAnimationFrame(() => dx.closest('section')?.scrollIntoView({ block: 'start' }));
+    addEventListener('hashchange', fromHash);
+  }
+</script>

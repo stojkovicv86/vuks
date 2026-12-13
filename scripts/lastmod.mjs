@@ -9,7 +9,7 @@ const today = new Date().toISOString().slice(0, 10);
 const dirty = new Set(sh('git status --porcelain --untracked-files=all').split('\n').filter(Boolean).map((l) => l.slice(3).replace(/"/g, '')));
 
 const pages = {
-  '/': ['src/legacy/home/body.en.html'], '/sr/': ['src/legacy/home/body.sr.html'],
+  '/': ['src/content/home/en.json'], '/sr/': ['src/content/home/sr.json'],
   '/services/': ['src/content/pages/services/en.json'], '/sr/usluge/': ['src/content/pages/services/sr.json'],
   '/work-with-me/': ['src/content/pages/work/en.json'], '/sr/saradnja/': ['src/content/pages/work/sr.json'],
   '/experience/': ['src/content/pages/experience/en.json'], '/sr/iskustvo/': ['src/content/pages/experience/sr.json'],
@@ -21,6 +21,7 @@ const pages = {
 for (const t of ['redirect-map-validator', 'hreflang-validator', 'xml-sitemap-analyzer', 'log-file-analyzer', 'robots-txt-generator'])
   pages[`/${t}/`] = [`src/legacy/${t}/body.en.html`, `src/legacy/${t}/script.js`];
 
+// Blog pages are not listed here: the sitemap takes their dates from the posts' front matter.
 const out = {};
 for (const [url, files] of Object.entries(pages)) {
   if (files.some((f) => dirty.has(f))) { out[url] = today; continue; }

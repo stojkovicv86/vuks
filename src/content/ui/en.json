@@ -10,6 +10,7 @@
   ],
   "navAfterTools": [
     { "route": "products", "label": "Products" },
+    { "route": "blog", "label": "Blog" },
     { "route": "about", "label": "About me" }
   ],
   "toolsLabel": "SEO tools",
@@ -28,7 +29,8 @@
       { "route": "experience", "label": "Experience" },
       { "route": "services", "label": "Services" },
       { "route": "work", "label": "Work with me" },
-      { "route": "about", "label": "About me" }
+      { "route": "about", "label": "About me" },
+      { "route": "blog", "label": "Blog" }
     ],
     "products": "Products",
     "productLinks": [

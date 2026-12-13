@@ -7,6 +7,7 @@ import { href } from '../lib/routes';
 import { MAILTO, type Locale } from '../lib/site';
 import en from '../content/pages/services/en.json';
 import sr from '../content/pages/services/sr.json';
+import { SERVICE_IDS } from '../lib/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -49,8 +50,8 @@ const c = locale === 'sr' ? sr : en;
 
   <section class="svc-sec">
     <div class="wrap svc-list">
-      {c.items.map((s) => (
-        <div class="svc">
+      {c.items.map((s, i) => (
+        <div class="svc anchor" id={SERVICE_IDS[i]}>
           <div class="svc-main">
             <div class="svc-label">{s.label}</div>
             <h2 class="svc-h2">{s.title}</h2>

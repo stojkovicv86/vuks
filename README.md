@@ -7,6 +7,10 @@ Statičan sajt napravljen u [Astro](https://astro.build). Cloudflare Pages ga gr
 | Šta menjaš | Fajl |
 |---|---|
 | Tekst stranice (EN i SR jedan pored drugog) | `src/content/pages/<stranica>/en.json` i `sr.json` |
+| Tekst početnih (`/` i `/sr/`), uključujući dijagnostiku | `src/content/home/en.json` i `sr.json` |
+| Blog postovi (Markdown; ime fajla je adresa, `translationKey` spaja EN i SR) | `src/content/blog/en/` i `src/content/blog/sr/` |
+| Natpisi bloga (kategorije, „Copy“, autor) | `src/content/blog/en.json` i `sr.json` |
+| 3D crawl graf u heroju (pravi se posle svakog builda iz sitemapa i linkova) | `src/integrations/crawl-graph.mjs`, `src/components/CrawlGraph.astro` |
 | Politika privatnosti i uslovi korišćenja | `src/content/legal/<privacy ili terms>/en.md` i `sr.md` |
 | Meni, footer, cookie baner (natpisi) | `src/content/ui/en.json` i `sr.json` |
 | Boje i fontovi (tokeni) | `src/styles/tokens.css` |
@@ -19,7 +23,9 @@ Statičan sajt napravljen u [Astro](https://astro.build). Cloudflare Pages ga gr
 | sitemap.xml (pravi ga build) | `src/pages/sitemap.xml.ts` |
 | robots.txt, slike, PDF-ovi | `public/` |
 
-Početna strana i pet SEO alata su za sada preneti iz starog sajta skoro bez izmena (`src/legacy/`). Početna se menja u fazi 3.
+Pet SEO alata su preneti iz starog sajta skoro bez izmena (`src/legacy/`).
+
+Nov post: dodaj `src/content/blog/en/<adresa>.md` (i po želji srpski par u `sr/` sa istim `translationKey`), sa poljima `title`, `description`, `translationKey`, `category` (audits, crawl, hreflang ili geo), `published`, a po potrebi `updated`, `tool`, `check`, `service` i `snippet`. Sitemap, RSS, og:image i graf se osvežavaju sami pri buildu.
 
 ## Kako se radi
 

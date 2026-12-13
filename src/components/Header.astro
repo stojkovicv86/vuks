@@ -6,13 +6,14 @@ import type { Locale } from '../lib/site';
 import en from '../content/ui/en.json';
 import sr from '../content/ui/sr.json';
 
-interface Props { locale: Locale; route: RouteKey }
-const { locale, route } = Astro.props;
+interface Props { locale: Locale; route: RouteKey; navRoute?: RouteKey; switchTo?: string }
+const { locale, route, navRoute, switchTo } = Astro.props;
 const t = locale === 'sr' ? sr : en;
-const other = switchHref(route, locale);
+const other = switchTo ?? switchHref(route, locale);
 const toolRoutes = t.tools.map((x) => x.route);
 const onTool = toolRoutes.includes(route);
-const cur = (r: string) => (r === route ? { 'aria-current': 'page' } : {});
+// a blog post marks Blog in the menu without being the Blog page itself
+const cur = (r: string) => (r === route ? { 'aria-current': 'page' } : r === navRoute ? { 'aria-current': 'true' } : {});
 const langs = [
   { code: 'en' as Locale, label: 'EN' },
   { code: 'sr' as Locale, label: 'SR' },
@@ -52,7 +53,7 @@ const langs = [
   .brand :global(.brand-mark) { flex: none; color: var(--acc); }
   .nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 34px); flex-wrap: wrap; }
   .nav-a { font-size: 15px; font-weight: 500; color: var(--ink2); padding: 6px 0; border-bottom: 1px solid transparent; white-space: nowrap; }
-  .nav-a:hover, .nav-a[aria-current="page"] { color: var(--ink); border-color: var(--acc); }
+  .nav-a:hover, .nav-a[aria-current] { color: var(--ink); border-color: var(--acc); }
   .theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid var(--line2); border-radius: 999px; background: transparent; color: var(--sunmoon); cursor: pointer; padding: 0; }
   .theme-btn:hover { border-color: var(--btnline2); }
   .theme-btn :global(.t-dark) { display: none; }

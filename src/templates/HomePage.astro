@@ -1,0 +1,256 @@
+---
+/**
+ * Homepage, one template for / and /sr/. All copy comes from src/content/home/<locale>.json;
+ * guide covers, page counts and prices come from the Products page content, notes from the blog.
+ */
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import PlanCards from '../components/PlanCards.astro';
+import CrawlGraph from '../components/CrawlGraph.astro';
+import FindingsPanel from '../components/FindingsPanel.astro';
+import Diagnostic from '../components/Diagnostic.astro';
+import { href } from '../lib/routes';
+import { MAILTO, LINKEDIN, SERVICE_IDS, type Locale } from '../lib/site';
+import { latest, blogUi, formatDate } from '../lib/blog';
+import en from '../content/home/en.json';
+import sr from '../content/home/sr.json';
+import productsEn from '../content/pages/products/en.json';
+import productsSr from '../content/pages/products/sr.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = locale === 'sr' ? sr : en;
+const products = (locale === 'sr' ? productsSr : productsEn).products;
+const ui = blogUi(locale);
+const notes = latest(locale, 3);
+const callHref = `${MAILTO}?subject=${locale === 'sr' ? 'Uvodni%20poziv' : 'Intro%20call'}`;
+const servicesHref = href('services', locale);
+// small cover thumbnails made from the full covers (public/assets/covers/)
+const thumb = (p: { img: string; w: number; h: number }) => ({
+  src: p.img.replace('/assets/cover-', '/assets/covers/').replace('.jpg', '-180.webp'),
+  w: 180,
+  h: Math.round((180 * p.h) / p.w / 2) * 2,
+});
+---
+<Base locale={locale} route="home" schema={c.schema}
+  meta={{ ...c.meta, ogImage: locale === 'sr' ? 'sr' : 'home', ogImageAlt: c.ogTitle }}
+  preload={['/fonts/archivo-display-v1.woff2']}>
+
+  <section class="h-hero">
+    <div class="wrap h-hero-grid">
+      <div class="h-hero-text">
+        <p class="h-label">{c.hero.label}</p>
+        <h1 class="h-h1">{c.hero.h1}</h1>
+        <p class="h-lead">{c.hero.lead}</p>
+        <div class="h-actions">
+          <Button href={MAILTO}>{c.hero.button}</Button>
+          <a class="h-textlink" href={callHref}>{c.hero.link}</a>
+        </div>
+        <p class="h-note">{c.hero.note}</p>
+      </div>
+      <div class="h-hero-graph">
+        <CrawlGraph caption={c.graph.caption} counter={c.graph.counter} label={c.graph.label} />
+      </div>
+    </div>
+  </section>
+
+  <section class="h-proof">
+    <div class="wrap"><p class="rt" set:html={c.proof} /></div>
+  </section>
+
+  <section class="sec p96">
+    <div class="wrap h-split">
+      <div class="h-split-text">
+        <h2 class="h-h2">{c.five.title}</h2>
+        <p class="h-sub rt" set:html={c.five.text} />
+      </div>
+      <div class="h-split-side">
+        <FindingsPanel {...c.five.panel} rows={c.five.panel.rows as any} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec p96 bt anchor" id="diagnose">
+    <div class="wrap">
+      <h2 class="h-h2">{c.diagnostic.title}</h2>
+      <p class="h-sub">{c.diagnostic.text}</p>
+      <Diagnostic locale={locale} d={c.diagnostic as any} />
+    </div>
+  </section>
+
+  <section class="sec p96 bt">
+    <div class="wrap">
+      <h2 class="h-h2">{c.six.title}</h2>
+      <ol class="rows six">
+        {c.six.items.map((s, i) => (
+          <li>
+            <a class="row" href={`${servicesHref}#${SERVICE_IDS[i]}`}>
+              <span class="row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="row-body">
+                <h3 class="row-t">{s.title}</h3>
+                <span class="row-d">{s.text}</span>
+              </div>
+              <Icon name="arrow_forward" size={20} class="row-arrow" />
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a class="h-more" href={servicesHref}>{c.six.all}<Icon name="arrow_forward" size={18} /></a>
+    </div>
+  </section>
+
+  <section class="sec p96 bt bg2 h-plans">
+    <div class="wrap">
+      <h2 class="h-h2">{c.plans.title}</h2>
+      <p class="h-sub">{c.plans.text}</p>
+      <PlanCards plans={c.plans.cards} />
+      <p class="h-fine">{c.plans.note}</p>
+    </div>
+  </section>
+
+  {notes.length > 0 && (
+    <section class="sec p96 bt">
+      <div class="wrap">
+        <h2 class="h-h2">{c.notes.title}</h2>
+        <ul class="rows notes">
+          {notes.map((p) => (
+            <li>
+              <a class="row" href={p.url} hreflang={p.foreign ? 'en' : undefined}>
+                <span class="row-meta">
+                  <time datetime={p.published}>{formatDate(p.published, locale)}</time>
+                  <span>{ui.categories[p.category]}</span>
+                </span>
+                <div class="row-body">
+                  <h3 class="row-t" lang={p.foreign ? 'en' : undefined}>{p.title}{p.foreign && <span class="row-en" title={ui.enNote}>{ui.enLabel}</span>}</h3>
+                </div>
+                <Icon name="arrow_forward" size={20} class="row-arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="h-more" href={href('blog', locale)}>{c.notes.all}<Icon name="arrow_forward" size={18} /></a>
+      </div>
+    </section>
+  )}
+
+  <section class="sec p96 bt">
+    <div class="wrap">
+      <h2 class="h-h2">{c.guides.title}</h2>
+      <p class="h-sub">{c.guides.text}</p>
+      <ul class="rows guides">
+        {products.map((p) => {
+          const t = thumb(p);
+          return (
+            <li>
+              <a class="row" href={`${href('products', locale)}#${p.id}`}>
+                <img class="g-cover" src={t.src} width={t.w} height={t.h} alt={p.alt} loading="lazy" decoding="async" />
+                <div class="row-body">
+                  <span class="g-kicker">{p.kicker}</span>
+                  <h3 class="row-t">{p.title}</h3>
+                </div>
+                <span class="g-price">{p.price}</span>
+                <Icon name="arrow_forward" size={20} class="row-arrow" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="h-more-row">
+        <a class="h-more" href={href('products', locale)}>{c.guides.all}<Icon name="arrow_forward" size={18} /></a>
+        <span class="h-fine">{c.guides.note}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec p96 bt bg2" id="kontakt">
+    <div class="wrap h-contact">
+      <img class="h-photo" src="/assets/vuk-stojkovic-360.webp" width="360" height="450" alt={c.contact.photoAlt} loading="lazy" decoding="async" />
+      <div class="h-contact-text">
+        <h2 class="h-h2">{c.contact.title}</h2>
+        <p class="h-sub">{c.contact.text}</p>
+        <div class="h-actions">
+          <Button href={MAILTO}>{c.contact.button}</Button>
+          <a class="h-textlink" href={LINKEDIN}>{c.contact.linkedin}</a>
+        </div>
+        <div class="reply">{c.contact.reply}</div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* hero: text renders at once, no entrance animation; the graph box has a fixed height */
+  .h-hero { padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(40px, 5vw, 72px); }
+  .h-hero-grid { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .h-label { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acc); }
+  .h-h1 { margin: 24px 0 0; font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+  .h-lead { margin: 24px 0 0; color: var(--ink2); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 52ch; text-wrap: pretty; }
+  .h-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+  .h-textlink { color: var(--ink2); font-weight: 600; font-size: 16px; text-decoration: underline; text-decoration-color: var(--line4); text-underline-offset: 4px; transition: color var(--t-hover) ease, text-decoration-color var(--t-hover) ease; }
+  .h-textlink:hover { color: var(--ink); text-decoration-color: var(--acc); }
+  .h-note { margin: 18px 0 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--ink5); max-width: 56ch; }
+
+  .h-proof { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg2); padding: 24px var(--gutter); }
+  .h-proof p { margin: 0; max-width: 72ch; color: var(--ink2); font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; text-wrap: pretty; }
+
+  .h-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; max-width: 22ch; text-wrap: balance; }
+  .h-sub { margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; max-width: 56ch; text-wrap: pretty; }
+  .h-fine { margin: 22px 0 0; font-size: 15px; color: var(--ink5); }
+
+  .h-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+
+  /* numbered rows: services, notes, guides */
+  .rows { list-style: none; margin: clamp(28px, 3.5vw, 44px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .rows > li { border-bottom: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); padding: 22px 12px; color: var(--ink2); transition: background-color var(--t-hover) ease; }
+  .row:hover { background: var(--card); color: var(--ink2); }
+  .row-num { flex: none; width: 2.5ch; font-family: var(--font-mono); font-size: 14px; color: var(--ink5); transition: color var(--t-hover) ease; }
+  .row-body { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+  .row-t { margin: 0; flex: 0 1 300px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; color: var(--ink); }
+  .row-d { flex: 1 1 340px; font-size: 16px; line-height: 1.55; color: var(--ink3); }
+  .row :global(.row-arrow) { color: var(--ink5); transition: transform var(--t-hover) ease, color var(--t-hover) ease; }
+  .row:hover .row-num, .row:hover :global(.row-arrow) { color: var(--acc); }
+  .row:hover :global(.row-arrow) { transform: translateX(4px); }
+  .row:focus-visible { outline-offset: -2px; }
+
+  .notes .row-meta { flex: none; width: 210px; display: flex; flex-direction: column; gap: 2px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
+  .notes .row-t { flex: 1 1 auto; }
+  .row-en { margin-left: 10px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--ink5); border: 1px solid var(--line3); border-radius: 4px; padding: 1px 5px; vertical-align: 3px; }
+
+  .guides .row { padding-top: 18px; padding-bottom: 18px; }
+  .g-cover { flex: none; width: 60px; height: auto; border-radius: 3px; border: 1px solid var(--line); background: var(--ph1); }
+  .guides .row-body { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .guides .row-t { flex: none; }
+  .g-kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
+  .g-price { flex: none; font-family: var(--font-mono); font-size: 16px; color: var(--ink); }
+
+  .h-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; }
+  .h-more :global(.ic) { color: var(--acc); transition: transform var(--t-hover) ease; }
+  .h-more:hover { color: var(--ink); }
+  .h-more:hover :global(.ic) { transform: translateX(4px); }
+  .h-more-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; }
+  .h-more-row .h-fine { margin: 0; }
+
+  .h-plans :global(.mono-label) { font-size: 12px; }
+
+  .h-contact { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .h-photo { width: 200px; height: 250px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--ph1); }
+  .h-contact-text .h-h2 { max-width: 20ch; }
+
+  @media (max-width: 960px) {
+    .h-hero-grid, .h-split { grid-template-columns: minmax(0, 1fr); }
+    .h-split-side { max-width: 560px; }
+  }
+  @media (max-width: 720px) {
+    .row { padding: 18px 4px; align-items: flex-start; }
+    .row :global(.row-arrow) { margin-top: 3px; }
+    .row-num { line-height: 1.9; }
+    .notes .row { flex-wrap: wrap; }
+    .notes .row-meta { width: 100%; flex-direction: row; gap: 14px; }
+    .notes .row-body { flex: 1 1 0; }
+    .g-cover { width: 48px; }
+    .h-contact { grid-template-columns: minmax(0, 1fr); }
+    .h-photo { width: 144px; height: 180px; }
+  }
+</style>

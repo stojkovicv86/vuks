@@ -1,0 +1,103 @@
+---
+/**
+ * Crawl findings panel next to "Five ways a site quietly loses visibility".
+ * Plays once, like a short crawl, the first time it enters the viewport (brief, section 7):
+ * rows appear one by one, each status shows "…" and then the real status in its colour.
+ * The HTML always carries the real statuses; without JavaScript or with reduced motion nothing moves.
+ */
+import Icon from './Icon.astro';
+interface Row { icon: string; text: string; status: string; tone: 'bad' | 'ok' }
+interface Props { command: string; live: string; rows: Row[] }
+const { command, live, rows } = Astro.props;
+---
+<div class="fp" data-fp>
+  <div class="fp-head">
+    <span class="fp-dot" aria-hidden="true"></span>
+    <span class="fp-cmd">{command}</span>
+    <span class="fp-live">{live}</span>
+  </div>
+  <div class="fp-map" aria-hidden="true">
+    <svg viewBox="0 0 320 128" width="100%" focusable="false">
+      <g fill="none" stroke="var(--line4)" stroke-width="1">
+        <path d="M24 64 C64 64 64 24 104 24"></path>
+        <path d="M24 64 H104"></path>
+        <path d="M24 64 C64 64 64 104 104 104"></path>
+        <path d="M104 24 C152 24 160 14 206 14"></path>
+        <path d="M104 24 C152 24 160 44 206 44"></path>
+        <path d="M104 64 H206"></path>
+        <path d="M104 104 C152 104 160 92 206 92"></path>
+        <path d="M104 104 C152 104 160 118 206 118"></path>
+        <path d="M206 14 H288" stroke-dasharray="3 5"></path>
+        <path d="M206 64 H288" stroke-dasharray="3 5"></path>
+      </g>
+      <circle cx="24" cy="64" r="5.5" fill="var(--acc)"></circle>
+      <g fill="var(--ink5)">
+        <circle cx="104" cy="24" r="4"></circle><circle cx="104" cy="64" r="4"></circle><circle cx="104" cy="104" r="4"></circle>
+        <circle cx="206" cy="14" r="3.2"></circle><circle cx="206" cy="92" r="3.2"></circle><circle cx="206" cy="118" r="3.2"></circle>
+        <circle cx="288" cy="64" r="3.2"></circle>
+      </g>
+      <circle cx="206" cy="44" r="7" fill="none" stroke="var(--acc)" stroke-width="1.2" opacity=".6"></circle>
+      <circle cx="206" cy="44" r="4.5" fill="var(--acc)"></circle>
+      <circle cx="288" cy="14" r="7" fill="none" stroke="var(--acc)" stroke-width="1.2" opacity=".6"></circle>
+      <circle cx="288" cy="14" r="4.5" fill="var(--acc)"></circle>
+    </svg>
+  </div>
+  <ul class="fp-rows">
+    {rows.map((r, i) => (
+      <li class="fp-row" style={`--i: ${i}`}>
+        <span class:list={['fp-ic', r.tone]}><Icon name={r.icon} size={16} /></span>
+        <span class="fp-text">{r.text}</span>
+        <span class:list={['fp-st', r.tone]} data-st={r.status}>{r.status}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .fp { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+  .fp-head { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--ink5); letter-spacing: 0.04em; }
+  .fp-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; background: var(--acc); }
+  .fp-cmd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fp-live { margin-left: auto; }
+  .fp-map { padding: 22px 16px; border-bottom: 1px solid var(--line); }
+  .fp-map svg { display: block; }
+  .fp-rows { list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 13px; font-family: var(--font-mono); font-size: 12.5px; }
+  .fp-row { display: flex; align-items: center; gap: 10px; }
+  .fp-ic { display: inline-flex; color: var(--error); }
+  .fp-ic.ok, .fp-st.ok { color: var(--ok); }
+  .fp-text { color: var(--ink2); min-width: 0; }
+  /* fixed width, so the switch from "…" to the status never moves anything */
+  .fp-st { margin-left: auto; flex: none; min-width: 12.5ch; text-align: right; color: var(--error); letter-spacing: 0.08em; white-space: nowrap; }
+
+  /* the one-time crawl: only with JavaScript (class set by the script) and motion allowed */
+  @media (prefers-reduced-motion: no-preference) {
+    .fp.is-armed .fp-row { opacity: 0; transform: translateY(8px); }
+    .fp.is-armed .fp-st { color: var(--ink5); }
+    .fp.is-playing .fp-row { opacity: 1; transform: none; transition: opacity 260ms var(--ease), transform 260ms var(--ease); transition-delay: calc(var(--i) * 90ms); }
+    .fp.is-playing .fp-st { transition: color 180ms ease; }
+  }
+</style>
+
+<script>
+  // Plays once: rows slide in 90 ms apart, then each status turns from "…" to its value.
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-fp]').forEach((fp) => {
+    if (motion.matches || !('IntersectionObserver' in window)) return;
+    const box = fp.getBoundingClientRect();
+    if (box.top < innerHeight && box.bottom > 0) return; // already on screen at load: show as is
+    const st = [...fp.querySelectorAll<HTMLElement>('.fp-st')];
+    st.forEach((s) => (s.textContent = '…'));
+    fp.classList.add('is-armed');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      fp.classList.add('is-playing');
+      fp.classList.remove('is-armed');
+      st.forEach((s, i) => {
+        s.style.color = 'var(--ink5)';
+        setTimeout(() => { s.textContent = s.dataset.st || ''; s.style.color = ''; }, 420 + i * 90 + 260);
+      });
+    }, { threshold: 0.35 });
+    io.observe(fp);
+  });
+</script>

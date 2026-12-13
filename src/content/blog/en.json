@@ -1,0 +1,47 @@
+{
+  "title": "Notes from audits",
+  "metaTitle": "Notes from audits: technical SEO blog | Vuk Stojković",
+  "metaDescription": "Notes from technical SEO audits: crawl and logs, hreflang and international SEO, indexation and visibility in AI answers.",
+  "ogTitle": "Notes from audits",
+  "rssTitle": "Notes from audits | Vuk Stojković",
+  "home": "Home",
+  "blog": "Blog",
+  "all": "All",
+  "filterLabel": "Filter by category",
+  "empty": "No notes in this category yet.",
+  "categories": {
+    "audits": "Technical audits",
+    "crawl": "Crawl and logs",
+    "hreflang": "Hreflang and international",
+    "geo": "GEO and AI visibility"
+  },
+  "minutes": "{n} min read",
+  "published": "Published",
+  "updated": "Updated",
+  "toc": "On this page",
+  "author": {
+    "name": "Vuk Stojković",
+    "role": "Technical SEO and GEO, Belgrade",
+    "bio": "Four years, three companies, one recurring finding: what blocks visibility is almost never the text on the page.",
+    "more": "About me",
+    "photoAlt": "Vuk Stojković"
+  },
+  "check": {
+    "title": "Check your own site",
+    "open": "Open the {tool}"
+  },
+  "service": "Related service",
+  "cta": {
+    "title": "Send me a URL and tell me what worries you.",
+    "text": "I look at the site before the call. If I see something obvious, you will hear it in the first five minutes, whether or not we end up working together.",
+    "button": "Send an email",
+    "reply": "I reply within 24h"
+  },
+  "next": "Next note",
+  "previous": "Previous note",
+  "related": "Related notes",
+  "copy": "Copy",
+  "copied": "Copied",
+  "enLabel": "EN",
+  "enNote": "In English"
+}

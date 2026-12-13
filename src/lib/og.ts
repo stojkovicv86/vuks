@@ -3,6 +3,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import fs from 'node:fs';
 import path from 'node:path';
+import { posts, blogUi } from './blog';
 
 const F = (f: string) => fs.readFileSync(path.join(process.cwd(), 'src/assets/og-fonts', f));
 let fonts: any[] | null = null;
@@ -37,9 +38,9 @@ export async function renderOg({ title, sub = '', url, tag }: OgCard): Promise<U
 const EN = 'Technical SEO and GEO · Belgrade';
 const SR = 'Tehnički SEO i GEO · Beograd';
 const tool = 'Free, runs in your browser.';
-/** One card per page. Blog posts add theirs in phase 3. */
+/** One card per page; blog posts get theirs from the post title (title + wolf mark). */
 export const ogCards: OgCard[] = [
-  { slug: 'home', title: 'Site optimization and technical SEO audits', url: '/', tag: EN },
+  { slug: 'home', title: 'Technical SEO audits for sites that publish a lot and rank little', url: '/', tag: EN },
   { slug: 'services', title: 'Six things I fix and exactly what you get', url: '/services/', tag: EN },
   { slug: 'work-with-me', title: 'Work with me: SEO audit or monthly engagement', url: '/work-with-me/', tag: EN },
   { slug: 'experience', title: 'Technical SEO experience', url: '/experience/', tag: EN },
@@ -52,7 +53,7 @@ export const ogCards: OgCard[] = [
   { slug: 'xml-sitemap-analyzer', title: 'XML sitemap analyzer', sub: `Limits, lastmod and duplicates. ${tool}`, url: '/xml-sitemap-analyzer/', tag: EN },
   { slug: 'log-file-analyzer', title: 'Log file analyzer', sub: `Googlebot and AI crawler activity. ${tool}`, url: '/log-file-analyzer/', tag: EN },
   { slug: 'robots-txt-generator', title: 'Robots.txt generator', sub: `Google and AI crawler access. ${tool}`, url: '/robots-txt-generator/', tag: EN },
-  { slug: 'sr', title: 'Optimizacija sajtova i tehnički SEO audit', url: '/sr/', tag: SR },
+  { slug: 'sr', title: 'Tehnički SEO audit za sajtove koji objavljuju mnogo, a rangiraju malo', url: '/sr/', tag: SR },
   { slug: 'sr-usluge', title: 'Usluge tehničkog SEO-a: auditi, crawl, hreflang', url: '/sr/usluge/', tag: SR },
   { slug: 'sr-saradnja', title: 'Saradnja: SEO audit ili mesečni angažman', url: '/sr/saradnja/', tag: SR },
   { slug: 'sr-iskustvo', title: 'Iskustvo u tehničkom SEO-u', url: '/sr/iskustvo/', tag: SR },
@@ -60,4 +61,12 @@ export const ogCards: OgCard[] = [
   { slug: 'sr-proizvodi', title: 'Tri vodiča za one koji rade sami', url: '/sr/proizvodi/', tag: SR },
   { slug: 'sr-politika-privatnosti', title: 'Politika privatnosti', url: '/sr/politika-privatnosti/', tag: SR },
   { slug: 'sr-uslovi-koriscenja', title: 'Uslovi korišćenja', url: '/sr/uslovi-koriscenja/', tag: SR },
+  { slug: 'blog', title: blogUi('en').ogTitle, url: '/blog/', tag: EN },
+  { slug: 'sr-blog', title: blogUi('sr').ogTitle, url: '/sr/blog/', tag: SR },
+  ...(['en', 'sr'] as const).flatMap((l) => posts(l).map((p) => ({
+    slug: (l === 'sr' ? 'sr-blog-' : 'blog-') + p.slug,
+    title: p.title,
+    url: p.url,
+    tag: `${blogUi(l).title} · ${blogUi(l).categories[p.category]}`,
+  }))),
 ].map((c) => ({ ...c, url: 'vukstojkovic.com' + c.url }));

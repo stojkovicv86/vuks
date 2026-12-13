@@ -58,7 +58,7 @@ a:hover { color: var(--acchov2); }
 .text-ink4 { margin: 0; color: var(--ink4); font-size: 15px; text-wrap: pretty; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: var(--radius); line-height: 1.6; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: var(--radius); line-height: 1.6; transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease, color var(--t-hover) ease; }
 .btn-primary { background: var(--acc); color: var(--onacc); }
 .btn-primary:hover { background: var(--acchov); color: var(--onacc); }
 .btn-secondary { border: 1px solid var(--btnline); color: var(--ink); }
@@ -98,6 +98,11 @@ a:hover { color: var(--acchov2); }
 .cta-actions { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 12px; }
 .reply { display: flex; align-items: center; gap: 9px; margin-top: 20px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ok); }
 .reply::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
+
+/* theme switch: colours change over 200 ms (the class is set for a moment by the toggle in Base.astro) */
+:root.theme-anim, :root.theme-anim *, :root.theme-anim *::before, :root.theme-anim *::after {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, fill .2s ease, stroke .2s ease, text-decoration-color .2s ease !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

@@ -1,0 +1,47 @@
+{
+  "title": "Beleške iz audita",
+  "metaTitle": "Beleške iz audita: blog o tehničkom SEO-u | Vuk Stojković",
+  "metaDescription": "Beleške iz tehničkih SEO audita: crawl i logovi, hreflang i internacionalni SEO, indeksacija i vidljivost u AI odgovorima.",
+  "ogTitle": "Beleške iz audita",
+  "rssTitle": "Beleške iz audita | Vuk Stojković",
+  "home": "Početna",
+  "blog": "Blog",
+  "all": "Sve",
+  "filterLabel": "Filtriraj po kategoriji",
+  "empty": "U ovoj kategoriji još nema beleški.",
+  "categories": {
+    "audits": "Tehnički auditi",
+    "crawl": "Crawl i logovi",
+    "hreflang": "Hreflang i internacionalni SEO",
+    "geo": "GEO i AI vidljivost"
+  },
+  "minutes": "{n} min čitanja",
+  "published": "Objavljeno",
+  "updated": "Ažurirano",
+  "toc": "Na ovoj stranici",
+  "author": {
+    "name": "Vuk Stojković",
+    "role": "Tehnički SEO i GEO, Beograd",
+    "bio": "Četiri godine, tri firme, jedan isti nalaz: ono što blokira vidljivost gotovo nikada nije tekst na stranici.",
+    "more": "O meni",
+    "photoAlt": "Vuk Stojković"
+  },
+  "check": {
+    "title": "Proveri svoj sajt",
+    "open": "Otvori {tool}"
+  },
+  "service": "Povezana usluga",
+  "cta": {
+    "title": "Pošalji mi URL i reci šta te brine.",
+    "text": "Pogledam sajt pre poziva. Ako vidim nešto očigledno, čućeš to u prvih pet minuta bez obzira na to da li radimo zajedno.",
+    "button": "Pošalji email",
+    "reply": "Odgovaram u roku od 24h"
+  },
+  "next": "Sledeća beleška",
+  "previous": "Prethodna beleška",
+  "related": "Povezane beleške",
+  "copy": "Kopiraj",
+  "copied": "Kopirano",
+  "enLabel": "EN",
+  "enNote": "Na engleskom"
+}

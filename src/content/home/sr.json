@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Optimizacija sajtova i tehnički SEO audit | Vuk Stojković",
+    "description": "Tehnički SEO auditi, crawl budget i hreflang za sajtove koji mnogo objavljuju, a malo rangiraju. Besplatan uvodni poziv: samo pošaljite URL."
+  },
+  "ogTitle": "Tehnički SEO audit za sajtove koji objavljuju mnogo, a rangiraju malo",
+  "hero": {
+    "label": "Tehnički SEO i GEO · Beograd, rad na daljinu",
+    "h1": "Tehnički SEO audit za sajtove koji objavljuju mnogo, a rangiraju malo.",
+    "lead": "Pregledam sajt onako kako ga vide Googlebot i AI crawleri, nađem šta koči vidljivost i pretvorim to u tikete koje tvoji developeri mogu da zatvore.",
+    "button": "Pošalji mi URL",
+    "link": "ili zakaži besplatan poziv od 30 minuta",
+    "note": "Besplatno i bez prodajne priče. Ako rešenje problema nije za mene, reći ću ti."
+  },
+  "graph": {
+    "caption": "Sitemap i linkovi ovog sajta, iznova izgrađeni pri svakoj objavi.",
+    "counter": "pregledano {n} / {total}",
+    "label": "Graf stranica ovog sajta i internih linkova među njima: ukupno {total} URL-ova, sa statusom 200: {ok}."
+  },
+  "proof": "Četiri godine tehničkog SEO-a na WordPress sajtovima u iGaming i crypto industriji, 20+ sajtova paralelno, za <a href=\"/sr/iskustvo/\">Nexplay Media, Clickout Media i Finixio</a>.",
+  "five": {
+    "title": "Pet načina na koje sajt tiho gubi vidljivost",
+    "text": "Novi sadržaj izlazi svakoga dana, a saobraćaj i dalje stoji na raskrsnici. Razloga je mnogo: <a href=\"/hreflang-validator/\">nepotpuna hreflang mreža</a> koja pogrešnu verziju sajta šalje na pogrešno tržište, <a href=\"/redirect-map-validator/\">redirect lanci zaostali posle migracije</a>, sporo renderovanje koje botu servira praznu stranicu, duplikati na parametarskim URL-ovima, preporuke koje mesecima stoje u tiketu.",
+    "panel": {
+      "command": "crawl --render=js --depth=3",
+      "live": "LIVE",
+      "rows": [
+        {
+          "icon": "error",
+          "text": "noindex ostao sa staginga",
+          "status": "BLOKIRANO",
+          "tone": "bad"
+        },
+        {
+          "icon": "swap_horiz",
+          "text": "redirect lanac ×4",
+          "status": "GUBI SIGNAL",
+          "tone": "bad"
+        },
+        {
+          "icon": "link_off",
+          "text": "canonical ≠ interni linkovi",
+          "status": "KONFLIKT",
+          "tone": "bad"
+        },
+        {
+          "icon": "check_circle",
+          "text": "sitemap.xml svež",
+          "status": "OK",
+          "tone": "ok"
+        }
+      ]
+    }
+  },
+  "diagnostic": {
+    "title": "Šta se dešava sa tvojim sajtom?",
+    "text": "Izaberi simptom koji najviše liči na tvoj.",
+    "groupLabel": "Simptomi",
+    "checks": "Tri provere",
+    "tool": "Besplatan alat",
+    "toolNote": "interfejs alata je na engleskom",
+    "service": "Povezana usluga",
+    "article": "Članak",
+    "symptoms": [
+      {
+        "id": "indexing",
+        "label": "Nove stranice se indeksiraju nedeljama",
+        "checks": [
+          "Crawl budžet u server logovima",
+          "Novi URL-ovi u sitemapu sa iskrenim lastmod datumom",
+          "Interni linkovi dovode do novih stranica u najviše tri klika"
+        ],
+        "tool": "logs",
+        "toolLabel": "Analiza log fajlova",
+        "service": "Crawl budget i log analiza",
+        "serviceHref": "/sr/usluge/#crawl",
+        "article": null
+      },
+      {
+        "id": "hreflang",
+        "label": "Rangira se pogrešna jezička ili državna verzija",
+        "checks": [
+          "Povratni hreflang linkovi",
+          "Kodovi jezika i regiona (en-GB je ispravan, en-UK se ignoriše)",
+          "Canonical i hreflang pokazuju na isti URL"
+        ],
+        "tool": "hreflang",
+        "toolLabel": "Hreflang validator",
+        "service": "Hreflang i internacionalni SEO",
+        "serviceHref": "/sr/usluge/#hreflang",
+        "article": "hreflang-return-links"
+      },
+      {
+        "id": "migration",
+        "label": "Saobraćaj je pao posle migracije",
+        "checks": [
+          "Redirect lanci, petlje i 404 na starim URL-ovima",
+          "Canonical i interni linkovi koji i dalje vode na stare URL-ove",
+          "Sitemap sadrži samo nove URL-ove sa statusom 200"
+        ],
+        "tool": "redirectMap",
+        "toolLabel": "Validator redirect mape",
+        "service": "SEO QA i migracije",
+        "serviceHref": "/sr/usluge/#qa-migrations",
+        "article": null
+      },
+      {
+        "id": "junk",
+        "label": "Google indeksira smeće: parametre, filtere, tagove",
+        "checks": [
+          "Koje parametarske URL-ove Googlebot obilazi",
+          "robots.txt naspram noindex",
+          "Canonical logika na filtriranim i paginiranim stranicama"
+        ],
+        "tool": "sitemap",
+        "toolLabel": "Analiza XML sitemapa",
+        "service": "Indeksacija i arhitektura sajta",
+        "serviceHref": "/sr/usluge/#indexation",
+        "article": null
+      },
+      {
+        "id": "ai",
+        "label": "Sajt se ne pojavljuje u AI odgovorima",
+        "checks": [
+          "AI crawleri dozvoljeni u robots.txt",
+          "Glavni sadržaj u HTML-u, bez JavaScript-a",
+          "Organization i Person schema"
+        ],
+        "tool": "robots",
+        "toolLabel": "Robots.txt generator",
+        "service": "GEO izveštaj (deo audita)",
+        "serviceHref": "/sr/saradnja/",
+        "article": null
+      },
+      {
+        "id": "ranking",
+        "label": "Stranice su indeksirane, ali ne rangiraju",
+        "checks": [
+          "Namera pretrage",
+          "Stranice na istom sajtu koje se takmiče za isti upit",
+          "Da li je uzrok uopšte tehnički. Ako nije, reći ću ti."
+        ],
+        "tool": null,
+        "toolLabel": null,
+        "service": "Besplatan uvodni poziv od 30 minuta",
+        "serviceHref": "mailto:stojkovicv86@gmail.com?subject=Uvodni%20poziv",
+        "article": null
+      }
+    ]
+  },
+  "six": {
+    "title": "Šest stvari koje popravljam",
+    "all": "Svih šest usluga detaljno",
+    "items": [
+      {
+        "title": "Tehnički auditi",
+        "text": "Screaming Frog, JetOctopus i Lumar. Nalazi rangirani po uticaju, od najvećeg ka najmanjem."
+      },
+      {
+        "title": "Crawl & log analiza",
+        "text": "Šta Googlebot zaista obilazi, koliko često i gde se budžet rasipa. Zaključci dolaze iz server logova."
+      },
+      {
+        "title": "Indeksacija & arhitektura",
+        "text": "Canonical logika, interno linkovanje, redirect čišćenje i kontrola onoga što uopšte sme u indeks."
+      },
+      {
+        "title": "Hreflang & internacionalni SEO",
+        "text": "Postavljanje i validacija hreflang mreža za sajtove na više jezika i tržišta."
+      },
+      {
+        "title": "SEO QA & migracije",
+        "text": "Provera pre i posle deploy-a, verifikacija na stagingu i validacija SEO kritičnih elemenata tokom migracije."
+      },
+      {
+        "title": "Rad sa dev timovima",
+        "text": "Preporuke prevedene u tikete koje developeri mogu da izvrše, sa jasnim kriterijumom kada je zadatak gotov."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Dva načina da radimo zajedno",
+    "text": "Kreni od najmanjeg obima koji odgovara na pitanje. Uvek možemo da proširimo, retko ima smisla krenuti obrnuto.",
+    "cards": [
+      {
+        "kicker": "Jednokratno",
+        "title": "Tehnički audit",
+        "text": "Kompletna slika stanja sajta i prioritizovan plan koji dev tim može da izvrši.",
+        "items": [
+          "Crawl celog sajta (Screaming Frog, JetOctopus)",
+          "Analiza server logova i crawl budžeta",
+          "Indeksacija, canonical i redirect revizija",
+          "Lista zadataka rangirana po uticaju",
+          "GEO izveštaji: vidljivost u AI odgovorima",
+          "Walkthrough poziv sa timom"
+        ],
+        "button": "Zatraži audit"
+      },
+      {
+        "kicker": "Mesečno",
+        "title": "Kontinuirana saradnja",
+        "text": "Audit je početak. Ovo je deo gde se stvari zaista implementiraju i održavaju.",
+        "items": [
+          "Sve iz audita, plus implementacija",
+          "Mesečni crawl i praćenje indeksacije",
+          "Hreflang održavanje i validacija",
+          "SEO QA pre i posle svakog deploy-a",
+          "Tiketi za dev tim i verifikacija na stagingu",
+          "GEO izveštaji: vidljivost u AI odgovorima",
+          "Mesečni izveštaj bez vate"
+        ],
+        "button": "Zakaži poziv"
+      }
+    ],
+    "note": "Obim i rokovi zavise od veličine sajta i broja tržišta. Uvodni poziv je besplatan."
+  },
+  "notes": {
+    "title": "Beleške iz audita",
+    "all": "Sve beleške"
+  },
+  "guides": {
+    "title": "Tri vodiča za one koji rade sami",
+    "text": "Isti procesi koje koristim u radu sa klijentima, zapisani tako da možeš da ih primeniš bez mene. Preuzimaš odmah posle kupovine.",
+    "all": "Pogledaj sve vodiče",
+    "note": "Svi vodiči su dvojezični: engleski i srpski"
+  },
+  "contact": {
+    "title": "Pošalji mi URL i reci šta te brine.",
+    "text": "Pogledam sajt pre poziva. Ako vidim nešto očigledno, čućeš to u prvih pet minuta bez obzira na to da li radimo zajedno.",
+    "button": "Pošalji email",
+    "linkedin": "LinkedIn → vuk-stojkovic",
+    "reply": "Odgovaram u roku od 24h",
+    "photoAlt": "Vuk Stojković, SEO i GEO konsultant"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://vukstojkovic.com/#business",
+      "name": "Vuk Stojković",
+      "url": "https://vukstojkovic.com/sr/",
+      "legalName": "Vuk Stojković PR Veb portali i optimizacija sajtova Beograd",
+      "taxID": "113287770",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "APR registration number (matični broj)",
+        "value": "66713270"
+      },
+      "isicV4": "6312",
+      "foundingDate": "2022-10-03",
+      "telephone": "+381642906197",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jurija Gagarina 259, sprat 13, stan 81",
+        "addressLocality": "Novi Beograd",
+        "addressRegion": "Beograd",
+        "postalCode": "11174",
+        "addressCountry": "RS"
+      },
+      "description": "Tehnički SEO, optimizacija sajtova i TECH SEO auditi: crawl budget, indeksacija, hreflang i log analiza.",
+      "email": "stojkovicv86@gmail.com",
+      "areaServed": {
+        "@type": "Place",
+        "name": "Ceo svet"
+      },
+      "availableLanguage": [
+        {
+          "@type": "Language",
+          "name": "Serbian"
+        },
+        {
+          "@type": "Language",
+          "name": "English"
+        }
+      ],
+      "founder": {
+        "@id": "https://vukstojkovic.com/#vuk"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Planovi saradnje",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tehnički audit",
+              "description": "Kompletna slika stanja sajta i prioritizovan plan koji dev tim može da izvrši."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kontinuirana saradnja",
+              "description": "Mesečni crawl, hreflang održavanje, SEO QA oko deploy-a i implementacija kroz dev tim."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://vukstojkovic.com/#vuk",
+      "name": "Vuk Stojković",
+      "jobTitle": "Technical SEO Executive",
+      "description": "Freelancer specijalizovan za optimizaciju za pretraživače (SEO), generativne odgovore (GEO) i PPC oglašavanje.",
+      "email": "stojkovicv86@gmail.com",
+      "url": "https://vukstojkovic.com/sr/o-meni/",
+      "knowsAbout": [
+        "Tehnički SEO",
+        "Crawl budget",
+        "Indeksacija",
+        "Hreflang",
+        "Log analiza",
+        "WordPress SEO",
+        "Google Search Console",
+        "Google Analytics 4",
+        "PPC oglašavanje"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Filozofski fakultet, Beograd"
+      },
+      "worksFor": {
+        "@id": "https://vukstojkovic.com/#business"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vuk-stojkovic-42416b390/",
+        "https://www.instagram.com/vukstojkovicseo/"
+      ]
+    }
+  ]
+}

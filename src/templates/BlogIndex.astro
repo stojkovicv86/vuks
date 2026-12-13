@@ -1,0 +1,164 @@
+---
+/**
+ * Blog index, /blog/ and /sr/blog/ (brief, section 6): title "Notes from audits", category filter as
+ * text tabs, the latest post featured with a short code snippet instead of a stock image, the rest as rows.
+ * Without JavaScript the tabs are hidden and every post is listed.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../lib/routes';
+import { SITE, type Locale } from '../lib/site';
+import { posts, blogUi, formatDate, CATEGORIES } from '../lib/blog';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = blogUi(locale);
+const list = posts(locale);
+const feat = list[0];
+const blogHref = href('blog', locale);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE}${blogHref}#blog`,
+    name: ui.title,
+    description: ui.metaDescription,
+    url: SITE + blogHref,
+    inLanguage: locale === 'sr' ? 'sr-Latn' : 'en',
+    author: { '@id': `${SITE}/#vuk` },
+    publisher: { '@id': `${SITE}/#business` },
+    blogPost: list.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + p.url, datePublished: p.published, dateModified: p.updated })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui.home, item: SITE + href('home', locale) },
+      { '@type': 'ListItem', position: 2, name: ui.blog, item: SITE + blogHref },
+    ],
+  },
+];
+---
+<Base locale={locale} route="blog" schema={schema}
+  meta={{ title: ui.metaTitle, description: ui.metaDescription, ogImage: locale === 'sr' ? 'sr-blog' : 'blog', ogImageAlt: ui.ogTitle, ogTitle: ui.ogTitle }}
+  preload={['/fonts/archivo-display-v1.woff2']}
+  rss={{ href: `${blogHref}rss.xml`, title: ui.rssTitle }}>
+  <section class="b-hero">
+    <div class="wrap">
+      <nav class="bc" aria-label="Breadcrumb">
+        <ol><li><a href={href('home', locale)}>{ui.home}</a></li><li aria-current="page">{ui.blog}</li></ol>
+      </nav>
+      <h1 class="b-h1">{ui.title}</h1>
+      <div class="b-tabs" role="group" aria-label={ui.filterLabel} data-tabs>
+        <button type="button" class="b-tab" data-cat="all" aria-pressed="true">{ui.all}</button>
+        {CATEGORIES.map((c) => <button type="button" class="b-tab" data-cat={c} aria-pressed="false">{ui.categories[c]}</button>)}
+        <span class="b-ul" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-body sec" data-list>
+    <div class="wrap">
+      {feat && (
+        <article class="b-feat" data-cat={feat.category} data-feat>
+          <div class="b-feat-text">
+            <p class="b-meta"><time datetime={feat.published}>{formatDate(feat.published, locale)}</time><span>{ui.categories[feat.category]}</span><span>{ui.minutes.replace('{n}', String(feat.minutes))}</span></p>
+            <h2 class="b-feat-t"><a href={feat.url}>{feat.title}</a></h2>
+            <p class="b-feat-d">{feat.description}</p>
+          </div>
+          {feat.snippet && <pre class="b-snip" aria-hidden="true"><code>{feat.snippet.trimEnd()}</code></pre>}
+        </article>
+      )}
+      <ul class="b-rows">
+        {list.map((p, i) => (
+          <li data-cat={p.category} data-first={i === 0 ? '' : undefined}>
+            <a class="b-row" href={p.url}>
+              <span class="b-meta"><time datetime={p.published}>{formatDate(p.published, locale)}</time><span>{ui.categories[p.category]}</span></span>
+              <span class="b-row-t">{p.title}</span>
+              <Icon name="arrow_forward" size={20} class="b-arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="b-empty" hidden>{ui.empty}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .b-hero { padding: clamp(32px, 5vw, 64px) var(--gutter) 0; }
+  .bc ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
+  .bc li + li::before { content: "/"; margin-right: 8px; color: var(--line4); }
+  .bc a { color: var(--ink5); transition: color var(--t-hover) ease; }
+  .bc a:hover { color: var(--ink); }
+  .b-h1 { margin: 22px 0 0; font-family: var(--font-display); font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 700; }
+
+  .b-tabs { position: relative; display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--line); }
+  .b-tab { position: relative; padding: 12px 0 14px; border: 0; background: none; color: var(--ink3); font: 500 15px/1.4 var(--font-ui); cursor: pointer; transition: color var(--t-hover) ease; }
+  .b-tab:hover, .b-tab[aria-pressed="true"] { color: var(--ink); }
+  /* the underline slides to the selected tab (transform, 240 ms) */
+  .b-ul { position: absolute; left: 0; bottom: -1px; width: 1px; height: 2px; background: var(--acc); transform-origin: 0 0; transition: transform 240ms var(--ease); opacity: 0; }
+  .b-tabs.is-ready .b-ul { opacity: 1; }
+  :global(:root:not(.js)) .b-tabs { display: none; }
+
+  .b-body { padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(56px, 7vw, 96px); }
+  .b-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
+
+  .b-feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding-bottom: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .b-feat-t { margin: 14px 0 0; font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+  .b-feat-t a { color: var(--ink); transition: color var(--t-hover) ease; }
+  .b-feat-t a:hover { color: var(--acc); }
+  .b-feat-d { margin: 16px 0 0; color: var(--ink3); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+  .b-snip { margin: 0; padding: 20px 22px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--ink2); }
+
+  .b-rows { list-style: none; margin: 0; padding: 0; }
+  .b-rows li { border-bottom: 1px solid var(--line); }
+  .b-row { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); padding: 20px 12px; color: var(--ink); transition: background-color var(--t-hover) ease; }
+  .b-row:hover { background: var(--card); color: var(--ink); }
+  .b-row .b-meta { flex: none; width: 230px; }
+  .b-row-t { flex: 1; min-width: 0; font-size: clamp(17px, 1.6vw, 20px); font-weight: 600; line-height: 1.35; }
+  .b-row :global(.b-arrow) { color: var(--ink5); transition: transform var(--t-hover) ease, color var(--t-hover) ease; }
+  .b-row:hover :global(.b-arrow) { color: var(--acc); transform: translateX(4px); }
+  /* in "All" the latest post is featured above, so its row is not repeated */
+  .b-body:not(.is-filtered) li[data-first] { display: none; }
+  .b-body.is-filtered .b-feat { display: none; }
+  .b-rows li.is-out { display: none; }
+  .b-empty { margin: 24px 0 0; color: var(--ink3); }
+
+  @media (max-width: 860px) {
+    .b-feat { grid-template-columns: minmax(0, 1fr); }
+    .b-row { flex-wrap: wrap; padding: 16px 4px; }
+    .b-row .b-meta { width: 100%; }
+  }
+</style>
+
+<script>
+  const tabs = document.querySelector<HTMLElement>('[data-tabs]');
+  const body = document.querySelector<HTMLElement>('[data-list]');
+  if (tabs && body) {
+    const btns = [...tabs.querySelectorAll<HTMLButtonElement>('.b-tab')];
+    const ul = tabs.querySelector<HTMLElement>('.b-ul')!;
+    const rows = [...body.querySelectorAll<HTMLElement>('.b-rows li')];
+    const empty = body.querySelector<HTMLElement>('.b-empty')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const move = (b: HTMLElement) => { ul.style.transform = `translateX(${b.offsetLeft}px) translateY(${b.offsetTop + b.offsetHeight - tabs.clientHeight}px) scaleX(${b.offsetWidth})`; };
+    const pick = (b: HTMLButtonElement) => {
+      const cat = b.dataset.cat!;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      move(b);
+      body.classList.toggle('is-filtered', cat !== 'all');
+      let shown = 0;
+      rows.forEach((r) => { const out = cat !== 'all' && r.dataset.cat !== cat; r.classList.toggle('is-out', out); if (!out) shown++; });
+      empty.hidden = shown > 0;
+      if (!reduce.matches) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => pick(b)));
+    // place the underline under "All" without animating it
+    ul.style.transition = 'none';
+    move(btns[0]);
+    ul.getBoundingClientRect();
+    ul.style.transition = '';
+    tabs.classList.add('is-ready');
+    new ResizeObserver(() => move(btns.find((b) => b.getAttribute('aria-pressed') === 'true')!)).observe(tabs);
+  }
+</script>

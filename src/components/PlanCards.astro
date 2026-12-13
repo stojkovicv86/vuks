@@ -1,5 +1,5 @@
 ---
-/** The two engagement plans. The only card grid the brief allows. */
+/** The two engagement plans (homepages and Work with me). The only card grid the brief allows. */
 import Button from './Button.astro';
 import Marks from './Marks.astro';
 import { MAILTO } from '../lib/site';
@@ -9,7 +9,7 @@ const { plans } = Astro.props;
 ---
 <div class="plans">
   {plans.map((p, i) => (
-    <div class:list={[i === 1 ? 'card-acc' : 'card', 'hv', 'plan']}>
+    <div class:list={[i === 1 ? 'card-acc' : 'card', 'plan']}>
       <div class="plan-head">
         <div class:list={['mono-label', i === 1 && 'is-acc']}>{p.kicker}</div>
         <h3>{p.title}</h3>
@@ -23,7 +23,9 @@ const { plans } = Astro.props;
 
 <style>
   .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: clamp(32px, 4vw, 52px); align-items: stretch; }
-  .plan { padding: clamp(26px, 3vw, 34px); display: flex; flex-direction: column; gap: 18px; position: relative; }
+  .plan { padding: clamp(26px, 3vw, 34px); display: flex; flex-direction: column; gap: 18px; position: relative; transition: border-color var(--t-hover) ease; }
+  /* brief, section 7: on hover only the border colour changes (#2f2726); no lift, no shadow */
+  .plan:hover { border-color: var(--line3); }
   .plan-head { min-height: 160px; }
   h3 { margin: 12px 0 8px; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
   p { margin: 0; color: var(--ink4); font-size: 15px; text-wrap: pretty; }

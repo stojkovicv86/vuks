@@ -1,0 +1,227 @@
+---
+/**
+ * 3D crawl graph in the homepage hero (brief, section 4).
+ * The data and the static SVG are filled in after the build by src/integrations/crawl-graph.mjs,
+ * from dist/sitemap.xml and the links in the generated HTML. {total} and {ok} are replaced there too.
+ * The box has a fixed height, so it never moves the layout, and a canvas is never the LCP element.
+ */
+interface Props { caption: string; counter: string; label: string }
+const { caption, counter, label } = Astro.props;
+---
+<figure class="cg">
+  <div class="cg-box" role="img" aria-label={label}>
+    <div class="cg-svg" aria-hidden="true"></div>
+    <canvas class="cg-canvas" aria-hidden="true"></canvas>
+  </div>
+  <figcaption class="cg-cap">
+    <span class="cg-count" data-tpl={counter} aria-hidden="true">{counter.replace('{n}', '{total}')}</span>
+    <span class="cg-text">{caption}</span>
+  </figcaption>
+  <script is:inline type="application/json" id="cg-data" set:html="{}"></script>
+</figure>
+
+<style>
+  .cg { margin: 0; min-width: 0; }
+  .cg-box { position: relative; height: 440px; }
+  .cg-svg, .cg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cg-svg :global(svg) { display: block; }
+  /* with JavaScript and motion allowed the canvas replaces the static picture */
+  :global(:root.js) .cg-svg { display: none; }
+  .cg-canvas { display: block; opacity: 0; transition: opacity 400ms ease; touch-action: pan-y; }
+  .cg.is-on .cg-canvas { opacity: 1; }
+  :global(:root:not(.js)) .cg-canvas { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(:root.js) .cg-svg { display: block; }
+    .cg-canvas { display: none; }
+  }
+  .cg-cap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--ink5); }
+  .cg-count { color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .cg-box { height: 300px; }
+  }
+</style>
+
+<script>
+  type Node = { path: string; s: number; x: number; y: number; z: number; sx: number; sy: number; sz: number; k: number; seen: boolean; at: number };
+  type Data = { nodes: [string, number, number, number, number][]; edges: [number, number, number][]; order: number[]; parent: number[]; root: number };
+
+  const HOP = 500, PAUSE = 3000, LABEL = 1400, SPIN = 0.1; // ms per hop, pause at the end, label time, rad/s
+  const fig = document.querySelector<HTMLElement>('.cg');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function boot() {
+    if (!fig || motion.matches) return;
+    let data: Data;
+    try { data = JSON.parse(document.getElementById('cg-data')!.textContent || '{}'); } catch { return; }
+    if (!data.nodes?.length) return;
+    const canvas = fig.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    run(fig, canvas, ctx, data);
+  }
+
+  function run(fig: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, data: Data) {
+    const N: Node[] = data.nodes.map(([path, s, x, y, z]) => ({ path, s, x, y, z, sx: 0, sy: 0, sz: 0, k: 1, seen: false, at: -1e9 }));
+    const root = data.root;
+    const count = fig.querySelector<HTMLElement>('.cg-count')!;
+    const tpl = count.dataset.tpl || '{n}';
+    let W = 0, H = 0, dpr = 1;
+    let C: Record<string, string> = {};
+
+    const readColors = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const v = (n: string) => cs.getPropertyValue(n).trim();
+      C = { ok: v('--ok'), warn: v('--warn'), err: v('--error'), card: v('--card'), line: v('--line4'), acc: v('--acc'), ink: v('--ink2'), bg: v('--bg'), mono: v('--font-mono') };
+    };
+    readColors();
+    new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    };
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+
+    // view: slow spin around the vertical axis, gentle tilt toward the pointer
+    let spin = 0.5, tiltX = 0.3, tiltY = 0, aimX = 0.3, aimY = 0;
+    let hover = -1, px = -1, py = -1;
+    fig.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      aimX = 0.3 + ((py / r.height) - 0.5) * 0.35;
+      aimY = ((px / r.width) - 0.5) * 0.5;
+    });
+    fig.addEventListener('pointerleave', () => { aimX = 0.3; aimY = 0; px = py = -1; hover = -1; });
+
+    // the walk: breadth-first from the homepage, one hop every 500 ms, then a 3 s pause
+    let clock = 0, hop = 1, hopAt = 0, pauseAt = -1, seenCount = 0;
+    const visit = (i: number) => { if (!N[i].seen) { N[i].seen = true; N[i].at = clock; seenCount++; } };
+    const reset = () => {
+      N.forEach((n) => { n.seen = false; n.at = -1e9; });
+      seenCount = 0; visit(root); hop = 1; hopAt = clock; pauseAt = -1;
+    };
+    reset();
+    let shown = -1;
+    const setCount = () => { if (shown !== seenCount) { shown = seenCount; count.textContent = tpl.replace('{n}', String(seenCount)); } };
+
+    const project = () => {
+      const F = Math.min(W * 1.05, H * 2.6), D = 3.1;
+      const ay = spin + tiltY, cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(tiltX), sx = Math.sin(tiltX);
+      for (const n of N) {
+        const x1 = n.x * cy - n.z * sy, z1 = n.x * sy + n.z * cy;
+        const y2 = n.y * cx - z1 * sx, z2 = n.y * sx + z1 * cx;
+        const s = F / (z2 + D);
+        n.sx = W / 2 + x1 * s; n.sy = H / 2 + y2 * s; n.sz = z2; n.k = s / (F / D);
+      }
+    };
+    const color = (s: number) => (s === 200 ? C.ok : s >= 300 && s < 400 ? C.warn : C.err);
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+    const tag = (n: Node, alpha: number, text: string) => {
+      ctx.font = `12px ${C.mono}`;
+      const w = ctx.measureText(text).width + 12;
+      let x = n.sx + 10, y = n.sy - 24;
+      if (x + w > W - 2) x = n.sx - 10 - w;
+      x = Math.max(2, Math.min(x, W - w - 2));
+      if (y < 2) y = n.sy + 10;
+      ctx.globalAlpha = alpha * 0.9; ctx.fillStyle = C.bg; ctx.fillRect(x, y, w, 20);
+      ctx.globalAlpha = alpha; ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, 19);
+      ctx.fillStyle = C.ink; ctx.textBaseline = 'middle'; ctx.fillText(text, x + 6, y + 10.5);
+      ctx.globalAlpha = 1;
+    };
+
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      project();
+      // links
+      ctx.lineWidth = 1; ctx.strokeStyle = C.line;
+      for (const [a, b, t] of data.edges) {
+        const k = (N[a].k + N[b].k) / 2;
+        ctx.globalAlpha = Math.max(0.15, Math.min(1, (t ? 0.95 : 0.55) * (k - 0.55) * 1.6));
+        ctx.beginPath(); ctx.moveTo(N[a].sx, N[a].sy); ctx.lineTo(N[b].sx, N[b].sy); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      // current hop: accent line behind the walking dot
+      let dot: [number, number] | null = null;
+      if (pauseAt < 0 && hop < data.order.length) {
+        const to = N[data.order[hop]], fromI = data.parent[hop], from = N[fromI >= 0 ? fromI : root];
+        const t = ease(Math.min(1, (clock - hopAt) / HOP));
+        dot = [from.sx + (to.sx - from.sx) * t, from.sy + (to.sy - from.sy) * t];
+        ctx.strokeStyle = C.acc; ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.moveTo(from.sx, from.sy); ctx.lineTo(dot[0], dot[1]); ctx.stroke();
+      }
+      // pages, far ones first
+      const order = N.map((_, i) => i).sort((a, b) => N[b].sz - N[a].sz);
+      hover = -1;
+      let best = 14 * 14;
+      for (const i of order) {
+        const n = N[i];
+        const age = clock - n.at;
+        const pop = n.seen && age < 300 ? 1 + 0.5 * (1 - age / 300) : 1;
+        const r = (i === root ? 6 : 4) * n.k * pop;
+        ctx.beginPath(); ctx.arc(n.sx, n.sy, r, 0, Math.PI * 2);
+        if (n.seen) { ctx.fillStyle = color(n.s); ctx.fill(); }
+        else { ctx.fillStyle = C.card; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = C.line; ctx.stroke(); }
+        if (i === root) {
+          ctx.beginPath(); ctx.arc(n.sx, n.sy, r + 4.5 * n.k, 0, Math.PI * 2);
+          ctx.lineWidth = 1.5; ctx.strokeStyle = C.acc; ctx.stroke();
+        }
+        if (px >= 0) { const d = (n.sx - px) ** 2 + (n.sy - py) ** 2; if (d < best) { best = d; hover = i; } }
+      }
+      if (dot) { ctx.beginPath(); ctx.arc(dot[0], dot[1], 3.5, 0, Math.PI * 2); ctx.fillStyle = C.acc; ctx.fill(); }
+      // label of the page just crawled, or of the page under the pointer
+      if (hover >= 0) {
+        const n = N[hover];
+        tag(n, 1, `${n.seen ? n.s : '…'} vukstojkovic.com${n.path}`);
+      } else {
+        let last = -1, lastAt = -1e9;
+        N.forEach((n, i) => { if (n.seen && n.at > lastAt) { lastAt = n.at; last = i; } });
+        const age = clock - lastAt;
+        if (last >= 0 && age < LABEL) tag(N[last], age > LABEL - 400 ? (LABEL - age) / 400 : 1, `${N[last].s} ${N[last].path}`);
+      }
+      canvas.style.cursor = hover >= 0 ? 'default' : '';
+    };
+
+    const step = (dt: number) => {
+      clock += dt;
+      spin += SPIN * dt / 1000;
+      tiltX += (aimX - tiltX) * Math.min(1, dt / 400);
+      tiltY += (aimY - tiltY) * Math.min(1, dt / 400);
+      if (pauseAt >= 0) { if (clock - pauseAt >= PAUSE) reset(); }
+      else if (clock - hopAt >= HOP) {
+        visit(data.order[hop]);
+        hop++; hopAt = clock;
+        if (hop >= data.order.length) pauseAt = clock;
+      }
+      setCount();
+    };
+
+    // runs only while visible on screen and the tab is in front
+    let raf = 0, last = 0, onScreen = false;
+    const frame = (t: number) => {
+      const dt = last ? Math.min(t - last, 50) : 16;
+      last = t;
+      step(dt); draw();
+      raf = requestAnimationFrame(frame);
+    };
+    const sync = () => {
+      const go = onScreen && !document.hidden && !motion.matches;
+      if (go && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+      if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; sync(); }).observe(fig);
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', () => { fig.classList.toggle('is-on', !motion.matches); sync(); });
+    draw();
+    fig.classList.add('is-on'); // fade in over 400 ms
+  }
+
+  // after first paint and after the page has loaded, so the graph never competes with the text
+  const start = () => setTimeout(() => requestAnimationFrame(boot), 0);
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start, { once: true });
+</script>
