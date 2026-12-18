@@ -4,8 +4,8 @@
     "description": "Three practical SEO guides for anyone running a site alone: the Google Starter Pack, a 60-minute tech audit and brand visibility in AI answers."
   },
   "hero": {
-    "crumb": "PRODUCTS",
-    "h1": "Three guides <br><span class=\"accent\">for people doing it themselves</span>",
+    "crumb": "Products",
+    "h1": "Three guides <br>for people doing it themselves",
     "lead": "The same <a href=\"/services/\">processes I use with clients</a>, written so you can apply them without me. No theory, no ten-page introduction. Just the order of moves and the tools that do the job.",
     "badges": [
       {
@@ -113,7 +113,6 @@
     "All guides are bilingual, available in English and Serbian."
   ],
   "inside": {
-    "eyebrow": "Inside the guides",
     "title": "See what you get before you buy",
     "text": "The contents and three sample pages from each guide. Click a page to enlarge it.",
     "blocks": [
@@ -324,7 +323,6 @@
     }
   },
   "cta": {
-    "kicker": "If it still gets stuck",
     "title": "A guide answers “what”. Sometimes the problem is “why specifically here”.",
     "text": "When the checklist surfaces a problem you cannot solve on your own, see what an engagement looks like, from a one-off audit to monthly work with your team.",
     "actions": [

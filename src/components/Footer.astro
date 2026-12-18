@@ -72,11 +72,14 @@ const legal = route === 'privacy'
 
 <style>
   .ft { border-top: 1px solid var(--line); background: var(--bg2); padding: clamp(48px, 6vw, 80px) var(--gutter) 32px; }
-  .ft-cols { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); }
-  .ft-about { flex: 1 1 280px; max-width: 360px; min-width: 0; }
+  /* five columns in one row on desktop (Contact used to wrap to a second row at 1440 px) */
+  .ft-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px) clamp(24px, 3vw, 48px); }
+  .ft-about { max-width: 360px; min-width: 0; }
+  @media (max-width: 1023px) { .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft-about { grid-column: 1 / -1; } }
+  @media (max-width: 599px) { .ft-cols { grid-template-columns: minmax(0, 1fr); } }
   .ft-name { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
   .ft-about p { margin: 16px 0 0; color: var(--ink4); font-size: 15px; text-wrap: pretty; }
-  .ft-col { flex: 1 1 180px; min-width: 0; }
+  .ft-col { min-width: 0; }
   .ft-h { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink5); margin-bottom: 22px; }
   .ft-links { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
   .ft-links a { font-size: 16px; color: var(--ink2); }

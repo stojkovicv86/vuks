@@ -1,4 +1,5 @@
 ---
+/** Breadcrumb on inner pages: same markup and look as the blog's (mono, normal case, no eyebrow look). */
 import { href } from '../lib/routes';
 import type { Locale } from '../lib/site';
 import en from '../content/ui/en.json';
@@ -7,4 +8,6 @@ interface Props { locale: Locale; label: string }
 const { locale, label } = Astro.props;
 const t = locale === 'sr' ? sr : en;
 ---
-<div class="crumb"><a href={href('home', locale)}>{t.home}</a> &nbsp;/&nbsp; {label}</div>
+<nav class="crumb" aria-label={t.crumbLabel}>
+  <ol><li><a href={href('home', locale)}>{t.home}</a></li><li aria-current="page">{label}</li></ol>
+</nav>

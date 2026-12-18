@@ -4,8 +4,8 @@
     "description": "Six technical SEO services: audits, crawl and log analysis, indexation, hreflang, SEO QA, migrations and dev team support. See exactly what you get for each."
   },
   "hero": {
-    "crumb": "SERVICES",
-    "h1": "Six things I fix <br><span class=\"accent\">and exactly what you get</span>",
+    "crumb": "Services",
+    "h1": "Six things I fix <br>and exactly what you get",
     "lead": "Each of these services can be a one-off engagement or part of a monthly retainer. The work is the same, only how long I stay on the project changes.",
     "actions": [
       "Send an email",
@@ -13,8 +13,7 @@
     ]
   },
   "cycle": {
-    "eyebrow": "The cycle",
-    "title": "Technical SEO is a loop, not a straight line, because you always come back to the basics when reading reports",
+    "title": "Technical SEO runs in a loop: after every measurement you go back to diagnostics.",
     "text": "Every service below sits somewhere on this loop. On most sites, five of these six stages work well and one quietly ruins the rest.",
     "nodes": [
       {
@@ -46,7 +45,6 @@
   },
   "items": [
     {
-      "label": "Service 01",
       "title": "Technical SEO audit",
       "problem": "<strong>The problem:</strong> the existing audit is a list of eighty errors in no particular order. The dev team does not know what comes first, so nothing gets done, or the easiest thing does, which changes nothing.",
       "work": "<strong>What I do:</strong> a full-site crawl through Screaming Frog, JetOctopus or Lumar, a review of Search Console data and recent changes, then findings ranked on an <a href=\"/products/\">impact × effort matrix</a> with an explanation of why something waits.",
@@ -59,7 +57,6 @@
       ]
     },
     {
-      "label": "Service 02",
       "title": "Crawl budget and log analysis",
       "problem": "<strong>The problem:</strong> new pages wait weeks to be indexed while Googlebot crawls filters, parameters and pagination. Search Console shows it a month later; the logs show it immediately.",
       "work": "<strong>What I do:</strong> <a href=\"/log-file-analyzer/\">server log analysis</a> to see what Googlebot actually crawls and how often, then I close the leaks: robots rules, parameters, internal linking and <a href=\"/xml-sitemap-analyzer/\">a sitemap that matches the real state of the site</a>.",
@@ -72,7 +69,6 @@
       ]
     },
     {
-      "label": "Service 03",
       "title": "Indexation and site architecture",
       "problem": "<strong>The problem:</strong> canonicals say one thing, internal links another and the sitemap a third. When signals disagree, Google decides for you, usually on the page you never wanted ranking.",
       "work": "<strong>What I do:</strong> a review of canonical logic, <a href=\"/redirect-map-validator/\">clean-up of redirect chains</a>, repair of the internal link structure and control over what is allowed into the index at all, so every signal says the same thing.",
@@ -85,7 +81,6 @@
       ]
     },
     {
-      "label": "Service 04",
       "title": "Hreflang and international SEO",
       "problem": "<strong>The problem:</strong> one-way links, wrong region codes and pages missing from the set. The result is the wrong language version ranking in the wrong market.",
       "work": "<strong>What I do:</strong> setting up and <a href=\"/hreflang-validator/\">validating complete hreflang networks</a> across languages and markets, making sure every version has its pair and that the sets do not fall apart at the next publish.",
@@ -98,7 +93,6 @@
       ]
     },
     {
-      "label": "Service 05",
       "title": "SEO QA and migrations",
       "problem": "<strong>The problem:</strong> a noindex survives from staging, <a href=\"/robots-txt-generator/\">robots.txt gets overwritten</a>, schema disappears after a redesign. Without checks before and after the deploy, it surfaces a month later, through a traffic drop.",
       "work": "<strong>What I do:</strong> a QA cycle around every deploy, staging verification and validation of SEO-critical elements during a migration: redirect mapping, pre-launch checks and monitoring right after.",
@@ -111,7 +105,6 @@
       ]
     },
     {
-      "label": "Service 06",
       "title": "Working with dev teams",
       "problem": "<strong>The problem:</strong> SEO recommendations land in the backlog as vague notes. Developers do not know exactly what to change or how to check it, so tickets sit for months or get closed half-done.",
       "work": "<strong>What I do:</strong> I turn findings into tickets developers can execute: affected URLs, the exact change and acceptance criteria. When needed I join sprint planning, review the work on staging and answer questions while it is in progress.",

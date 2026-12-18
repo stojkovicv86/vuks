@@ -38,15 +38,14 @@
     }
   ],
   "hero": {
-    "crumb": "O MENI",
-    "h1": "Više od 4 godine u <span class=\"accent\">tehničkom SEO-u</span>",
+    "crumb": "O meni",
+    "h1": "Više od 4 godine u tehničkom SEO-u",
     "lead": "Četiri godine, tri firme, jedan isti nalaz: ono što blokira vidljivost gotovo nikada nije tekst na stranici.",
     "actions": [
       "Pošalji email",
       "Preuzmi CV (PDF)"
     ],
     "cv": "/Vuk-Stojkovic-CV-sr.pdf",
-    "badge": "BEOGRAD, RS",
     "photoAlt": "Vuk Stojković, SEO i GEO konsultant"
   },
   "stats": [
@@ -68,7 +67,6 @@
     }
   ],
   "story": {
-    "label": "Priča",
     "note": "Filozofija → knjižara → produkcija → tehnički SEO",
     "title": "Kako sam stigao dovde",
     "paras": [
@@ -98,7 +96,6 @@
     ]
   },
   "career": {
-    "label": "Karijera",
     "note": "Ceo put, najnovije prvo",
     "title": "Karijerni put",
     "rows": [
@@ -154,7 +151,6 @@
     ]
   },
   "business": {
-    "label": "Firma",
     "note": "Zvanični podaci iz Agencije za privredne registre (APR)",
     "title": "Podaci o preduzetniku",
     "rows": [

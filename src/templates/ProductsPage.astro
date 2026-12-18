@@ -64,7 +64,6 @@ const b = c.bundle;
 
   <section id="inside" class="inside-sec">
     <div class="wrap">
-      <div class="eyebrow">{c.inside.eyebrow}</div>
       <h2 class="inside-h2" set:html={c.inside.title} />
       <p class="inside-p rt" set:html={c.inside.text} />
       {c.inside.blocks.map((k) => (
@@ -106,13 +105,12 @@ const b = c.bundle;
     <div class="wrap">
       <div class="card-acc hv stuck">
         <div class="cta-text">
-          <div class="mono-label is-acc kicker12">{c.cta.kicker}</div>
           <h2 set:html={c.cta.title} />
           <p class="rt" set:html={c.cta.text} />
         </div>
         <div class="cta-actions">
           <Button href={href('work', locale)}>{c.cta.actions[0]}</Button>
-          <Button href={MAILTO} variant="secondary">{c.cta.actions[1]}</Button>
+          <a class="textlink" href={MAILTO}>{c.cta.actions[1]}</a>
         </div>
       </div>
     </div>
@@ -158,7 +156,6 @@ const b = c.bundle;
   .bundle-img { flex: 1 1 340px; max-width: 520px; min-width: 0; padding: clamp(24px, 3vw, 30px); }
   .bundle-img img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line2); }
   .bundle-body { flex: 1 1 360px; min-width: 0; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; }
-  .kicker12 { font-size: 12px; }
   .bundle h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
   .bundle-body > p { margin: 0; color: var(--ink3); font-size: 17px; max-width: 46ch; text-wrap: pretty; }
   .brows { display: flex; flex-direction: column; border-top: 1px solid var(--line2); margin: 0; padding: 0; list-style: none; }
@@ -173,7 +170,7 @@ const b = c.bundle;
   .bbuy { align-self: flex-start; padding: 15px 28px; }
   .gnote { font-family: var(--font-mono); font-size: 13px; color: var(--ink5); margin-top: 26px; line-height: 1.7; grid-column: 1 / -1; text-align: center; }
   .inside-sec { padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--line); }
-  .inside-h2 { margin: 24px 0 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+  .inside-h2 { margin: 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
   .inside-p { margin: 20px 0 clamp(32px, 4vw, 48px); color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty; }
   .iblock { scroll-margin-top: 96px; display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); padding: clamp(36px, 4.5vw, 52px) 0; border-top: 1px solid var(--line); }
   .toc { flex: 1 1 340px; min-width: 0; }
@@ -196,7 +193,7 @@ const b = c.bundle;
   .who-c.is-no li { color: var(--ink4); }
   .who-c.is-no :global(.ic) { color: var(--ink5); }
   .stuck { border-radius: 18px; padding: clamp(28px, 4vw, 52px); display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between; }
-  .stuck h2 { margin: 20px 0 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+  .stuck h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
   .stuck p { margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 48ch; text-wrap: pretty; }
   :global(.lb) { position: fixed; inset: 0; z-index: 200; background: rgba(10, 8, 8, .9); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
   :global(.lb img) { max-width: 100%; max-height: 100%; border-radius: 4px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #fff; cursor: pointer; }

@@ -15,39 +15,43 @@ const c = locale === 'sr' ? sr : en;
   <section class="hero-sec">
     <div class="wrap">
       <Crumb locale={locale} label={c.hero.crumb} />
-      <h1 class="page-h1" style="--h1-size: clamp(38px, 6vw, 72px); --h1-lh: 1.02" set:html={c.hero.h1} />
+      <h1 class="page-h1" style="--h1-size: clamp(40px, 5.2vw, 64px); --h1-lh: 1.04; max-width: 20ch; text-wrap: balance" set:html={c.hero.h1} />
       <p class="lead rt" style="--lead-w: 52ch" set:html={c.hero.lead} />
     </div>
   </section>
 
   <section class="jobs-sec">
-    <div class="wrap jobs">
-      {c.jobs.map((j) => (
-        <article class="job">
-          <div class="job-in">
+    <div class="wrap">
+      {c.jobs.map((j) => {
+        // "Technical SEO Executive · 2026–present": the years go first in the left column, as in a CV
+        const parts = j.role.split(' · ');
+        const years = parts.length > 1 ? parts.pop() : '';
+        return (
+          <article class="job">
+            <div class="job-meta">
+              {years && <div class="job-years">{years}</div>}
+              <div class="job-co">{j.company}</div>
+              <div class="job-role">{parts.join(' · ')}</div>
+            </div>
             <div class="job-main">
               <h2>{j.title}</h2>
-              <div class="job-co">{j.company}</div>
-              <div class="job-role">{j.role}</div>
               {j.paras.map((p) => <p class="rt" set:html={p} />)}
               <ul class="tags">{j.tags.map((t) => <li>{t}</li>)}</ul>
+              <dl class="facts">
+                {j.facts.map((f) => <div><dt>{f.title}</dt><dd class="rt" set:html={f.text} /></div>)}
+              </dl>
             </div>
-            <div class="job-side">
-              {j.facts.map((f) => <div><div class="fact-t">{f.title}</div><p class="rt" set:html={f.text} /></div>)}
-            </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </section>
 
   <section class="sec p96 bt bg2">
-    <div class="wrap split">
-      <div class="split-side">
-        <h2 class="side-label">{c.tools.label}</h2>
-        <p class="side-note">{c.tools.note}</p>
-      </div>
-      <div class="split-main tool-groups">
+    <div class="wrap">
+      <h2 class="h2-lg">{c.tools.label}</h2>
+      <p class="sec-lead">{c.tools.note}</p>
+      <div class="tool-groups">
         {c.tools.groups.map((g) => (
           <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>
         ))}
@@ -63,30 +67,34 @@ const c = locale === 'sr' ? sr : en;
       </div>
       <div class="cta-actions">
         <Button href={MAILTO}>{c.cta.actions[0]}</Button>
-        <Button href={href('work', locale)} variant="secondary">{c.cta.actions[1]}</Button>
+        <a class="textlink" href={href('work', locale)}>{c.cta.actions[1]}</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .jobs-sec { padding: clamp(40px, 5vw, 64px) var(--gutter) clamp(56px, 7vw, 96px); }
-  .jobs { display: flex; flex-direction: column; gap: 20px; }
-  .job { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: clamp(26px, 3.4vw, 44px); }
-  .job-in { display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); }
-  .job-main { flex: 2 1 420px; min-width: 0; }
-  .job-main h2 { margin: 0 0 18px; font-size: clamp(21px, 2.2vw, 26px); font-weight: 700; letter-spacing: -0.02em; }
-  .job-co { font-size: 19px; font-weight: 600; color: var(--ink); }
-  .job-role { font-family: var(--font-mono); font-size: 13px; color: var(--ink5); margin-top: 6px; }
-  .job-main p { margin: 16px 0 0; color: var(--ink2); text-wrap: pretty; }
-  .job-role + p { margin-top: 22px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
-  .tags li { border: 1px solid var(--line2); border-radius: 999px; padding: 7px 14px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--ink2); transition: color .18s ease, border-color .18s ease, background .18s ease; }
-  .tags li:hover { color: var(--ink); border-color: var(--acc); background: var(--acctint); }
-  .job-side { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding-left: 22px; border-left: 1px solid var(--line2); }
-  .fact-t { font-size: 17px; font-weight: 700; color: var(--acc); letter-spacing: -0.01em; }
-  .job-side p { margin: 8px 0 0; color: var(--ink4); font-size: 15px; text-wrap: pretty; }
-  .tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+  /* jobs: no cards; years, company and role on the left like a CV, the story on the right */
+  .jobs-sec { padding: clamp(8px, 2vw, 24px) var(--gutter) clamp(56px, 7vw, 96px); }
+  .job { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 72px); padding: clamp(40px, 5vw, 60px) 0; border-top: 1px solid var(--line); }
+  .job:first-child { border-top: 0; }
+  .job-years { font-family: var(--font-mono); font-size: 13px; color: var(--ink3); }
+  .job-co { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  .job-role { margin-top: 6px; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: var(--ink5); }
+  .job-main { min-width: 0; max-width: 72ch; }
+  .job-main h2 { margin: 0 0 18px; font-size: clamp(21px, 2.2vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+  .job-main > p { margin: 16px 0 0; color: var(--ink2); text-wrap: pretty; }
+  .job-main h2 + p { margin-top: 0; }
+  /* tags: a plain mono line, not pills */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 24px 0 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: var(--ink5); }
+  /* the three facts in the text colour, under a thin line */
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 3vw, 40px); margin: 28px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .facts dt { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .facts dd { margin: 6px 0 0; color: var(--ink4); font-size: 15px; text-wrap: pretty; }
+  @media (max-width: 899px) { .job { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+
+  .tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 24px; margin-top: clamp(28px, 3.5vw, 40px); }
   .tool-groups h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
   .tool-groups ul { display: flex; flex-direction: column; gap: 8px; color: var(--ink4); font-size: 15px; margin: 0; padding: 0; list-style: none; }
 </style>

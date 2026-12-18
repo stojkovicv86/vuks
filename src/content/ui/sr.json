@@ -45,6 +45,7 @@
     "place": "Beograd, Srbija · CET/CEST",
     "rights": "Vuk Stojković. Sva prava zadržana.",
     "home": "Početna",
+  "crumbLabel": "Putanja",
     "privacy": "Politika privatnosti",
     "terms": "Uslovi korišćenja",
     "cookies": "Podešavanja kolačića"
@@ -56,5 +57,6 @@
     "accept": "Prihvatam",
     "reject": "Samo neophodni"
   },
-  "home": "POČETNA"
+  "home": "Početna",
+  "crumbLabel": "Putanja"
 }

@@ -45,6 +45,7 @@
     "place": "Belgrade, Serbia · CET/CEST",
     "rights": "Vuk Stojković. All rights reserved.",
     "home": "Home",
+  "crumbLabel": "Breadcrumb",
     "privacy": "Privacy policy",
     "terms": "Terms",
     "cookies": "Cookie settings"
@@ -56,5 +57,6 @@
     "accept": "Accept",
     "reject": "Necessary only"
   },
-  "home": "HOME"
+  "home": "Home",
+  "crumbLabel": "Breadcrumb"
 }

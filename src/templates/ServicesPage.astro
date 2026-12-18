@@ -21,30 +21,25 @@ const c = locale === 'sr' ? sr : en;
       <p class="lead rt" set:html={c.hero.lead} />
       <div class="actions">
         <Button href={MAILTO}>{c.hero.actions[0]}</Button>
-        <Button href={href('work', locale)} variant="secondary">{c.hero.actions[1]}</Button>
+        <a class="textlink" href={href('work', locale)}>{c.hero.actions[1]}</a>
       </div>
     </div>
   </section>
 
   <section class="sec p96 bb">
     <div class="wrap">
-      <div class="eyebrow">{c.cycle.eyebrow}</div>
       <h2 class="cyc-h2" set:html={c.cycle.title} />
       <p class="sec-lead rt" style="--sub-w: 54ch" set:html={c.cycle.text} />
-      <div class="cyc-card">
-        <div class="cyc">
-          <div class="cycring"></div>
-          <div class="cycspin"><span class="cycdot"></span></div>
-          {c.cycle.nodes.map((n, i) => (
-            <div class="cycnode" style={`--i: ${i}`}>
-              <span class="cycmark"><span class="cycin"></span></span>
-              <div class="cyc-t">{n.title}</div>
-              <div class="cyc-n">{n.note}</div>
-            </div>
-          ))}
-          <div class="cyccenter"><div set:html={c.cycle.center} /></div>
-        </div>
-      </div>
+      <ol class="loop">
+        {c.cycle.nodes.map((n, i) => (
+          <li>
+            <span class="loop-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="loop-t">{n.title}</span>
+            <span class="loop-d">{n.note}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="loop-back"><Icon name="arrow_upward" size={16} /><span>{c.cycle.center.replace(/<br\s*\/?>/g, ' ')}</span></p>
     </div>
   </section>
 
@@ -53,13 +48,12 @@ const c = locale === 'sr' ? sr : en;
       {c.items.map((s, i) => (
         <div class="svc anchor" id={SERVICE_IDS[i]}>
           <div class="svc-main">
-            <div class="svc-label">{s.label}</div>
-            <h2 class="svc-h2">{s.title}</h2>
+            <div class="svc-head"><span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h2 class="svc-h2">{s.title}</h2></div>
             <p class="rt" set:html={s.problem} />
             <p class="rt" set:html={s.work} />
           </div>
           <div class="svc-side">
-            <div class="svc-get">{s.getsLabel}</div>
+            <h3 class="svc-get">{s.getsLabel}</h3>
             <ul class="ticks">{s.gets.map((g) => <li><Icon name="check" /><span>{g}</span></li>)}</ul>
           </div>
         </div>
@@ -75,31 +69,38 @@ const c = locale === 'sr' ? sr : en;
       </div>
       <div class="cta-actions">
         <Button href={MAILTO}>{c.cta.actions[0]}</Button>
-        <Button href={href('experience', locale)} variant="secondary">{c.cta.actions[1]}</Button>
+        <a class="textlink" href={href('experience', locale)}>{c.cta.actions[1]}</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .cyc-h2 { margin: 24px 0 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
-  .cyc-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 36px); margin-top: clamp(32px, 4vw, 48px); }
-  .cyc { position: relative; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; --r: 162px; }
-  .cycring { position: absolute; inset: 0; border: 1px dashed var(--line3); border-radius: 50%; }
-  .cycspin { position: absolute; inset: 0; animation: cycspin 22s linear infinite; }
-  .cycdot { position: absolute; left: 50%; top: 0; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 5px var(--acctint); }
-  .cycnode { position: absolute; left: 50%; top: 50%; width: 136px; margin: -30px 0 0 -68px; text-align: center; --d: calc((6 - var(--i)) * -22s / 6); transform: rotate(calc(var(--i) * 60deg)) translateY(calc(-1 * var(--r))) rotate(calc(var(--i) * -60deg)); }
-  .cycmark { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line4); animation: cycpass 22s linear infinite; animation-delay: var(--d); }
-  .cycin { width: 7px; height: 7px; border-radius: 50%; background: var(--ink5); animation: cycpassin 22s linear infinite; animation-delay: var(--d); }
-  .cyc-t { margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.25; }
-  .cyc-n { margin-top: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink5); }
-  .cyccenter { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 160px; text-align: center; }
-  .cyccenter div { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink5); line-height: 1.6; }
-  @keyframes cycspin { to { transform: rotate(360deg); } }
-  @keyframes cycpass { 0%, 8% { border-color: var(--acc); box-shadow: 0 0 0 5px var(--acctint); transform: scale(1.28); } 24%, 100% { border-color: var(--line4); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); transform: scale(1); } }
-  @keyframes cycpassin { 0%, 8% { background: var(--acc); } 24%, 100% { background: var(--ink5); } }
-  @media (prefers-reduced-motion: reduce) { .cycspin, .cycmark, .cycin { animation: none; } }
-  @media (max-width: 560px) { .cyc { --r: 112px; } .cycnode { width: 104px; margin-left: -52px; } }
+  .cyc-h2 { margin: 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
+  .hero-sec .actions { align-items: center; column-gap: 24px; }
+
+  /* the loop as a still line: six stages left to right, a bracket back to the first (no animation) */
+  .loop { position: relative; list-style: none; margin: clamp(36px, 4.5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* the line runs from the first stage to the last, not past it */
+  .loop::before { content: ""; position: absolute; top: 0; left: 4px; width: calc(100% * 5 / 6); height: 1px; background: var(--line3); }
+  .loop li { position: relative; padding: 24px 16px 0 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .loop li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line4); }
+  .loop li:first-child::before { border-color: var(--acc); background: var(--acc); }
+  .loop-num { font-family: var(--font-mono); font-size: 13px; color: var(--ink5); }
+  .loop-t { font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+  .loop-d { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--ink5); }
+  .loop-back { position: relative; margin: 22px 0 0 4px; width: calc(100% * 5 / 6); height: 30px; border: 1px solid var(--line3); border-top: 0; border-radius: 0 0 10px 10px; }
+  .loop-back :global(.ic) { position: absolute; left: -8px; top: -12px; color: var(--acc); background: var(--bg); }
+  .loop-back span { position: absolute; left: 28px; bottom: -0.8em; padding: 0 10px; background: var(--bg); font-family: var(--font-mono); font-size: 13px; color: var(--ink3); white-space: nowrap; }
+  @media (max-width: 999px) {
+    .loop { grid-template-columns: minmax(0, 1fr); border-left: 1px solid var(--line3); margin-left: 4px; }
+    .loop::before { content: none; }
+    .loop li { padding: 0 0 26px 26px; }
+    .loop li::before { top: 4px; left: -5px; }
+    .loop-back { width: auto; height: auto; border: 0; margin: 0; display: flex; align-items: center; gap: 12px; }
+    .loop-back :global(.ic) { position: static; }
+    .loop-back span { position: static; padding: 0; white-space: normal; }
+  }
 
   .svc-sec { padding: clamp(48px, 6vw, 88px) var(--gutter); }
   .svc-list { display: flex; flex-direction: column; }
@@ -108,8 +109,9 @@ const c = locale === 'sr' ? sr : en;
   .svc-main { flex: 1 1 420px; min-width: 0; }
   .svc-main p { margin: 0; color: var(--ink2); text-wrap: pretty; }
   .svc-main p + p { margin-top: 16px; }
-  .svc-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acc); }
-  .svc-h2 { margin: 16px 0 18px; font-size: clamp(21px, 2.2vw, 27px); font-weight: 700; letter-spacing: -0.02em; }
+  .svc-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+  .svc-num { flex: none; font-family: var(--font-mono); font-size: 15px; color: var(--acc); }
+  .svc-h2 { margin: 0; font-size: clamp(21px, 2.2vw, 27px); font-weight: 700; letter-spacing: -0.02em; }
   .svc-side { flex: 1 1 320px; min-width: 0; }
-  .svc-get { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink5); margin-bottom: 20px; }
+  .svc-get { margin: 6px 0 18px; font-size: 16px; font-weight: 600; color: var(--ink); }
 </style>

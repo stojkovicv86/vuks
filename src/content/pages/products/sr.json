@@ -4,8 +4,8 @@
     "description": "Tri praktična SEO vodiča za one koji sami vode sajt: Google Starter Pack, tehnički audit za 60 minuta i vidljivost brenda u AI odgovorima."
   },
   "hero": {
-    "crumb": "PROIZVODI",
-    "h1": "Tri vodiča <br><span class=\"accent\">za one koji rade sami</span>",
+    "crumb": "Proizvodi",
+    "h1": "Tri vodiča <br>za one koji rade sami",
     "lead": "Isti <a href=\"/sr/usluge/\">procesi koje koristim u radu sa klijentima</a>, zapisani tako da ih možeš primeniti bez mene. Bez teorije, bez uvoda od deset strana, redosled poteza i alati kojima se to radi.",
     "badges": [
       {
@@ -113,7 +113,6 @@
     "Svi vodiči su dvojezični, dostupni na engleskom i srpskom."
   ],
   "inside": {
-    "eyebrow": "Šta je unutra",
     "title": "Pogledaj šta dobijaš pre kupovine",
     "text": "Sadržaj i tri stranice iz svakog vodiča. Klikni na stranicu da je uvećaš.",
     "blocks": [
@@ -324,7 +323,6 @@
     }
   },
   "cta": {
-    "kicker": "Ako ipak zapne",
     "title": "Vodič odgovara na „šta“. Ponekad je problem u „zašto baš kod nas“.",
     "text": "Kada checklista pokaže problem koji ne umeš samostalno da rešiš, pogledaj kako izgleda saradnja - od jednokratnog audita do mesečnog rada sa tvojim timom.",
     "actions": [

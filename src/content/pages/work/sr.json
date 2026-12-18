@@ -61,13 +61,12 @@
     }
   ],
   "hero": {
-    "crumb": "SARADNJA",
-    "h1": "Dva puta do mene, <br><span class=\"accent\">dva načina da radimo</span>",
-    "lead": "Možeš me zaposliti kao deo internog tima ili angažovati kao spoljnog konsultanta. Posao je isti razlikuje se obim, trajanje i to ko nosi odgovornost za implementaciju."
+    "crumb": "Saradnja",
+    "h1": "Dva puta do mene, <br>dva načina da radimo",
+    "lead": "Možeš me zaposliti kao deo internog tima ili angažovati kao spoljnog konsultanta. Posao je isti, razlikuje se obim, trajanje i to ko nosi odgovornost za implementaciju."
   },
   "paths": [
     {
-      "icon": "badge",
       "title": "Želiš da me zaposliš",
       "text": "Otvoren za Technical SEO Specialist pozicije, remote ili Beograd. Ulazim u interni tim, preuzimam tehnički deo portfolija i radim direktno sa dev i content timovima.",
       "items": [
@@ -81,7 +80,6 @@
       ]
     },
     {
-      "icon": "handshake",
       "title": "Treba ti konsultant",
       "text": "Jednokratni audit ili mesečna saradnja. Krećemo od najmanjeg obima koji odgovara na pitanje koje te muči, proširiti se uvek može.",
       "items": [
@@ -96,7 +94,6 @@
     }
   ],
   "plans": {
-    "eyebrow": "Planovi",
     "title": "Dva načina da radimo zajedno",
     "text": "Obim i rokovi zavise od veličine sajta i broja tržišta. Tačnu ponudu dobijaš posle uvodnog poziva.",
     "cards": [
@@ -132,47 +129,40 @@
     ]
   },
   "steps": {
-    "label": "Kako teče",
     "note": "Isti redosled bez obzira na plan, menja se samo gde se staje",
     "title": "Od prvog mejla do predaje, sa uvidom u problem već prve nedelje",
     "items": [
       {
-        "icon": "mail",
         "time": "24h",
         "num": "01",
         "title": "Mejl sa URL-om i problemom",
         "text": "Dovoljna je adresa sajta i rečenica o tome šta te brine. Pogledam sajt pre nego što se čujemo."
       },
       {
-        "icon": "call",
         "time": "30 min",
         "num": "02",
         "title": "Uvodni poziv",
         "text": "Trideset minuta, besplatno i bez prodaje. Kažem šta sam već video i da li sam prava osoba za taj problem."
       },
       {
-        "icon": "assignment",
         "time": "2–3 dana",
         "num": "03",
         "title": "Ponuda sa jasnim obimom",
         "text": "Šta ulazi, šta ne ulazi, koliko traje i šta mi treba od tebe: pristupi, kontakt u dev timu i logovi."
       },
       {
-        "icon": "troubleshoot",
         "time": "1. nedelja",
         "num": "04",
         "title": "Dijagnostika i nalaz",
         "text": "Crawl, logovi, Search Console i poslednji deploy-evi. Šta zaista blokira vidljivost, rangirano po uticaju, sa konkretnim zadacima."
       },
       {
-        "icon": "build",
         "time": "po planu",
         "num": "05",
         "title": "Implementacija",
         "text": "Tiketi kroz tvoj sistem, staging provere i verifikacija da je svaka izmena zaista otišla u produkciju."
       },
       {
-        "icon": "event_repeat",
         "time": "+30 dana",
         "num": "06",
         "title": "Predaja i provera posle 30 dana",

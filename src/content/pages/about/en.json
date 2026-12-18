@@ -38,15 +38,14 @@
     }
   ],
   "hero": {
-    "crumb": "ABOUT ME",
-    "h1": "More than four years in <span class=\"accent\">technical SEO</span>",
+    "crumb": "About me",
+    "h1": "More than four years in technical SEO",
     "lead": "Four years, three companies, one recurring finding: what blocks visibility is almost never the text on the page.",
     "actions": [
       "Send an email",
       "Download CV (PDF)"
     ],
     "cv": "/Vuk-Stojkovic-CV.pdf",
-    "badge": "BELGRADE, RS",
     "photoAlt": "Vuk Stojković, SEO and GEO consultant"
   },
   "stats": [
@@ -68,7 +67,6 @@
     }
   ],
   "story": {
-    "label": "The story",
     "note": "Philosophy → bookshop → production → technical SEO",
     "title": "How I got here",
     "paras": [
@@ -98,7 +96,6 @@
     ]
   },
   "career": {
-    "label": "Career",
     "note": "The whole path, most recent first",
     "title": "Career path",
     "rows": [
@@ -154,7 +151,6 @@
     ]
   },
   "business": {
-    "label": "Company",
     "note": "Official data from the Serbian Business Registers Agency (APR)",
     "title": "Business details",
     "rows": [

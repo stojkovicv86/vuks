@@ -27,18 +27,17 @@ a:hover { color: var(--acchov2); }
 
 /* page hero */
 .hero-sec { padding: clamp(44px, 5.5vw, 76px) var(--gutter) clamp(44px, 5.5vw, 72px); border-bottom: 1px solid var(--line); }
-.crumb { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink5); }
-.crumb a { color: var(--ink5); }
+/* breadcrumb: same look as the blog's (mono, normal case) */
+.crumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
+.crumb li + li::before { content: "/"; margin-right: 8px; color: var(--line4); }
+.crumb a { color: var(--ink5); transition: color var(--t-hover) ease; }
 .crumb a:hover { color: var(--ink); }
-.page-h1 { margin: 26px 0 0; font-size: var(--h1-size, clamp(36px, 5.6vw, 68px)); line-height: var(--h1-lh, 1.03); letter-spacing: -0.035em; font-weight: 700; }
-.page-h1 .accent { color: var(--acc); }
+.page-h1 { margin: 26px 0 0; font-size: var(--h1-size, clamp(42px, 5.6vw, 68px)); line-height: var(--h1-lh, 1.03); letter-spacing: -0.035em; font-weight: 700; }
 .lead { margin: 24px 0 0; color: var(--ink3); font-size: clamp(17px, 1.5vw, 20px); max-width: var(--lead-w, 54ch); text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
 /* section headings */
-.eyebrow { display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--ink5); }
-.eyebrow::before { content: ""; width: 30px; height: 1px; background: var(--acc); flex: none; }
-.h2-xl { margin: 24px 0 0; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
+.h2-xl { margin: 0; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
 .h2-lg { margin: 0; font-size: clamp(28px, 3.8vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
 .sec-lead { margin: 20px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: var(--sub-w, 52ch); text-wrap: pretty; }
 .mono-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink5); }
@@ -69,12 +68,15 @@ a:hover { color: var(--acchov2); }
 .btn-text.btn-sm { padding: 13px 4px; }
 .btn-block { margin-top: auto; justify-content: center; text-align: center; font-size: 15px; padding: 14px 20px; }
 .btn .ic { font-size: 19px; }
+/* the secondary action next to a primary button: a text link, as on the homepages */
+.textlink { color: var(--ink2); font-weight: 600; font-size: 16px; text-decoration: underline; text-decoration-color: var(--line4); text-underline-offset: 4px; transition: color var(--t-hover) ease, text-decoration-color var(--t-hover) ease; }
+.textlink:hover { color: var(--ink); text-decoration-color: var(--acc); }
 
 /* cards */
-.card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); transition: background .18s ease, border-color .18s ease, transform .18s ease; }
-.card-acc { border: 1px solid var(--accline); border-radius: 16px; background: var(--cardacc); transition: border-color .18s ease, transform .18s ease; }
-.card.hv:hover { background: var(--cardacc); border-color: var(--acc); transform: translateY(-3px); }
-.card-acc.hv:hover { border-color: var(--acc); transform: translateY(-3px); }
+/* brief, section 7: on hover only the border colour changes (#2f2726); no lift, no shadow */
+.card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); transition: border-color var(--t-hover) ease; }
+.card-acc { border: 1px solid var(--accline); border-radius: 16px; background: var(--cardacc); transition: border-color var(--t-hover) ease; }
+.card.hv:hover, .card-acc.hv:hover { border-color: var(--line3); }
 
 /* lists: check marks and numbers instead of dashes */
 .marks { display: flex; flex-direction: column; gap: 11px; margin: 0; padding: 0; list-style: none; }
@@ -87,6 +89,19 @@ a:hover { color: var(--acchov2); }
 .ticks > li { display: flex; gap: 12px; color: var(--ink2); font-size: 16px; }
 .ticks .ic { color: var(--acc); flex: 0 0 auto; font-size: 20px; }
 
+/* timeline (Work with me steps, About career): a label left of the line, one marker per item, the line ends at the last item */
+.tl { list-style: none; margin: clamp(36px, 4.5vw, 52px) 0 0; padding: 0 0 0 150px; }
+.tl > li { position: relative; padding: 0 0 34px 34px; border-left: 1px solid var(--line3); max-width: calc(64ch + 34px); }
+.tl > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.tl > li::before { content: ""; position: absolute; top: var(--tl-dot, 6px); left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line4); }
+.tl > li:first-child::before { border-color: var(--acc); background: var(--acc); }
+.tl-time { position: absolute; left: -150px; top: var(--tl-time, 0px); width: 120px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; white-space: nowrap; color: var(--ink3); }
+@media (max-width: 719px) {
+  .tl { padding-left: 4px; }
+  .tl > li { padding-left: 26px; }
+  .tl-time { position: static; width: auto; }
+}
+
 /* icons (inline SVG, sized by font-size like the old icon font) */
 .ic { width: 1em; height: 1em; font-size: 21px; flex: none; display: inline-block; fill: currentColor; vertical-align: -0.125em; }
 
@@ -95,7 +110,7 @@ a:hover { color: var(--acchov2); }
 .cta-text { flex: 1 1 380px; min-width: 0; }
 .cta-h2 { margin: 0; font-size: clamp(28px, 3.8vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
 .cta-p { margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: var(--cta-w, 46ch); text-wrap: pretty; }
-.cta-actions { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 12px; }
+.cta-actions { flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .reply { display: flex; align-items: center; gap: 9px; margin-top: 20px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ok); }
 .reply::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
 

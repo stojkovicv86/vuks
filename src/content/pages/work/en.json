@@ -61,13 +61,12 @@
     }
   ],
   "hero": {
-    "crumb": "WORK WITH ME",
-    "h1": "Two ways to reach me, <br><span class=\"accent\">two ways to work</span>",
+    "crumb": "Work with me",
+    "h1": "Two ways to reach me, <br>two ways to work",
     "lead": "You can hire me into an in-house team or engage me as an external consultant. The work is the same; what differs is scope, duration and who carries responsibility for implementation."
   },
   "paths": [
     {
-      "icon": "badge",
       "title": "You want to hire me",
       "text": "Open to Technical SEO Specialist roles, remote or Belgrade. I join the in-house team, take over the technical side of the portfolio and work directly with dev and content teams.",
       "items": [
@@ -81,7 +80,6 @@
       ]
     },
     {
-      "icon": "handshake",
       "title": "You need a consultant",
       "text": "A one-off audit or a monthly engagement. We start with the smallest scope that answers the question bothering you; expanding is always possible.",
       "items": [
@@ -96,7 +94,6 @@
     }
   ],
   "plans": {
-    "eyebrow": "Plans",
     "title": "Two ways to work together",
     "text": "Scope and timing depend on site size and number of markets. You get an exact quote after the intro call.",
     "cards": [
@@ -132,47 +129,40 @@
     ]
   },
   "steps": {
-    "label": "How it runs",
     "note": "The same order whatever the plan; only the stopping point changes",
     "title": "From the first email to handover, with insight into the problem in the first week",
     "items": [
       {
-        "icon": "mail",
         "time": "24h",
         "num": "01",
         "title": "An email with the URL and the problem",
         "text": "The site address and one sentence about what worries you is enough. I look at the site before we speak."
       },
       {
-        "icon": "call",
         "time": "30 min",
         "num": "02",
         "title": "Intro call",
         "text": "Thirty minutes, free and with no pitch. I tell you what I have already seen and whether I am the right person for the problem."
       },
       {
-        "icon": "assignment",
         "time": "2–3 days",
         "num": "03",
         "title": "A proposal with a clear scope",
         "text": "What is included, what is not, how long it takes and what I need from you: access, a contact in the dev team and logs."
       },
       {
-        "icon": "troubleshoot",
         "time": "week 1",
         "num": "04",
         "title": "Diagnostics and findings",
         "text": "Crawl, logs, Search Console and recent deploys. What is actually blocking visibility, ranked by impact, with concrete tasks."
       },
       {
-        "icon": "build",
         "time": "per plan",
         "num": "05",
         "title": "Implementation",
         "text": "Tickets through your system, staging checks and verification that each change really reached production."
       },
       {
-        "icon": "event_repeat",
         "time": "+30 days",
         "num": "06",
         "title": "Handover and a 30-day check-in",
