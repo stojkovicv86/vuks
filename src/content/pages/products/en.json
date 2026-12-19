@@ -9,15 +9,12 @@
     "lead": "The same <a href=\"/services/\">processes I use with clients</a>, written so you can apply them without me. No theory, no ten-page introduction. Just the order of moves and the tools that do the job.",
     "badges": [
       {
-        "icon": "download",
         "text": "Instant download"
       },
       {
-        "icon": "all_inclusive",
         "text": "Lifetime access and updates"
       },
       {
-        "icon": "checklist",
         "text": "Practical, with checklists"
       }
     ]

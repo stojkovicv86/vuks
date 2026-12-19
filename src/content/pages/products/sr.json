@@ -9,15 +9,12 @@
     "lead": "Isti <a href=\"/sr/usluge/\">procesi koje koristim u radu sa klijentima</a>, zapisani tako da ih možeš primeniti bez mene. Bez teorije, bez uvoda od deset strana, redosled poteza i alati kojima se to radi.",
     "badges": [
       {
-        "icon": "download",
         "text": "Trenutno preuzimanje"
       },
       {
-        "icon": "all_inclusive",
         "text": "Trajni pristup i izmene"
       },
       {
-        "icon": "checklist",
         "text": "Praktično, sa checklistama"
       }
     ]
