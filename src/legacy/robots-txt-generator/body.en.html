@@ -1,15 +1,9 @@
 <section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
 <div class="rb-wrap">
-<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">Robots.txt generator</span></nav>
-<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  Crawling  ·  AI search</div>
-<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Robots.txt generator <span style="color: var(--acc, var(--acc-theme))">for AI crawlers</span></h1>
+<nav class="crumb" aria-label="Breadcrumb" style="margin-bottom: 26px"><ol><li><a href="/">Home</a></li><li aria-current="page">Robots.txt generator</li></ol></nav>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Robots.txt generator for AI crawlers</h1>
 <p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Decide who gets to read your site: Google, ChatGPT, Claude, Gemini, Perplexity and a dozen other AI crawlers. Build a clean robots.txt in a couple of minutes, or paste the one you have and see, bot by bot, whether you are quietly blocking AI search.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>16 AI crawlers</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Checker for existing files</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Google's matching rules</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Runs in your browser</span>
-</div>
+<ul class="mono-row" style="margin-top: 28px"><li>Free tool</li><li>16 AI crawlers</li><li>Checker for existing files</li><li>Google's matching rules</li><li>Runs in your browser</li></ul>
 </div>
 </section>
 <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
@@ -117,8 +111,7 @@ Sitemap: https://example.com/sitemap_index.xml" spellcheck="false"></textarea>
 <section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
 <div class="rb-wrap">
 <div class="rb-prose">
-<div class="rb-eyebrow">Guide</div>
-<h2 style="margin-top:22px">Why robots.txt matters for AI search</h2>
+<h2 style="margin-top:0">Why robots.txt matters for AI search</h2>
 <p>Robots.txt is a plain text file at <code>example.com/robots.txt</code>. Crawlers read it before anything else on the host, because it tells them where they may and may not go. For years only Google, Bing and a few SEO tools cared. Now the crawlers behind ChatGPT, Claude, Gemini, Perplexity and other AI products read it too.</p>
 <p>That is where things go wrong. Plenty of sites block AI crawlers without anyone deciding to: a security plugin, a template copied from a forum, a hosting default. The owner has no idea. Then a buyer asks ChatGPT for the best agency in their city, the assistant cannot read the site, and it recommends a competitor instead.</p>
 <h2>Three kinds of AI crawlers</h2>
@@ -177,14 +170,13 @@ Sitemap: https://example.com/sitemap_index.xml" spellcheck="false"></textarea>
 <section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
 <div class="rb-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
 <div style="flex: 1 1 460px; min-width: 0">
-<div class="rb-eyebrow">Technical SEO and AI visibility</div>
-<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Access is only the first step.</h2>
+<h2 style="margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Access is only the first step.</h2>
 <p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">Robots.txt opens the door. For ChatGPT, Gemini and AI Overviews to actually recommend you, the site has to be crawlable end to end and say clearly who you are and what you do. I audit crawl access, rendering and structured data, and give you a fix list your developers can work through.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
 <a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Robots.txt%20and%20AI%20crawler%20review" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
-<a class="x7" href="/products/#brand-visibility" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Brand Visibility on Google and in AI Answers</a>
-<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
+<a class="textlink" href="/products/#brand-visibility">Brand Visibility on Google and in AI Answers</a>
+<a class="textlink" href="/services/">See services</a>
 </div>
 </div>
 </section>

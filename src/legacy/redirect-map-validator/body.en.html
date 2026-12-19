@@ -1,15 +1,9 @@
 <section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
 <div class="rv-wrap">
-<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">Redirect map validator</span></nav>
-<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  Migrations  ·  Technical SEO</div>
-<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Redirect map <span style="color: var(--acc, var(--acc-theme))">validator</span></h1>
+<nav class="crumb" aria-label="Breadcrumb" style="margin-bottom: 26px"><ol><li><a href="/">Home</a></li><li aria-current="page">Redirect map validator</li></ol></nav>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">Redirect map validator</h1>
 <p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Check a redirect map before it goes live. Upload a migration sheet or a Screaming Frog export, tell the tool which column is which, and get every chain, loop, conflict and broken row in one table. Then download a flattened map where each old URL points straight to its final destination.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Any column layout</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Multi-hop chains</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Flattened export</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Your file never leaves the browser</span>
-</div>
+<ul class="mono-row" style="margin-top: 28px"><li>Free tool</li><li>Any column layout</li><li>Multi-hop chains</li><li>Flattened export</li><li>Your file never leaves the browser</li></ul>
 </div>
 </section>
 <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
@@ -106,8 +100,7 @@
 <section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
 <div class="rv-wrap">
 <div class="rv-prose">
-<div class="rv-eyebrow">How it works</div>
-<h2 style="margin-top:22px">What the validator checks</h2>
+<h2 style="margin-top:0">What the validator checks</h2>
 <p>Every row becomes a set of steps: source, any hops, then the target. All steps from the whole file go into one redirect graph, so a problem is found even when it spans several rows.</p>
 <ul>
 <li><b>Chains.</b> A source that needs two or more hops to reach its final URL, whether the hops sit in one row or in different rows.</li>
@@ -152,14 +145,13 @@
 <section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
 <div class="rv-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
 <div style="flex: 1 1 460px; min-width: 0">
-<div class="rv-eyebrow">SEO QA and migrations</div>
-<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Planning a migration?</h2>
+<h2 style="margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Planning a migration?</h2>
 <p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">I <a href="/services/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">build and test the redirect map before launch</a>, check staging, and verify the live redirects, canonicals and indexation after the switch. You get tickets your developers can close without guessing.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
 <a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Site%20migration" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
-<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
-<a class="x7" href="/products/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">SEO guides</a>
+<a class="textlink" href="/services/">See services</a>
+<a class="textlink" href="/products/">SEO guides</a>
 </div>
 </div>
 </section>

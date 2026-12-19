@@ -89,6 +89,9 @@ a:hover { color: var(--acchov2); }
 .ticks > li { display: flex; gap: 12px; color: var(--ink2); font-size: 16px; }
 .ticks .ic { color: var(--acc); flex: 0 0 auto; font-size: 20px; }
 
+/* a short line of facts in Plex Mono instead of pills (tool pages) */
+.mono-row { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: var(--ink3); }
+
 /* timeline (Work with me steps, About career): a label left of the line, one marker per item, the line ends at the last item */
 .tl { list-style: none; margin: clamp(36px, 4.5vw, 52px) 0 0; padding: 0 0 0 150px; }
 .tl > li { position: relative; padding: 0 0 34px 34px; border-left: 1px solid var(--line3); max-width: calc(64ch + 34px); }

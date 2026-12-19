@@ -1,15 +1,9 @@
 <section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) clamp(32px, 4vw, 48px)">
 <div class="sm-wrap">
-<nav aria-label="Breadcrumb" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink5); margin-bottom: 26px"><a class="x1" href="/" style="color: var(--ink3)">Home</a>  /  <span style="color: var(--ink2)">XML sitemap analyzer</span></nav>
-<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, var(--acc-theme)); margin-bottom: 24px">Free tool  ·  Crawling  ·  Technical SEO</div>
-<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">XML sitemap <span style="color: var(--acc, var(--acc-theme))">analyzer</span></h1>
+<nav class="crumb" aria-label="Breadcrumb" style="margin-bottom: 26px"><ol><li><a href="/">Home</a></li><li aria-current="page">XML sitemap analyzer</li></ol></nav>
+<h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch">XML sitemap analyzer</h1>
 <p style="margin: 26px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink3); max-width: 62ch; text-wrap: pretty">Audit the whole sitemap set in one go: the index, every child sitemap, gzip and text sitemaps. See what breaks the protocol, which URLs don't belong, whether lastmod can be trusted, and which important pages the sitemap forgot.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Index + children together</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>.xml, .xml.gz and .txt</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Compare with a crawl</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--ink2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc, var(--acc-theme))"></span>Your files never leave the browser</span>
-</div>
+<ul class="mono-row" style="margin-top: 28px"><li>Free tool</li><li>Index + children together</li><li>.xml, .xml.gz and .txt</li><li>Compare with a crawl</li><li>Your files never leave the browser</li></ul>
 </div>
 </section>
 <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 100px)">
@@ -176,8 +170,7 @@ https://example.com/blog/post-1/" spellcheck="false"></textarea>
 <section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line); background: var(--bg2)">
 <div class="sm-wrap">
 <div class="sm-prose">
-<div class="sm-eyebrow">Guide</div>
-<h2 style="margin-top:22px">What a good sitemap looks like</h2>
+<h2 style="margin-top:0">What a good sitemap looks like</h2>
 <p>A sitemap is a list of the URLs you want search engines to index, and nothing else. Every entry should be canonical, return 200, be indexable, and use the same protocol and host as the rest of the site. Search engines treat the sitemap as a hint, so <a href="/redirect-map-validator/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">a list full of redirects</a>, parameters and duplicates teaches them to trust it less.</p>
 <div class="sm-limits">
 <div><b>50,000</b><span>URLs per sitemap, and sitemaps per index</span></div>
@@ -223,14 +216,13 @@ https://example.com/blog/post-1/" spellcheck="false"></textarea>
 <section style="padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 64px); border-top: 1px solid var(--line)">
 <div class="sm-wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; justify-content: space-between">
 <div style="flex: 1 1 460px; min-width: 0">
-<div class="sm-eyebrow">Crawling and indexation</div>
-<h2 style="margin: 22px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Pages not getting indexed?</h2>
+<h2 style="margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 22ch; color: var(--ink)">Pages not getting indexed?</h2>
 <p style="margin: 18px 0 0; color: var(--ink3); font-size: clamp(16px, 1.4vw, 19px); max-width: 54ch; text-wrap: pretty">I compare your sitemaps, crawl data and Search Console coverage to find out why pages are discovered but not indexed, then fix the signals that <a href="/log-file-analyzer/" style="color: inherit; text-decoration: underline; text-decoration-color: var(--acc, var(--acc-theme)); text-decoration-thickness: 1px; text-underline-offset: 3px">waste crawl budget</a>. You get a prioritised list your developers can work through.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
 <a class="x9" href="mailto:stojkovicv86@gmail.com?subject=Sitemap%20and%20indexation%20review" style="display: inline-flex; align-items: center; gap: 10px; background: var(--acc, var(--acc-theme)); color: var(--onacc); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">Send an email</a>
-<a class="x7" href="/services/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">See services</a>
-<a class="x7" href="/products/" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--btnline); color: var(--ink2); font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 10px">SEO guides</a>
+<a class="textlink" href="/services/">See services</a>
+<a class="textlink" href="/products/">SEO guides</a>
 </div>
 </div>
 </section>

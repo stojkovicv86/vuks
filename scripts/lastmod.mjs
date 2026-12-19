@@ -6,7 +6,8 @@ import fs from 'node:fs';
 
 const sh = (c) => execSync(c, { encoding: 'utf8' }).trim();
 const today = new Date().toISOString().slice(0, 10);
-const dirty = new Set(sh('git status --porcelain --untracked-files=all').split('\n').filter(Boolean).map((l) => l.slice(3).replace(/"/g, '')));
+// no trim here: the first porcelain line starts with a space (" M path"), trimming it would cut the path
+const dirty = new Set(execSync('git status --porcelain --untracked-files=all', { encoding: 'utf8' }).split('\n').filter(Boolean).map((l) => l.slice(3).replace(/"/g, '')));
 
 const pages = {
   '/': ['src/content/home/en.json'], '/sr/': ['src/content/home/sr.json'],

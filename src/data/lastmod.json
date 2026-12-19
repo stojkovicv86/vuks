@@ -15,11 +15,11 @@
   "/sr/politika-privatnosti/": "2026-12-13",
   "/terms/": "2026-12-12",
   "/sr/uslovi-koriscenja/": "2026-12-12",
-  "/redirect-map-validator/": "2026-12-12",
-  "/hreflang-validator/": "2026-12-12",
-  "/xml-sitemap-analyzer/": "2026-12-12",
-  "/log-file-analyzer/": "2026-12-12",
-  "/robots-txt-generator/": "2026-12-12",
+  "/redirect-map-validator/": "2026-12-19",
+  "/hreflang-validator/": "2026-12-19",
+  "/xml-sitemap-analyzer/": "2026-12-19",
+  "/log-file-analyzer/": "2026-12-19",
+  "/robots-txt-generator/": "2026-12-19",
   "/blog/": "2026-12-13",
   "/sr/blog/": "2026-12-13"
 }
