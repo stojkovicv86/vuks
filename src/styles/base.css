@@ -30,7 +30,7 @@ a:hover { color: var(--acchov2); }
 /* breadcrumb: same look as the blog's (mono, normal case) */
 .crumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink5); }
 .crumb li + li::before { content: "/"; margin-right: 8px; color: var(--line4); }
-.crumb a { color: var(--ink5); transition: color var(--t-hover) ease; }
+.crumb a { color: var(--ink5); transition: color var(--t-hover) ease; padding: 14px 0; } /* padding: a bigger tap area, no layout change (inline) */
 .crumb a:hover { color: var(--ink); }
 .page-h1 { margin: 26px 0 0; font-size: var(--h1-size, clamp(42px, 5.6vw, 68px)); line-height: var(--h1-lh, 1.03); letter-spacing: -0.035em; font-weight: 700; }
 .lead { margin: 24px 0 0; color: var(--ink3); font-size: clamp(17px, 1.5vw, 20px); max-width: var(--lead-w, 54ch); text-wrap: pretty; }
@@ -69,7 +69,7 @@ a:hover { color: var(--acchov2); }
 .btn-block { margin-top: auto; justify-content: center; text-align: center; font-size: 15px; padding: 14px 20px; }
 .btn .ic { font-size: 19px; }
 /* the secondary action next to a primary button: a text link, as on the homepages */
-.textlink { color: var(--ink2); font-weight: 600; font-size: 16px; text-decoration: underline; text-decoration-color: var(--line4); text-underline-offset: 4px; transition: color var(--t-hover) ease, text-decoration-color var(--t-hover) ease; }
+.textlink { display: inline-block; padding: 9px 0; color: var(--ink2); font-weight: 600; font-size: 16px; text-decoration: underline; text-decoration-color: var(--line4); text-underline-offset: 4px; transition: color var(--t-hover) ease, text-decoration-color var(--t-hover) ease; }
 .textlink:hover { color: var(--ink); text-decoration-color: var(--acc); }
 
 /* cards */
