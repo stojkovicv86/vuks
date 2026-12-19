@@ -61,6 +61,8 @@
     "toolNote": "interfejs alata je na engleskom",
     "service": "Povezana usluga",
     "article": "Članak",
+    "fact": "Ovaj sajt",
+    "factLink": "pogledaj na grafu",
     "symptoms": [
       {
         "id": "indexing",
@@ -74,7 +76,8 @@
         "toolLabel": "Analiza log fajlova",
         "service": "Crawl budget i log analiza",
         "serviceHref": "/sr/usluge/#crawl",
-        "article": null
+        "article": null,
+        "fact": "lastmod {date}: {n} {n:stranica|stranice|stranica}, najdalja {d} {d:klik|klika|klikova} od početne"
       },
       {
         "id": "hreflang",
@@ -88,7 +91,8 @@
         "toolLabel": "Hreflang validator",
         "service": "Hreflang i internacionalni SEO",
         "serviceHref": "/sr/usluge/#hreflang",
-        "article": "hreflang-return-links"
+        "article": "hreflang-return-links",
+        "fact": "{n} {n:par|para|parova} EN–SR, povratni link na {ok} od {n}"
       },
       {
         "id": "migration",
@@ -102,7 +106,8 @@
         "toolLabel": "Validator redirect mape",
         "service": "SEO QA i migracije",
         "serviceHref": "/sr/usluge/#qa-migrations",
-        "article": null
+        "article": null,
+        "fact": "preusmerenja: {r} · 404: {e} · URL-ovi u sitemap-u koji nisu 200: {x} od {s}"
       },
       {
         "id": "junk",
@@ -116,7 +121,8 @@
         "toolLabel": "Analiza XML sitemapa",
         "service": "Indeksacija i arhitektura sajta",
         "serviceHref": "/sr/usluge/#indexation",
-        "article": null
+        "article": null,
+        "fact": "van sitemap-a: {n}, noindex: {k} ({list})"
       },
       {
         "id": "ai",
@@ -130,7 +136,8 @@
         "toolLabel": "Robots.txt generator",
         "service": "GEO izveštaj (deo audita)",
         "serviceHref": "/sr/saradnja/",
-        "article": null
+        "article": null,
+        "fact": "Organization ili Person schema na {n} {n:stranici|stranice|stranica}; robots.txt blokira {b} od {t} AI crawlera"
       },
       {
         "id": "ranking",
@@ -144,7 +151,8 @@
         "toolLabel": null,
         "service": "Besplatan uvodni poziv od 30 minuta",
         "serviceHref": "mailto:stojkovicv86@gmail.com?subject=Uvodni%20poziv",
-        "article": null
+        "article": null,
+        "fact": null
       }
     ]
   },

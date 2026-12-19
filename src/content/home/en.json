@@ -61,6 +61,8 @@
     "toolNote": "",
     "service": "Related service",
     "article": "Read",
+    "fact": "This site",
+    "factLink": "see it on the graph",
     "symptoms": [
       {
         "id": "indexing",
@@ -74,7 +76,8 @@
         "toolLabel": "Log file analyzer",
         "service": "Crawl and log analysis",
         "serviceHref": "/services/#crawl",
-        "article": null
+        "article": null,
+        "fact": "lastmod {date}: {n} {n:page|pages}, the deepest {d} {d:click|clicks} from the homepage"
       },
       {
         "id": "hreflang",
@@ -88,7 +91,8 @@
         "toolLabel": "Hreflang validator",
         "service": "Hreflang and international SEO",
         "serviceHref": "/services/#hreflang",
-        "article": "hreflang-return-links"
+        "article": "hreflang-return-links",
+        "fact": "{n} EN–SR {n:pair|pairs}, return links on {ok} of {n}"
       },
       {
         "id": "migration",
@@ -102,7 +106,8 @@
         "toolLabel": "Redirect map validator",
         "service": "SEO QA and migrations",
         "serviceHref": "/services/#qa-migrations",
-        "article": null
+        "article": null,
+        "fact": "redirects: {r} · 404: {e} · sitemap URLs that are not 200: {x} of {s}"
       },
       {
         "id": "junk",
@@ -116,7 +121,8 @@
         "toolLabel": "XML sitemap analyzer",
         "service": "Indexation and architecture",
         "serviceHref": "/services/#indexation",
-        "article": null
+        "article": null,
+        "fact": "outside the sitemap: {n}, noindex: {k} ({list})"
       },
       {
         "id": "ai",
@@ -130,7 +136,8 @@
         "toolLabel": "Robots.txt generator",
         "service": "GEO report (part of the audit)",
         "serviceHref": "/work-with-me/",
-        "article": null
+        "article": null,
+        "fact": "Organization or Person schema on {n} {n:page|pages}; robots.txt blocks {b} of {t} AI crawlers"
       },
       {
         "id": "ranking",
@@ -144,7 +151,8 @@
         "toolLabel": null,
         "service": "Free 30-min intro call",
         "serviceHref": "mailto:stojkovicv86@gmail.com?subject=Intro%20call",
-        "article": null
+        "article": null,
+        "fact": null
       }
     ]
   },

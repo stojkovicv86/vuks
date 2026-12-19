@@ -7,16 +7,18 @@
  * - all results sit in one grid cell, so the panel is as tall as the tallest result and switching
  *   never changes the page height
  * Without JavaScript the buttons are hidden and every result is listed under its own heading.
+ * - "This site": the same check run on this site at build time (src/integrations/crawl-graph.mjs fills
+ *   the numbers in); picking a symptom lights the matching pages up in the hero graph (event dx-select)
  */
 import Icon from './Icon.astro';
 import { href, type RouteKey } from '../lib/routes';
 import type { Locale } from '../lib/site';
 import { posts, blogUi } from '../lib/blog';
 
-interface Symptom { id: string; label: string; checks: string[]; tool: string | null; toolLabel: string | null; service: string; serviceHref: string; article: string | null }
+interface Symptom { id: string; label: string; checks: string[]; tool: string | null; toolLabel: string | null; service: string; serviceHref: string; article: string | null; fact?: string | null }
 interface Props {
   locale: Locale;
-  d: { groupLabel: string; checks: string; tool: string; toolNote: string; service: string; article: string; symptoms: Symptom[] };
+  d: { groupLabel: string; checks: string; tool: string; toolNote: string; service: string; article: string; fact: string; factLink: string; symptoms: Symptom[] };
 }
 const { locale, d } = Astro.props;
 const ui = blogUi(locale);
@@ -65,6 +67,12 @@ const article = (key: string | null) => {
                 <dd><a href={a.url} hreflang={a.foreign ? 'en' : undefined}>{a.title}</a>{a.foreign && <span class="dx-en" title={ui.enNote}>{ui.enLabel}</span>}</dd>
               </div>
             )}
+            {s.fact && (
+              <div class="dx-site" style="--j: 6">
+                <dt>{d.fact}</dt>
+                <dd><span class="dx-fact" data-fact={s.id}></span> <a class="dx-graph" href="#crawl-graph" data-id={s.id}>{d.factLink}&nbsp;↑</a></dd>
+              </div>
+            )}
           </dl>
         </div>
       );
@@ -95,6 +103,9 @@ const article = (key: string | null) => {
   .dx-links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--t-hover) ease; }
   .dx-links a:hover { color: var(--acc); }
   .dx-note { color: var(--ink5); font-size: 14px; }
+  .dx-fact { font-family: var(--font-mono); font-size: 13px; color: var(--ink2); }
+  .dx-site:has(.dx-fact:empty) { display: none; }
+  .dx-links a.dx-graph { margin-left: 4px; font-size: 14px; white-space: nowrap; }
   .dx-en { margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink5); border: 1px solid var(--line3); border-radius: 4px; padding: 0 5px; }
 
   /* with JavaScript: one result at a time, crossfade (opacity + 6 px, 220 ms), checks 60 ms apart */
@@ -108,6 +119,7 @@ const article = (key: string | null) => {
   :global(:root:not(.js)) .dx-list { display: none; }
   :global(:root:not(.js)) .dx-panel { display: flex; flex-direction: column; }
   :global(:root:not(.js)) .dx-res + .dx-res { border-top: 1px solid var(--line); }
+  :global(:root:not(.js)) .dx-graph { display: none; }
 
   @media (max-width: 860px) {
     .dx { grid-template-columns: 1fr; }
@@ -126,6 +138,9 @@ const article = (key: string | null) => {
     const select = (id: string, opts: { track?: boolean; url?: boolean } = {}) => {
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
       res.forEach((r) => r.toggleAttribute('data-on', r.dataset.id === id));
+      // the hero graph lights up this symptom's pages (it may start later, so it also reads data-dx)
+      document.documentElement.dataset.dx = id;
+      dispatchEvent(new CustomEvent('dx-select', { detail: id }));
       if (opts.url) history.replaceState(null, '', `#diagnose/${id}`);
       if (opts.track) {
         let ok = false;
@@ -143,6 +158,8 @@ const article = (key: string | null) => {
         btns[(to + btns.length) % btns.length].focus();
       });
     });
+    // "see it on the graph": light the pages up first, then the link jumps to the graph
+    dx.querySelectorAll<HTMLAnchorElement>('.dx-graph').forEach((a) => a.addEventListener('click', () => select(a.dataset.id!)));
     const fromHash = () => {
       const m = location.hash.match(/^#diagnose\/([\w-]+)$/);
       if (!m || !ids.includes(m[1])) return false;

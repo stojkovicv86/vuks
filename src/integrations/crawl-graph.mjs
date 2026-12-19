@@ -71,16 +71,24 @@ function sphere(n, r) {
 
 export function buildGraph(dist) {
   const pages = new Set(walk(dist).filter((p) => p !== '/404/'));
-  const sitemap = fs.existsSync(path.join(dist, 'sitemap.xml'))
-    ? [...fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => normalize(m[1])).filter(Boolean)
-    : [];
+  const smXml = fs.existsSync(path.join(dist, 'sitemap.xml')) ? fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8') : '';
+  const sitemap = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => normalize(m[1])).filter(Boolean);
+  const lastmod = new Map([...smXml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [normalize(m[1]), m[2].slice(0, 10)]));
   const redir = redirects(dist);
 
   const all = new Map(); // page -> all internal links
   const langPair = new Map(); // page -> its counterpart in the other language (language switch)
+  const alternates = new Map(); // page -> hreflang alternates (x-default left out)
+  const noindex = new Set();
+  const schemaPages = new Set(); // pages with Organization / Person schema
   for (const p of pages) {
     const html = fs.readFileSync(path.join(dist, ...p.split('/').filter(Boolean), 'index.html'), 'utf8');
     all.set(p, [...new Set(hrefs(html))]);
+    alternates.set(p, [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].filter((m) => m[1] !== 'x-default').map((m) => normalize(m[2])).filter((h) => h && h !== p));
+    if (/<meta name="robots" content="[^"]*noindex/.test(html)) noindex.add(p);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      if (/"@type":\s*"(Person|Organization|ProfessionalService|LocalBusiness)"/.test(m[1])) schemaPages.add(p);
+    }
     const lang = [...html.matchAll(/<a\b[^>]*class="lang-a"[^>]*href="([^"]*)"|<a\b[^>]*href="([^"]*)"[^>]*class="lang-a"/g)].map((m) => normalize(m[1] || m[2])).find(Boolean);
     if (lang) langPair.set(p, lang);
   }
@@ -138,13 +146,96 @@ export function buildGraph(dist) {
     sphere(outer.length, 0.68).forEach(([x, y, z], i) => (pos[idx.get(outer[i])] = [cx + x, cy + y, cz + z]));
   }
   const r3 = (v) => Math.round(v * 1000) / 1000;
+  const checks = siteChecks({ dist, nodes, idx, status, sitemap, lastmod, all, alternates, noindex, schemaPages });
   return {
+    checks,
     nodes: nodes.map((p, i) => [p, status[i], ...pos[i].map(r3)]),
     edges,
     crawl,
     total: nodes.length,
     ok: status.filter((s) => s === 200).length,
   };
+}
+
+// AI crawlers the robots.txt check looks for (the "{t}" in the AI fact)
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent', 'Amazonbot', 'cohere-ai', 'DuckAssistBot'];
+
+/** robots.txt groups: which AI crawlers end up with "Disallow: /". */
+function robotsBlocked(dist) {
+  const f = path.join(dist, 'robots.txt');
+  if (!fs.existsSync(f)) return 0;
+  const groups = []; let cur = null, lastUa = false;
+  for (const raw of fs.readFileSync(f, 'utf8').split('\n')) {
+    const line = raw.replace(/#.*/, '').trim();
+    if (!line) continue;
+    const [k, ...rest] = line.split(':'); const key = k.trim().toLowerCase(), val = rest.join(':').trim();
+    if (key === 'user-agent') { if (!lastUa) { cur = { uas: [], disallowAll: false }; groups.push(cur); } cur.uas.push(val.toLowerCase()); lastUa = true; continue; }
+    lastUa = false;
+    if (cur && key === 'disallow' && val === '/') cur.disallowAll = true;
+  }
+  const groupFor = (bot) => groups.find((g) => g.uas.includes(bot.toLowerCase())) || groups.find((g) => g.uas.includes('*'));
+  return AI_BOTS.filter((b) => groupFor(b)?.disallowAll).length;
+}
+
+/**
+ * The checks behind the diagnostic symptoms, run on this site: which nodes light up in the graph and
+ * the numbers for the "This site" line. Real data from the finished build only.
+ */
+function siteChecks({ dist, nodes, idx, status, sitemap, lastmod, all, alternates, noindex, schemaPages }) {
+  const inSitemap = new Set(sitemap);
+  const ids = (list) => [...new Set(list)].filter((p) => idx.has(p)).map((p) => idx.get(p));
+  // click depth from the nearer homepage
+  const depth = new Map();
+  for (const home of Object.values(HOMES)) {
+    const q = [[home, 0]], seen = new Set([home]);
+    while (q.length) {
+      const [p, d] = q.shift();
+      if (!depth.has(p) || depth.get(p) > d) depth.set(p, d);
+      for (const t of all.get(p) ?? []) if (!seen.has(t)) { seen.add(t); q.push([t, d + 1]); }
+    }
+  }
+  const newest = [...lastmod.values()].sort().at(-1);
+  const fresh = sitemap.filter((p) => lastmod.get(p) === newest);
+  // hreflang pairs EN-SR and whether the other page points back
+  const pairs = new Map();
+  for (const [p, alts] of alternates) for (const q of alts) {
+    const k = p < q ? `${p} ${q}` : `${q} ${p}`;
+    if (!pairs.has(k)) pairs.set(k, { a: p < q ? p : q, b: p < q ? q : p, back: (alternates.get(q) ?? []).includes(p) && alts.includes(q) });
+  }
+  const pairList = [...pairs.values()].filter((x) => idx.has(x.a) && idx.has(x.b));
+  const non200 = nodes.filter((p, i) => status[i] !== 200);
+  const smBad = sitemap.filter((p) => status[idx.get(p)] !== 200);
+  const outside = nodes.filter((p) => !inSitemap.has(p));
+  const schema = [...schemaPages];
+  return {
+    hl: {
+      indexing: ids(fresh),
+      hreflang: ids(pairList.flatMap((x) => [x.a, x.b])),
+      migration: ids(non200.length ? non200 : sitemap),
+      junk: ids(outside),
+      ai: ids(schema),
+    },
+    pairs: pairList.map((x) => [idx.get(x.a), idx.get(x.b)]),
+    values: {
+      indexing: { date: newest ?? '', n: fresh.length, d: Math.max(0, ...fresh.map((p) => depth.get(p) ?? 0)) },
+      hreflang: { n: pairList.length, ok: pairList.filter((x) => x.back).length },
+      migration: { r: non200.filter((p) => { const s = status[idx.get(p)]; return s >= 300 && s < 400; }).length, e: non200.filter((p) => status[idx.get(p)] >= 400).length, x: smBad.length, s: sitemap.length },
+      junk: { n: outside.length, k: outside.filter((p) => noindex.has(p)).length, list: outside.join(', ') },
+      ai: { n: schema.length, b: robotsBlocked(dist), t: AI_BOTS.length },
+    },
+  };
+}
+
+/** Serbian plural forms: one / few / many (1 stranica, 2 stranice, 5 stranica; 11-14 take "many"). */
+const srForm = (n, [one, few, many]) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
+/** "{n}" puts a value in; "{n:page|pages}" (EN) or "{n:stranica|stranice|stranica}" (SR) picks the plural form. */
+function fillFact(tpl, v) {
+  return tpl.replace(/\{(\w+)(?::([^}]+))?\}/g, (m, k, forms) => {
+    if (!(k in v)) return m;
+    if (!forms) return String(v[k]);
+    const f = forms.split('|'), n = Number(v[k]);
+    return f.length === 3 ? srForm(n, f) : n === 1 ? f[0] : f[1];
+  });
 }
 
 /** Same projection as the canvas, at a fixed angle. */
@@ -165,8 +256,8 @@ function staticSvg(g, root, edges) {
   const dots = order.map((i) => {
     const [x, y, k] = P[i];
     const r = f((i === root ? 6 : 4) * k);
-    const ring = i === root ? `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r + 4.5 * k)}" fill="none" stroke="var(--acc)" stroke-width="1.5"/>` : '';
-    return `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${col(g.nodes[i][1])}"/>${ring}`;
+    const ring = i === root ? `<circle data-ring="${i}" cx="${f(x)}" cy="${f(y)}" r="${f(r + 4.5 * k)}" fill="none" stroke="var(--acc)" stroke-width="1.5"/>` : '';
+    return `<circle data-i="${i}" cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${col(g.nodes[i][1])}"/>${ring}`;
   }).join('');
   const label = `<text x="${f(P[root][0] + 14)}" y="${f(P[root][1] - 12)}" font-family="var(--font-mono)" font-size="12" fill="var(--ink2)">${g.nodes[root][1]} ${g.nodes[root][0]}</text>`;
   // fit the picture to the graph itself, with room for the home label
@@ -187,17 +278,21 @@ export default function crawlGraph() {
           if (!fs.existsSync(file)) continue;
           let html = fs.readFileSync(file, 'utf8');
           const root = g.nodes.findIndex((n) => n[0] === home);
-          const data = { nodes: g.nodes, edges: g.edges[loc], order: g.crawl[loc].order, parent: g.crawl[loc].parent, root };
+          const data = { nodes: g.nodes, edges: g.edges[loc], order: g.crawl[loc].order, parent: g.crawl[loc].parent, root, hl: g.checks.hl, pairs: g.checks.pairs };
+          const copy = JSON.parse(fs.readFileSync(new URL(`../content/home/${loc}.json`, import.meta.url), 'utf8'));
+          const tpl = Object.fromEntries(copy.diagnostic.symptoms.filter((x) => x.fact).map((x) => [x.id, x.fact]));
           const before = html;
           html = html
             .replace(/(<script type="application\/json" id="cg-data">)[^<]*(<\/script>)/, `$1${JSON.stringify(data)}$2`)
             .replace(/(<div class="cg-svg"[^>]*>)(<\/div>)/, `$1${staticSvg(g, root, g.edges[loc])}$2`)
+            .replace(/(<span class="dx-fact" data-fact="([\w-]+)"[^>]*>)(<\/span>)/g, (m, open, id, close) => (tpl[id] && g.checks.values[id] ? open + fillFact(tpl[id], g.checks.values[id]) + close : m))
             .replaceAll('{total}', String(g.total))
             .replaceAll('{ok}', String(g.ok));
           if (html === before) throw new Error(`crawl-graph: markers not found in ${file}`);
           fs.writeFileSync(file, html);
         }
         logger.info(`crawl graph: ${g.total} URLs (${g.ok} with 200), ${g.edges.en.length} lines`);
+        logger.info(`diagnostic on this site: ${JSON.stringify(g.checks.values)}`);
       },
     },
   };
